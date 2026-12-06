@@ -3,8 +3,43 @@
 Проверено 7 декабря 2026 года. Результаты отдельных запусков собраны в
 `tests/static-result.json`, `tests/ui-result.json`, `tests/sitewide-ui-result.json`,
 `tests/mobile-ui-result.json`, `tests/contact-ui-result.json` и
-`tests/navigation-ui-result.json`. Последняя адресная проверка —
-`tests/article-layout-result.json`.
+`tests/navigation-ui-result.json` и `tests/article-layout-result.json`.
+Последняя адресная проверка — `tests/city-preference-result.json`.
+
+## Сохранение выбранного города в сессии вкладки
+
+**PASS.** Явный выбор города сохраняется в `sessionStorage` под ключом
+`saneko.preview.city.v1`, только допустимый slug. Он обновляет шапку, доступное
+название и `value/defaultValue` поля общей формы. Новый выбор заменяет прежний;
+переходы, reload, Back/Forward и родитель/iframe предпросмотра согласованы.
+CSS прежний: `d91d133d56d7`; JavaScript: `7fec6b65cc24`.
+
+| Проверка | Результат |
+|---|---|
+| RED до реализации | 9 сценариев: 2 прежних fallback PASS, 7 ожидаемых failures отсутствующего сохранения |
+| Новое поведение | 9/9 PASS под `/saneko-design-preview/`; дополнительный тест реального iframe storage event — 1/1 PASS |
+| Существующие взаимодействия | Mobile shell 7/7, sitewide 6/6, phone/form 8/8 — всего 21/21 PASS |
+| Форма и хранение | Запросов при demo submit нет; хранится только slug; ручное поле города не меняет предпочтение, reset/close возвращают выбранный город |
+| Ошибочные условия | Неизвестный slug, отказ чтения, отказ записи, модифицированные/отменённые клики — PASS, JS errors 0 |
+| Узкая шапка | 320 px: «Санкт-Петербург» целиком в две строки, пять целей от 48 CSS px, нет overflow; desktop 1440 px — одна строка |
+| Сборка | 113 страниц, 22 типа, 114 HTML, 10 191 локальная ссылка/ресурс — PASS; 194 файла повторной сборки совпали |
+| Независимое ревью | PASS: все 113 оболочек, metadata, whitelist, defaults, пути и версия assets проверены; замечаний нет |
+
+Прежний blanket-запрет storage в `check_static.py` изменён по новому требованию:
+сетевые API, cookies и `localStorage` остаются запрещены. `sessionStorage`
+разрешён только в компоненте выбора города с фиксированным ключом и обычными
+вызовами чтения/удаления этого ключа и записи `city.slug`. Это статическая
+регрессионная проверка; фактическое содержимое хранилища и отсутствие отправки
+формы дополнительно проверены браузерными тестами.
+
+История проверена реальными Back/Forward и отдельным детерминированным
+`pageshow({persisted:true})`. Факт попадания страницы в нативный BFCache не
+заявляется. Изменения вкладок независимы, но дублирование/opener и восстановление
+сессии браузера могут скопировать или восстановить начальные данные.
+
+Прогоны выполнены в Edge; физические устройства и Safari не участвовали.
+Реальная отправка форм и server-side использование города описаны в
+`INTEGRATION.md` для следующего этапа; production не изменён.
 
 ## Таблицы статей и три связанных материала
 
@@ -302,6 +337,7 @@ BASE_URL=http://127.0.0.1:4173 QA_FOCUSED_TEXT=1 node tests/visual-matrix.mjs
 BASE_URL=http://127.0.0.1:4173 node --test tests/preview-viewer.test.mjs
 BASE_URL=http://127.0.0.1:4173 node --test tests/sitewide-regressions.test.mjs
 BASE_URL=http://127.0.0.1:4173 node --test tests/mobile-shell.test.mjs
+BASE_URL=http://127.0.0.1:4173 node --test tests/city-preference.test.mjs
 BASE_URL=http://127.0.0.1:4173 node tests/sitewide-ui-audit.mjs
 ```
 

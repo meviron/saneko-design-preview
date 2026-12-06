@@ -61,7 +61,20 @@ def main():
     for pattern in ['*.php','*.sqlite','*.env','*.pem','*.key']:
         if list(PUBLIC.rglob(pattern)):errors.append('forbidden public files: '+pattern)
     js=(ROOT/'assets/app.js').read_text()
-    if re.search(r'\b(fetch|XMLHttpRequest|sendBeacon|localStorage|sessionStorage)\s*[.(]',js):errors.append('network or storage API in demo JS')
+    if re.search(r'\b(fetch|XMLHttpRequest|sendBeacon|localStorage)\s*[.(]|document\.cookie',js):
+        errors.append('network, cookies or persistent storage API in demo JS')
+    # The only authorized persistence is a selected city slug for this tab.
+    # Keep form/contact data outside storage, even as the preview gains state.
+    city_match = re.search(r'  function initializeCityPreference\(onChange\) \{[\s\S]*?\n  \}\n\n(?=  function initialize\(\))', js)
+    city_js = city_match.group() if city_match else ''
+    other_js = js.replace(city_js, '', 1) if city_js else js
+    if re.search(r'\bsessionStorage\b', other_js):
+        errors.append('sessionStorage outside the explicit city preference component')
+    if city_js:
+        allowed = {('getItem', 'key'), ('removeItem', 'key'), ('setItem', 'key, city.slug')}
+        calls = re.findall(r'\bsessionStorage\.(\w+)\(([^)]*)\)', city_js)
+        if 'const key = "saneko.preview.city.v1";' not in city_js or any(call not in allowed for call in calls):
+            errors.append('city persistence must use only the namespaced key and a city slug')
     manifest=json.loads((ROOT/'source/page-manifest.json').read_text())
     result={'status':'FAIL' if errors else 'PASS','html_files':len(files),'design_pages':len(manifest),'page_types':len(set(x['kind'] for x in manifest.values())),'checked_local_references':checked_links,'external_links':len(external),'errors':errors[:80]}
     print(json.dumps(result,ensure_ascii=False,indent=2))

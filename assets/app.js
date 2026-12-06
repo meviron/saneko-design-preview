@@ -1,4 +1,4 @@
-/* СанЭко: interactions for the static design preview. No requests or persistence. */
+/* СанЭко: static preview interactions. Only an explicit city choice persists per tab; forms never send or store their contents. */
 (() => {
   "use strict";
 
@@ -24,6 +24,74 @@
     }
     form.reset();
   }, true);
+
+  function initializeCityPreference(onChange) {
+    const key = "saneko.preview.city.v1";
+    const cities = new Map();
+    document.querySelectorAll('#city-dialog a[data-city-slug][data-city-name]').forEach((link) => {
+      if (link.origin !== location.origin) return;
+      cities.set(link.dataset.citySlug, { slug: link.dataset.citySlug, name: link.dataset.cityName, path: link.pathname });
+    });
+    if (!cities.size) return;
+    const pageCity = cities.get(document.body.dataset.pageCity);
+    let appliedSlug;
+
+    function savedCity() {
+      try {
+        const slug = sessionStorage.getItem(key);
+        if (slug && !cities.has(slug)) sessionStorage.removeItem(key);
+        return cities.get(slug);
+      } catch { return undefined; } // Blocked storage must not break the page or form.
+    }
+
+    function applyCity(city) {
+      const slug = city?.slug || "";
+      if (slug === appliedSlug) return;
+      appliedSlug = slug;
+      const name = city?.name || "";
+      document.querySelectorAll(".city-trigger").forEach((trigger) => {
+        const label = trigger.querySelector(".city-label");
+        if (label) label.textContent = name || "Ваш город";
+        const action = name ? `Город: ${name}. Выбрать другой` : "Ваш город. Выбрать город";
+        trigger.setAttribute("aria-label", action);
+        trigger.setAttribute("title", action);
+      });
+      document.querySelectorAll("input[data-lead-city]").forEach((input) => {
+        // Native reset/close/demo submit return to the selected city, not the
+        // route's original default. Manual form edits never change this choice.
+        input.defaultValue = name;
+        input.value = name;
+      });
+      onChange();
+    }
+
+    const syncCity = () => applyCity(savedCity() || pageCity);
+    syncCity();
+    window.addEventListener("pageshow", syncCity);
+    window.addEventListener("storage", (event) => {
+      if (event.key !== key && event.key !== null) return;
+      try { if (event.storageArea !== sessionStorage) return; } catch { return; }
+      syncCity(); // Keep the same-tab preview frame and its outer shell in sync.
+    });
+
+    document.addEventListener("click", (event) => {
+      if (event.defaultPrevented || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      const link = event.target instanceof Element ? event.target.closest("a[data-city-slug]") : null;
+      if (!(link instanceof HTMLAnchorElement) || link.hasAttribute("download")
+        || (link.target && link.target.toLowerCase() !== "_self")) return;
+      const city = cities.get(link.dataset.citySlug);
+      if (!city || link.origin !== location.origin || link.pathname !== city.path) return;
+      try { sessionStorage.setItem(key, city.slug); }
+      catch {
+        // Do not resurrect a previous choice if this replacement cannot be saved.
+        try { sessionStorage.removeItem(key); } catch { /* Storage is unavailable. */ }
+      }
+      applyCity(city);
+      const dialog = link.closest("dialog");
+      if (dialog instanceof HTMLDialogElement && dialog.open) dialog.close();
+      // Keep native link navigation, including the GitHub Pages project prefix.
+    });
+  }
 
   function initialize() {
     if (document.documentElement.dataset.interactionsReady === "true") return;
@@ -614,6 +682,7 @@
 
 
     document.querySelectorAll("[data-demo-submit]").forEach((button) => { button.disabled = false; });
+    initializeCityPreference(scheduleMobileLayout);
     document.documentElement.dataset.interactionsReady = "true";
   }
 

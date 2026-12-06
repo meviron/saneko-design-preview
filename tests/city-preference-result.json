@@ -1,0 +1,85 @@
+{
+  "status": "PASS",
+  "date": "2026-12-07",
+  "baseline_commit": "6977f81efe90af26144c87d59f0c7aee37dee612",
+  "scope": "Explicit city preference in a tab session; header and shared lead form defaults",
+  "storage": {
+    "api": "sessionStorage",
+    "key": "saneko.preview.city.v1",
+    "value": "allowlisted city slug only",
+    "cookies": false,
+    "localStorage": false,
+    "form_contents_stored": false,
+    "native_link_navigation": true
+  },
+  "tdd": {
+    "baseline_tests": 9,
+    "baseline_passed": 2,
+    "baseline_expected_failed": 7,
+    "green_main": 9,
+    "green_iframe_addition": 1
+  },
+  "browser": {
+    "engine": "Microsoft Edge / Playwright",
+    "new_tests_passed": 10,
+    "new_tests_failed": 0,
+    "regression_tests_passed": 21,
+    "regression_tests_failed": 0,
+    "regression_files": {
+      "mobile-shell.test.mjs": 7,
+      "sitewide-regressions.test.mjs": 6,
+      "phone-input.test.mjs": 8
+    },
+    "github_pages_prefix_tested": true,
+    "visual_widths": [
+      320,
+      1440
+    ],
+    "minimum_mobile_header_target_css_px": 48,
+    "page_errors": 0,
+    "checks": [
+      "Chooser/home/directory selection and replacement",
+      "Native navigation and reload",
+      "Independent new tab without stored choice",
+      "Manual form edits and default/reset/close/demo submit",
+      "Only city slug stored; no form requests",
+      "Invalid and blocked storage",
+      "Back/Forward and simulated persisted pageshow",
+      "Modified/aux/new-tab/cancelled clicks preserve current tab choice",
+      "Same-origin desktop-preview iframe updates parent city and form",
+      "Full long city label and accessible names without overflow"
+    ]
+  },
+  "static": {
+    "status": "PASS",
+    "html_files": 114,
+    "design_pages": 113,
+    "page_types": 22,
+    "checked_local_references": 10191,
+    "external_links": 3,
+    "restricted_session_storage_exception": true
+  },
+  "reproducible_build": {
+    "status": "PASS",
+    "publication_files": 194
+  },
+  "independent_review": {
+    "status": "PASS",
+    "open_findings": 0,
+    "generated_shells_checked": 113,
+    "allowed_cities": 6
+  },
+  "assets": {
+    "css_sha256": "d91d133d56d771fbfe82ec522eb36cbe9b7feb5f3fd360779e8d3ccc37cd89eb",
+    "js_sha256": "7fec6b65cc2453865371fb6bc55a3e5696b7d90943fa07bea4a3478aa9d706a5",
+    "css_unchanged": true
+  },
+  "limits": [
+    "No physical iOS/Android or Safari test",
+    "Actual browser BFCache entry is not asserted; native history and persisted pageshow contract are tested",
+    "Duplicated/opener tabs may copy the initial session; subsequent changes are independent",
+    "Browser session restore can restore storage",
+    "Storage-blocking settings disable cross-page persistence gracefully",
+    "Real server form sending remains outside the static preview"
+  ]
+}
