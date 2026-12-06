@@ -277,12 +277,20 @@ def _article_block(block: dict, ctx: dict) -> str:
     if kind == "image":
         return _figure(block, ctx)
     if kind == "table":
-        headers = "".join(f'<th scope="col">{_h(v, ctx)}</th>' for v in block.get("headers", []))
+        column_names = block.get("headers", [])
+        headers = "".join(f'<th scope="col" role="columnheader">{_h(v, ctx)}</th>' for v in column_names)
+        caption = block.get("caption") or ctx.get("article_table_caption") or "Сравнение"
         rows = []
         for row in block.get("rows", []):
-            cells = "".join((f'<th scope="row">{_h(v, ctx)}</th>' if i == 0 else f'<td>{_h(v, ctx)}</td>') for i, v in enumerate(row))
-            rows.append("<tr>" + cells + "</tr>")
-        return f'<div class="table-scroll" role="region" aria-label="Таблица" tabindex="0"><table><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
+            cells = []
+            for index, value in enumerate(row):
+                label = column_names[index] if index < len(column_names) else ""
+                content = f'<span class="article-table-label" aria-hidden="true">{_h(label, ctx)}</span><span class="article-table-value">{_h(value, ctx)}</span>'
+                cells.append(f'<th scope="row" role="rowheader">{content}</th>' if index == 0 else f'<td role="cell">{content}</td>')
+            rows.append('<tr role="row">' + "".join(cells) + "</tr>")
+        # One copy of the data; mobile labels are visual only. Explicit roles
+        # preserve the table model when small-screen CSS changes its display.
+        return f'<div class="article-table-wrap"><table class="article-table" role="table"><caption class="sr-only">{_h(caption, ctx)}</caption><thead role="rowgroup"><tr role="row">{headers}</tr></thead><tbody role="rowgroup">{"".join(rows)}</tbody></table></div>'
     if kind in ("article_link", "page_link", "service_link"):
         return '<p>' + _h(block.get("text", ""), ctx) + " " + _link(block.get("url", ""), block.get("label") or "Подробнее", ctx) + _h(block.get("after", ""), ctx) + "</p>"
     return _value({k: v for k, v in block.items() if k != "type"}, ctx, level=3)
@@ -313,7 +321,8 @@ def render_article(data: dict, ctx: dict) -> str:
         section_title = str(section.get("title") or section.get("heading") or "")
         if section_title:
             anchors.append((anchor, section_title))
-        blocks = "".join(_article_block(block, ctx) for block in section.get("blocks", []) if isinstance(block, dict))
+        block_context = {**ctx, "article_table_caption": section_title or title}
+        blocks = "".join(_article_block(block, block_context) for block in section.get("blocks", []) if isinstance(block, dict))
         blocks += _paragraphs(section.get("paragraphs"), ctx)
         blocks += _list(section.get("bullets"), ctx)
         if section.get("note"):

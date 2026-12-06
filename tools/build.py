@@ -439,6 +439,7 @@ def classify(route):
 def build():
     global CURRENT
     from content_templates import render_service, render_article, render_guide
+    from related_articles import render_related_articles
     # docs is the Pages publish root. Preserve source evidence markdown outside it.
     OUT.mkdir(exist_ok=True)
     if (OUT / 'assets').exists(): shutil.rmtree(OUT / 'assets')
@@ -473,7 +474,9 @@ def build():
         p=SRC/'blog/articles'/f'{a["slug"]}.json'
         if not p.exists(): continue
         CURRENT='/blog/'+a['slug']+'/'
-        rendered[CURRENT]=(render_article(json.loads(p.read_text()),ctx),a['title'],'Статья');PAGE_KINDS[CURRENT]={'title':a['title'],'kind':'Статья','source_template':'public/views/blog-article.php'}
+        body=render_article(json.loads(p.read_text()),ctx)
+        body+=render_related_articles(a,ARTICLES,SRC/'blog/articles',ROOT/'assets/blog',ctx)
+        rendered[CURRENT]=(body,a['title'],'Статья');PAGE_KINDS[CURRENT]={'title':a['title'],'kind':'Статья','source_template':'public/views/blog-article.php'}
     for path,succ in [('/spasibo/',True),('/404/',False)]:
         CURRENT=path;title='Демонстрация подтверждения' if succ else 'Страница не найдена'
         rendered[path]=(status_page(succ),title,'Служебная');PAGE_KINDS[path]={'title':title,'kind':'Служебная','source_template':'public/views/thank-you.php' if succ else 'public/views/404.php'}

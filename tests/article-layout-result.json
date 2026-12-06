@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "date": "2026-12-07",
+  "baseline_commit": "f5e6f203dc2b1ef87d9c08e244d78778bcc38efe",
+  "scope": "Responsive article tables and three related-reading cards per article",
+  "content": {
+    "articles": 13,
+    "tables": 25,
+    "table_rows": 105,
+    "column_counts": [
+      2,
+      3,
+      4
+    ],
+    "related_cards": 39,
+    "original_article_body_preserved": true,
+    "table_values_preserved": true,
+    "local_complete_unique_nonself_cards": true
+  },
+  "unit_tests": {
+    "table_tests": 6,
+    "related_article_tests": 6,
+    "passed": 12,
+    "failed": 0,
+    "red_before_implementation": {
+      "tables": "New caption, labels, semantics and mobile table contracts failed on baseline",
+      "related": "All 13 built baseline articles lacked the required related-reading section"
+    }
+  },
+  "static": {
+    "status": "PASS",
+    "html_files": 114,
+    "design_pages": 113,
+    "page_types": 22,
+    "checked_local_references": 10191,
+    "external_links": 3
+  },
+  "reproducible_build": {
+    "status": "PASS",
+    "publication_files": 194
+  },
+  "browser": {
+    "engine": "Microsoft Edge / Playwright",
+    "regressions_passed": 12,
+    "regressions_failed": 0,
+    "layout_scenarios_passed": 27,
+    "layout_scenarios_failed": 0,
+    "coverage": [
+      "All 13 articles at 390px",
+      "Long 2/3/4-column tables at 320px and 200% root text",
+      "4-column table at 600/768/800/801px and 844x390",
+      "Desktop 1440px for all three column counts",
+      "CDP accessibility tree at 320px and 1440px"
+    ],
+    "checks": [
+      "No horizontal table or page overflow",
+      "Mobile labels and all table values visible",
+      "Retained table/header/cell accessibility roles",
+      "Three loaded linked cards per article",
+      "CTA minimum 48 CSS px height",
+      "Desktop table layout",
+      "No duplicate accessible mobile labels"
+    ],
+    "page_errors": 0,
+    "external_requests": 0,
+    "desktop_home_pixel_identical": true,
+    "desktop_home_sha256": "07eddc3a3b2262ee3ceef052209051c92ada6518cb42862b7e30d8365886c297"
+  },
+  "independent_review": {
+    "status": "PASS",
+    "open_findings": 0,
+    "checked_article_bodies": 13,
+    "checked_tables": 25,
+    "checked_rows": 105,
+    "checked_cards": 39
+  },
+  "assets": {
+    "css_sha256": "d91d133d56d771fbfe82ec522eb36cbe9b7feb5f3fd360779e8d3ccc37cd89eb",
+    "js_sha256": "25c80181fe35cf592ad32f44691654a0a4d7b59f2d696b9d18d21dad9d8fe0fd",
+    "runtime_js_unchanged": true
+  },
+  "limits": [
+    "No physical iOS/Android or Safari test",
+    "Accessibility tree checks do not replace hands-on VoiceOver/TalkBack testing",
+    "200% root font is not every operating-system zoom mode",
+    "Some small categories use deliberately selected adjacent subjects",
+    "No production PHP or form integration"
+  ]
+}
