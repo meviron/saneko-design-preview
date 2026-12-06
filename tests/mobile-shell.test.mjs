@@ -46,9 +46,9 @@ async function installViewportFixture(context) {
 const fixture = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>СанЭко: mobile viewport contract</title><link rel="stylesheet" href="${baseURL}/assets/app.css">
 <style>html{scroll-behavior:auto}.fixture-main{min-height:1800px}.fixture-gap{height:240px}</style></head><body>
-<header class="site-header"><div class="container header-inner"><a href="/" class="brand">СанЭко</a><div class="header-right"><button id="fixture-menu" class="icon-button mobile-control mobile-menu" data-open-dialog="nav-dialog" aria-label="Открыть меню">Меню</button><a class="icon-button mobile-control mobile-services" href="/uslugi/" aria-label="Услуги">Услуги</a><button class="city-trigger" data-open-dialog="city-dialog"><span class="city-label">Ваш город</span></button><a class="icon-button mobile-control mobile-journal" href="/blog/" aria-label="Журнал">Журнал</a><button class="icon-button mobile-control mobile-calc" data-open-dialog="lead-dialog" aria-label="Рассчитать стоимость">Расчёт</button></div></div></header>
+<header class="site-header"><div class="container header-inner"><a href="/" class="brand">СанЭко</a><div class="header-right"><button id="fixture-menu" class="icon-button mobile-control mobile-menu" data-open-dialog="nav-dialog" aria-label="Открыть меню">Меню</button><button class="city-trigger" data-open-dialog="city-dialog"><span class="city-label">Ваш город</span></button><a class="icon-button mobile-control mobile-services" href="/uslugi/" aria-label="Услуги">Услуги</a><a class="icon-button mobile-control mobile-journal" href="/blog/" aria-label="Журнал">Журнал</a><button class="icon-button mobile-control mobile-calc" data-open-dialog="lead-dialog" aria-label="Рассчитать стоимость">Расчёт</button></div></div></header>
 <main class="container fixture-main"><h1>Проверка мобильного экрана</h1><p>Страница остаётся на месте при работе с формой.</p></main>
-<div class="bottom-nav" role="group" aria-label="Быстрые действия"><a href="tel:+79319542689">Позвонить</a><button class="bottom-primary" data-open-dialog="lead-dialog" data-lead-intent="callback">Заказать звонок</button></div>
+<div class="bottom-nav" role="group" aria-label="Быстрые действия"><a class="bottom-primary" href="tel:+79319542689">Позвонить</a><button data-open-dialog="lead-dialog" data-lead-intent="callback">Заказать звонок</button></div>
 <dialog id="nav-dialog" class="nav-dialog"><div class="dialog-head"><h2 tabindex="-1" data-dialog-initial-focus>Меню</h2><button class="icon-button" data-close-dialog aria-label="Закрыть меню">×</button></div><div class="dialog-content"><p>Разделы сайта</p><button class="button" data-open-dialog="lead-dialog">Рассчитать стоимость</button></div></dialog>
 <dialog id="city-dialog"><div class="dialog-head"><h2 tabindex="-1" data-dialog-initial-focus>Город</h2><button class="icon-button" data-close-dialog aria-label="Закрыть города">×</button></div><div class="dialog-content"><label class="search-field"><span>Город</span><input data-city-search type="search"></label><a href="/moskva/" data-city-name="Москва">Москва</a><button class="button" data-open-dialog="lead-dialog">Другой город</button></div></dialog>
 <dialog id="lead-dialog"><div class="dialog-head"><h2 tabindex="-1" data-lead-title data-dialog-initial-focus>Расчёт стоимости</h2><button class="icon-button" data-close-dialog aria-label="Закрыть форму">×</button></div><div class="dialog-content"><form id="fixture-lead" class="demo-form" data-demo-form method="dialog"><div class="field"><label for="fixture-city">Город</label><input id="fixture-city" required></div><div class="fixture-gap" aria-hidden="true"></div><div class="field"><label for="fixture-phone">Телефон</label><input id="fixture-phone" type="tel" required></div><div class="field"><label for="fixture-description">Опишите ситуацию (необязательно)</label><textarea id="fixture-description" rows="4"></textarea></div><p>Можно прокрутить форму до конца.</p><button type="submit" class="button button--primary" data-demo-submit disabled>Проверить форму</button><p data-form-status hidden></p></form></div></dialog>
@@ -118,9 +118,9 @@ test("mobile header menu → calculation → close restores the header opener an
     assert.equal(await dock.getAttribute("role"), "group");
     assert.deepEqual(await dock.locator(":scope > a, :scope > button").allTextContents().then(labels => labels.map(label => label.trim())), ["Позвонить", "Заказать звонок"]);
     assert.equal(await dock.locator("a").getAttribute("href"), "tel:+79319542689");
-    assert.equal(await dock.locator(".bottom-primary").getAttribute("data-lead-intent"), "callback");
+    assert.equal(await dock.locator(".bottom-primary").getAttribute("href"), "tel:+79319542689", "The highlighted action must be the immediate call");
     const headerControls = page.locator(".site-header .mobile-menu, .site-header .mobile-services, .site-header .city-trigger, .site-header .mobile-journal, .site-header .mobile-calc");
-    assert.deepEqual(await headerControls.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") || node.textContent.trim())), ["Открыть меню", "Услуги", "Ваш город. Выбрать город", "Журнал", "Рассчитать стоимость"]);
+    assert.deepEqual(await headerControls.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") || node.textContent.trim())), ["Открыть меню", "Ваш город. Выбрать город", "Услуги", "Журнал", "Рассчитать стоимость"]);
     assert.equal(await page.locator(".site-header .city-label").textContent(), "Ваш город");
     assert.equal(await page.locator(".mobile-services").evaluate(node => new URL(node.href).pathname), "/uslugi/");
     assert.equal(await page.locator(".mobile-journal").evaluate(node => new URL(node.href).pathname), "/blog/");
@@ -185,7 +185,7 @@ test("keyboard viewport keeps the focused field and close control visible using 
     assert.equal(await page.evaluate(() => Reflect.set(visualViewport, "height", 123)), false, "The viewport fixture must expose read-only dimensions");
     await page.evaluate(() => scrollTo({ top: 650, behavior: "instant" }));
     const before = await page.evaluate(() => scrollY);
-    await page.locator(".bottom-primary").click();
+    await page.locator('[data-lead-intent="callback"]').click();
     const lockedTop = await page.evaluate(() => document.body.style.top);
     await page.locator("#fixture-phone").evaluate(node => node.focus({ preventScroll: true }));
     await page.evaluate(() => setTestVisualViewport({ height: 350, offsetTop: 24 }));
@@ -274,7 +274,7 @@ test("viewport styles follow the active sheet and clear on pinch zoom, desktop, 
     await page.keyboard.press("Escape");
     await waitClosed(page);
     assert.deepEqual(await sheetStyles(page, "#lead-dialog"), { height: "", bottom: "" });
-    await page.locator(".bottom-primary").click();
+    await page.locator('[data-lead-intent="callback"]').click();
     await settle(page);
     assert.deepEqual(await sheetStyles(page), { height: "280px", bottom: "110px" }, "Reopening must use the current viewport without stale dimensions");
     assert.equal(await page.locator("#lead-dialog .dialog-content").evaluate(node => node.scrollTop), 0, "A reset form must reopen at the first field");

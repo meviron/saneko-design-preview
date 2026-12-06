@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "date": "2026-12-07",
+  "baseline_commit": "a6beadb52436241dc283d889742f6d0f6cc73d07",
+  "scope": "Shared mobile header order and direct-call color emphasis; CSS and runtime JavaScript unchanged",
+  "static": {
+    "status": "PASS",
+    "html_files": 114,
+    "design_pages": 113,
+    "page_types": 22,
+    "checked_local_references": 10113,
+    "external_links": 3
+  },
+  "reproducible_build": {
+    "status": "PASS",
+    "publication_files": 194
+  },
+  "browser": {
+    "engine": "Microsoft Edge / Playwright",
+    "mobile_shell": {
+      "passed": 7,
+      "failed": 0
+    },
+    "sitewide_regressions": {
+      "passed": 6,
+      "failed": 0
+    },
+    "targeted_visual_scenarios": 7,
+    "viewports": [
+      "320px",
+      "390px",
+      "430px",
+      "320px at 200% root text",
+      "844x390",
+      "1440x1000 desktop"
+    ],
+    "checked": [
+      "header order and names",
+      "full city label",
+      "48 CSS px minimum touch targets",
+      "overlap and horizontal overflow",
+      "direct-call and callback color states",
+      "callback and calculation dialog titles",
+      "menu home link",
+      "active service and journal markers"
+    ],
+    "page_errors": 0,
+    "external_requests": 0,
+    "desktop_pixel_identical": true,
+    "desktop_sha256": "07eddc3a3b2262ee3ceef052209051c92ada6518cb42862b7e30d8365886c297"
+  },
+  "independent_review": {
+    "status": "PASS",
+    "open_findings": 0,
+    "generated_pages_checked": 113,
+    "expected_html_transformations": 2,
+    "css_js_unchanged": true
+  },
+  "limits": [
+    "No usability sessions with real visitors",
+    "No physical iOS/Android or Safari test",
+    "200% root font is not all operating-system zoom modes",
+    "Forms remain static demos without sending or storing contact details"
+  ]
+}

@@ -109,7 +109,7 @@ test("city form defaults are editable and restored by the demo reset", async () 
   await withPage(async (page, open) => {
     for (const [route, city] of [["/moskva/", "Москва"], ["/sankt-peterburg/", "Санкт-Петербург"]]) {
       await open(route);
-      await page.locator(".bottom-primary").click();
+      await page.locator('[data-lead-intent="callback"]').click();
       assert.equal(await page.locator("#lead-title").textContent(), "Заказать звонок");
       assert.equal(await page.locator("#lead-city").inputValue(), city);
       await page.locator("#lead-city").fill("Тестовый город");
@@ -128,7 +128,7 @@ test("city form defaults are editable and restored by the demo reset", async () 
       await page.keyboard.press("Escape");
     }
     await open("/");
-    await page.locator(".bottom-primary").click();
+    await page.locator('[data-lead-intent="callback"]').click();
     assert.equal(await page.locator("#lead-city").inputValue(), "", "An unselected city is not guessed on the home page");
   });
 });
