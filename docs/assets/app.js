@@ -32,6 +32,88 @@
     const returnTargets = new WeakMap();
     let activeDialog = null;
     let scrollLock = null;
+    const mobileScreen = window.matchMedia("(max-width: 800px), (max-width: 1030px) and (max-height: 550px)");
+    const viewport = window.visualViewport;
+    const shellHeader = document.querySelector(".site-header");
+    const shellDock = document.querySelector(".bottom-nav");
+    let mobileLayoutPending = false;
+
+    function setMeasuredStyle(element, name, value) {
+      if (value === null) {
+        if (element.style.getPropertyValue(name)) element.style.removeProperty(name);
+      } else if (element.style.getPropertyValue(name) !== value) element.style.setProperty(name, value);
+    }
+
+    function clearSheetViewport(dialog) {
+      setMeasuredStyle(dialog, "--sheet-viewport-height", null);
+      setMeasuredStyle(dialog, "--sheet-viewport-bottom", null);
+    }
+
+    function keepFieldVisible(dialog) {
+      const field = document.activeElement;
+      if (!(field instanceof HTMLElement) || !field.matches("input, select, textarea") || !dialog.contains(field)) return;
+      const content = field.closest(".dialog-content");
+      if (!content || !dialog.contains(content)) return;
+      const bounds = content.getBoundingClientRect();
+      const box = field.getBoundingClientRect();
+      const top = bounds.top + 8, bottom = bounds.bottom - 8;
+      if (bottom <= top || (box.top < top && box.bottom > bottom)) return;
+      // Move only the sheet's scrollport, never a document ancestor or the input focus.
+      if (box.top < top) content.scrollTop += box.top - top;
+      else if (box.bottom > bottom) content.scrollTop += Math.min(box.bottom - bottom, box.top - top);
+    }
+
+    function updateMobileLayout() {
+      mobileLayoutPending = false;
+      const root = document.documentElement;
+      if (mobileScreen.matches) {
+        if (shellHeader) {
+          setMeasuredStyle(root, "--mobile-header-height", `${shellHeader.getBoundingClientRect().height}px`);
+        }
+        if (shellDock) {
+          const height = shellDock.getBoundingClientRect().height;
+          const bottom = Math.max(0, Number.parseFloat(getComputedStyle(shellDock).bottom) || 0);
+          setMeasuredStyle(root, "--mobile-dock-space", `${height ? height + bottom + 12 : 0}px`);
+        }
+      } else {
+        setMeasuredStyle(root, "--mobile-header-height", null);
+        setMeasuredStyle(root, "--mobile-dock-space", null);
+      }
+
+      // Pinch zoom belongs to the browser. Keyboard geometry applies only at normal scale.
+      const adjustSheet = mobileScreen.matches && (!viewport || Math.abs(viewport.scale - 1) <= 0.01);
+      for (const dialog of dialogs) {
+        if (dialog !== activeDialog || !dialog.open || !adjustSheet) clearSheetViewport(dialog);
+      }
+      if (!activeDialog?.open || !adjustSheet) return;
+      if (viewport && viewport.height > 0) {
+        setMeasuredStyle(activeDialog, "--sheet-viewport-height", `${viewport.height}px`);
+        setMeasuredStyle(activeDialog, "--sheet-viewport-bottom", `${Math.max(0, window.innerHeight - viewport.height - viewport.offsetTop)}px`);
+      } else clearSheetViewport(activeDialog);
+      keepFieldVisible(activeDialog);
+    }
+
+    function scheduleMobileLayout() {
+      if (mobileLayoutPending) return;
+      mobileLayoutPending = true;
+      requestAnimationFrame(updateMobileLayout);
+    }
+
+    if (typeof ResizeObserver === "function") {
+      const shellObserver = new ResizeObserver(scheduleMobileLayout);
+      if (shellHeader) shellObserver.observe(shellHeader, { box: "border-box" });
+      if (shellDock) shellObserver.observe(shellDock, { box: "border-box" });
+    }
+    mobileScreen.addEventListener("change", scheduleMobileLayout);
+    window.addEventListener("resize", scheduleMobileLayout, { passive: true });
+    window.addEventListener("orientationchange", scheduleMobileLayout, { passive: true });
+    viewport?.addEventListener("resize", scheduleMobileLayout, { passive: true });
+    viewport?.addEventListener("scroll", scheduleMobileLayout, { passive: true });
+    document.addEventListener("focusin", (event) => {
+      if (activeDialog?.contains(event.target)) scheduleMobileLayout();
+    });
+    document.fonts?.ready.then(scheduleMobileLayout);
+    scheduleMobileLayout();
 
     function lockScroll() {
       if (scrollLock) return;
@@ -131,10 +213,13 @@
       }
       lockScroll();
       if (!dialog.open) dialog.showModal();
+      const content = dialog.querySelector(".dialog-content");
+      if (content) content.scrollTop = 0;
       setExpanded(dialog, true);
       copyService(dialog, opener?.dataset.leadService);
       const initialFocus = dialog.querySelector("[data-dialog-initial-focus]");
       if (initialFocus instanceof HTMLElement) initialFocus.focus({ preventScroll: true });
+      scheduleMobileLayout();
     }
 
     dialogs.forEach((dialog) => {
@@ -142,6 +227,7 @@
       dialog.addEventListener("close", () => {
         // A queued close event must not reset a dialog that has already reopened.
         if (dialog.open) return;
+        clearSheetViewport(dialog);
         setExpanded(dialog, false);
         resetDialogForms(dialog);
         if (activeDialog !== dialog) return;

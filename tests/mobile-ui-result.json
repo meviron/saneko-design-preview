@@ -1,0 +1,272 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-06",
+  "base_commit": "1dd7ef35a2f258885d0d3ac3af034bcedc6bf342",
+  "final_asset_sha256": {
+    "app.css": "7365800d5f87a9c3cc0bde6da0a3ff3fb7f0661542a094cd61e77979ee9d06dc",
+    "app.js": "85977f769c2e317504331995e3fb24662f675bf71c7c2f3e328aec3c8e53c984"
+  },
+  "browser": "Edge 158.0.4370.45",
+  "static": {
+    "status": "PASS",
+    "html_files": 114,
+    "design_pages": 113,
+    "page_types": 22,
+    "checked_local_references": 10112,
+    "external_links": 3,
+    "errors": []
+  },
+  "reproducible_build_files": 194,
+  "behavior": {
+    "new_mobile_final": {
+      "passed": 7,
+      "failed": 0,
+      "exit_code": 0,
+      "file": "tests/mobile-shell.test.mjs"
+    },
+    "existing_before_final_dock_css": {
+      "passed": 33,
+      "failed": 0,
+      "exit_code": 0,
+      "css_sha256": "3ea09ba5a8ab53b2e9f9440607a6d110386254bfdda8d4a48d00937bbc044c73"
+    },
+    "baseline_red": {
+      "expected_failures": 6
+    },
+    "dock_label_red": {
+      "expected_failures": 1
+    }
+  },
+  "sitewide_before_final_dock_css": {
+    "status": "PASS",
+    "plannedCases": 314,
+    "cases": 314,
+    "routeCount": 113,
+    "pageTypes": 22,
+    "summary": {
+      "passed": 314,
+      "failed": 0,
+      "contrastChecked": 44306,
+      "contrastCandidates": 0,
+      "whitespaceCandidates": 5,
+      "blocksMeasured": 5632
+    },
+    "errors": [],
+    "failures": [],
+    "assetHashes": {
+      "app.css": "3ea09ba5a8ab53b2e9f9440607a6d110386254bfdda8d4a48d00937bbc044c73",
+      "app.js": "85977f769c2e317504331995e3fb24662f675bf71c7c2f3e328aec3c8e53c984"
+    }
+  },
+  "targeted_before_final_dock_css": {
+    "status": "PASS",
+    "startedAt": "2026-12-06T19:41:28.678Z",
+    "finishedAt": "2026-12-06T19:41:47.043Z",
+    "browser": "158.0.4370.45",
+    "assetHashes": {
+      "app.css": "3ea09ba5a8ab53b2e9f9440607a6d110386254bfdda8d4a48d00937bbc044c73",
+      "app.js": "85977f769c2e317504331995e3fb24662f675bf71c7c2f3e328aec3c8e53c984"
+    },
+    "cases": 39,
+    "failed": 0,
+    "contrastChecks": 336,
+    "screenshots": [
+      "final-home-390.jpg",
+      "final-menu-390.jpg",
+      "final-lead-320-text200.jpg",
+      "final-city-320.jpg",
+      "final-service-430.jpg",
+      "final-article-768.jpg"
+    ],
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "pngSha256": "07eddc3a3b2262ee3ceef052209051c92ada6518cb42862b7e30d8365886c297",
+      "baselinePngSha256": "07eddc3a3b2262ee3ceef052209051c92ada6518cb42862b7e30d8365886c297",
+      "identicalPixels": true,
+      "headerGeometryUnchanged": true
+    },
+    "failures": [],
+    "errors": [],
+    "limitations": [
+      "Desktop Edge responsive emulation; physical iOS/Android keyboard and safe-area hardware are not tested."
+    ]
+  },
+  "final_dock_css": {
+    "status": "PASS",
+    "mode": "production",
+    "assetHashes": {
+      "app.css": "7365800d5f87a9c3cc0bde6da0a3ff3fb7f0661542a094cd61e77979ee9d06dc",
+      "app.js": "85977f769c2e317504331995e3fb24662f675bf71c7c2f3e328aec3c8e53c984"
+    },
+    "desktop": {
+      "width": 1440,
+      "height": 1000,
+      "pngSha256": "07eddc3a3b2262ee3ceef052209051c92ada6518cb42862b7e30d8365886c297",
+      "baselinePngSha256": "07eddc3a3b2262ee3ceef052209051c92ada6518cb42862b7e30d8365886c297",
+      "identicalPixels": true
+    },
+    "cases": 12,
+    "failures": [],
+    "errors": [],
+    "normal390Identical": true,
+    "summary": [
+      {
+        "width": 320,
+        "height": 844,
+        "scale": 1,
+        "rows": 1,
+        "labels": [
+          {
+            "label": "Услуги",
+            "lines": 1,
+            "width": 63.0625,
+            "height": 60
+          },
+          {
+            "label": "Меню",
+            "lines": 1,
+            "width": 63.078125,
+            "height": 60
+          },
+          {
+            "label": "Позвонить",
+            "lines": 1,
+            "width": 64.875,
+            "height": 60
+          },
+          {
+            "label": "Расчёт",
+            "lines": 1,
+            "width": 81.984375,
+            "height": 60
+          }
+        ],
+        "reserve": 94,
+        "footerGap": 31.734375
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "scale": 1,
+        "rows": 1,
+        "labels": [
+          {
+            "label": "Услуги",
+            "lines": 1,
+            "width": 79.765625,
+            "height": 60
+          },
+          {
+            "label": "Меню",
+            "lines": 1,
+            "width": 79.765625,
+            "height": 60
+          },
+          {
+            "label": "Позвонить",
+            "lines": 1,
+            "width": 79.765625,
+            "height": 60
+          },
+          {
+            "label": "Расчёт",
+            "lines": 1,
+            "width": 103.703125,
+            "height": 60
+          }
+        ],
+        "reserve": 94,
+        "footerGap": 32.34375
+      },
+      {
+        "width": 320,
+        "height": 844,
+        "scale": 2,
+        "rows": 2,
+        "labels": [
+          {
+            "label": "Услуги",
+            "lines": 1,
+            "width": 139.5,
+            "height": 72.796875
+          },
+          {
+            "label": "Меню",
+            "lines": 1,
+            "width": 139.5,
+            "height": 72.796875
+          },
+          {
+            "label": "Позвонить",
+            "lines": 1,
+            "width": 123.75,
+            "height": 72.796875
+          },
+          {
+            "label": "Расчёт",
+            "lines": 1,
+            "width": 155.25,
+            "height": 72.796875
+          }
+        ],
+        "reserve": 182.59375,
+        "footerGap": 32.015625
+      },
+      {
+        "width": 844,
+        "height": 390,
+        "scale": 1,
+        "rows": 1,
+        "labels": [
+          {
+            "label": "Услуги",
+            "lines": 1,
+            "width": 120.234375,
+            "height": 60
+          },
+          {
+            "label": "Меню",
+            "lines": 1,
+            "width": 120.234375,
+            "height": 60
+          },
+          {
+            "label": "Позвонить",
+            "lines": 1,
+            "width": 120.234375,
+            "height": 60
+          },
+          {
+            "label": "Расчёт",
+            "lines": 1,
+            "width": 156.296875,
+            "height": 60
+          }
+        ],
+        "reserve": 94,
+        "footerGap": 32.21875
+      }
+    ]
+  },
+  "independent_review": {
+    "status": "PASS",
+    "resolved": [
+      "Landscape anchor hidden by sticky header"
+    ],
+    "final_dock_source_review": "PASS"
+  },
+  "reviewed_whitespace_candidates": {
+    "count": 5,
+    "explanations": [
+      "2 existing price-page CTA separators",
+      "3 reserved FAQ heights at 200% text"
+    ]
+  },
+  "limitations": [
+    "Desktop Edge responsive emulation, not physical iOS/Android or Safari.",
+    "Keyboard and pinch-zoom geometry use a read-only VisualViewport test fixture.",
+    "The final narrow dock CSS change received focused 7-case behavior and 12-case geometry rechecks; the 314-case matrix and 33 prior behavior tests were not repeated.",
+    "No full WCAG certification or field performance measurements."
+  ]
+}

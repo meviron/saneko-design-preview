@@ -93,7 +93,7 @@ test("detail pages identify their parent navigation in desktop and mobile menus"
       }
       await page.setViewportSize({ width: 390, height: 844 });
       if (parent === "Услуги") assert.equal(await page.locator(".bottom-nav").getByRole("link", { name: parent, exact: true }).getAttribute("aria-current"), "true");
-      await page.locator(".header-menu").click();
+      await page.locator('.bottom-nav [data-open-dialog="nav-dialog"]').click();
       assert.equal(await page.locator("#nav-dialog .nav-links").getByRole("link", { name: parent, exact: true }).getAttribute("aria-current"), "true", `${route}: mobile parent section`);
       await page.keyboard.press("Escape");
     }
