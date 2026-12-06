@@ -1,0 +1,709 @@
+{
+  "captured_at": "2026-12-06",
+  "source_head": "9f0396430561cf8c3e41882baa99df88d8496556",
+  "source_branch": "design/new-design",
+  "source_origin": "https://saneko-24.ru",
+  "export_scope": "Public display data and public image assets only. Blog cards restricted to thirteen live 200/title-verified URLs. No runtime configuration, PHP source, lead storage, editorial databases or unpublished drafts.",
+  "routes": {
+    "/": {
+      "kind": "home",
+      "name": "Федеральная главная СанЭко",
+      "php_template": "public/views/home.php",
+      "data": null,
+      "live_url": "https://saneko-24.ru/"
+    },
+    "/uslugi/": {
+      "kind": "services",
+      "name": "Все услуги",
+      "php_template": "public/views/services.php",
+      "data": "content/uslugi.json"
+    },
+    "/goroda/": {
+      "kind": "cities",
+      "name": "Города и регионы",
+      "php_template": "public/views/cities.php",
+      "data": "content/goroda.json"
+    },
+    "/dezinsekciya/": {
+      "kind": "service",
+      "name": "Дезинсекция / уничтожение насекомых",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinsekciya.json"
+    },
+    "/unichtozhenie-klopov/": {
+      "kind": "service",
+      "name": "Уничтожение клопов",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-klopov.json"
+    },
+    "/unichtozhenie-tarakanov/": {
+      "kind": "service",
+      "name": "Уничтожение тараканов",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-tarakanov.json"
+    },
+    "/unichtozhenie-muravyev/": {
+      "kind": "service",
+      "name": "Уничтожение муравьёв",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-muravyev.json"
+    },
+    "/unichtozhenie-bloh/": {
+      "kind": "service",
+      "name": "Уничтожение блох",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-bloh.json"
+    },
+    "/unichtozhenie-os-i-shershnej/": {
+      "kind": "service",
+      "name": "Уничтожение ос и шершней",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-os-i-shershnej.json"
+    },
+    "/unichtozhenie-muh/": {
+      "kind": "service",
+      "name": "Уничтожение мух",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-muh.json"
+    },
+    "/unichtozhenie-moli/": {
+      "kind": "service",
+      "name": "Уничтожение моли",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-moli.json"
+    },
+    "/unichtozhenie-moshek/": {
+      "kind": "service",
+      "name": "Уничтожение мошек",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-moshek.json"
+    },
+    "/unichtozhenie-mokrits/": {
+      "kind": "service",
+      "name": "Уничтожение мокриц",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-mokrits.json"
+    },
+    "/unichtozhenie-cheshuynits/": {
+      "kind": "service",
+      "name": "Уничтожение чешуйниц",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-cheshuynits.json"
+    },
+    "/unichtozhenie-kozheedov/": {
+      "kind": "service",
+      "name": "Уничтожение кожеедов",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-kozheedov.json"
+    },
+    "/unichtozhenie-senoedov/": {
+      "kind": "service",
+      "name": "Уничтожение сеноедов",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-senoedov.json"
+    },
+    "/obrabotka-territorij/": {
+      "kind": "service",
+      "name": "Обработка территорий и участков",
+      "php_template": "public/views/page.php",
+      "data": "content/obrabotka-territorij.json"
+    },
+    "/obrabotka-ot-kleshchey/": {
+      "kind": "service",
+      "name": "Обработка участка от клещей",
+      "php_template": "public/views/page.php",
+      "data": "content/obrabotka-ot-kleshchey.json"
+    },
+    "/obrabotka-ot-komarov/": {
+      "kind": "service",
+      "name": "Обработка участка от комаров",
+      "php_template": "public/views/page.php",
+      "data": "content/obrabotka-ot-komarov.json"
+    },
+    "/unichtozhenie-borschevika/": {
+      "kind": "service",
+      "name": "Уничтожение борщевика",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-borschevika.json"
+    },
+    "/obrabotka-ot-sornyakov/": {
+      "kind": "service",
+      "name": "Обработка от сорняков",
+      "php_template": "public/views/page.php",
+      "data": "content/obrabotka-ot-sornyakov.json"
+    },
+    "/unichtozhenie-krotov/": {
+      "kind": "service",
+      "name": "Борьба с кротами",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-krotov.json"
+    },
+    "/kompleksnaya-obrabotka-uchastka/": {
+      "kind": "service",
+      "name": "Комплексная обработка участка",
+      "php_template": "public/views/page.php",
+      "data": "content/kompleksnaya-obrabotka-uchastka.json"
+    },
+    "/deratizaciya/": {
+      "kind": "service",
+      "name": "Дератизация / уничтожение грызунов",
+      "php_template": "public/views/page.php",
+      "data": "content/deratizaciya.json"
+    },
+    "/unichtozhenie-krys/": {
+      "kind": "service",
+      "name": "Уничтожение крыс",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-krys.json"
+    },
+    "/unichtozhenie-myshej/": {
+      "kind": "service",
+      "name": "Уничтожение мышей",
+      "php_template": "public/views/page.php",
+      "data": "content/unichtozhenie-myshej.json"
+    },
+    "/dezinfekciya/": {
+      "kind": "service",
+      "name": "Дезинфекция",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya.json"
+    },
+    "/dezinfekciya-pomeshchenij/": {
+      "kind": "service",
+      "name": "Дезинфекция помещений",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-pomeshchenij.json"
+    },
+    "/dezinfekciya-kvartir/": {
+      "kind": "service",
+      "name": "Дезинфекция квартир",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-kvartir.json"
+    },
+    "/dezinfekciya-chastnykh-domov/": {
+      "kind": "service",
+      "name": "Дезинфекция частных домов",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-chastnykh-domov.json"
+    },
+    "/dezinfekciya-ofisov/": {
+      "kind": "service",
+      "name": "Дезинфекция офисов",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-ofisov.json"
+    },
+    "/dezinfekciya-predpriyatiy/": {
+      "kind": "service",
+      "name": "Дезинфекция предприятий",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-predpriyatiy.json"
+    },
+    "/dezinfekciya-skladov/": {
+      "kind": "service",
+      "name": "Дезинфекция складов",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-skladov.json"
+    },
+    "/dezinfekciya-podvalov/": {
+      "kind": "service",
+      "name": "Дезинфекция подвалов",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-podvalov.json"
+    },
+    "/dezinfekciya-ventilyatsii/": {
+      "kind": "service",
+      "name": "Дезинфекция вентиляции",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-ventilyatsii.json"
+    },
+    "/dezinfekciya-transporta/": {
+      "kind": "service",
+      "name": "Дезинфекция транспорта",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-transporta.json"
+    },
+    "/dezinfekciya-avtotransporta/": {
+      "kind": "service",
+      "name": "Дезинфекция автотранспорта",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-avtotransporta.json"
+    },
+    "/dezinfekciya-musoroprovodov/": {
+      "kind": "service",
+      "name": "Дезинфекция мусоропроводов и контейнерных площадок",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-musoroprovodov.json"
+    },
+    "/dezinfekciya-bassejna/": {
+      "kind": "service",
+      "name": "Дезинфекция бассейнов",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-bassejna.json"
+    },
+    "/dezinfekciya-ban-i-saun/": {
+      "kind": "service",
+      "name": "Дезинфекция бань и саун",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-ban-i-saun.json"
+    },
+    "/udalenie-pleseni/": {
+      "kind": "service",
+      "name": "Удаление плесени и грибка",
+      "php_template": "public/views/page.php",
+      "data": "content/udalenie-pleseni.json"
+    },
+    "/dezinfekciya-posle-smerti/": {
+      "kind": "service",
+      "name": "Дезинфекция после смерти",
+      "php_template": "public/views/page.php",
+      "data": "content/dezinfekciya-posle-smerti.json"
+    },
+    "/udalenie-zapahov/": {
+      "kind": "service",
+      "name": "Удаление неприятных запахов / дезодорация",
+      "php_template": "public/views/page.php",
+      "data": "content/udalenie-zapahov.json"
+    },
+    "/ozonirovanie/": {
+      "kind": "service",
+      "name": "Озонирование помещений",
+      "php_template": "public/views/page.php",
+      "data": "content/ozonirovanie.json"
+    },
+    "/fumigaciya/": {
+      "kind": "service",
+      "name": "Фумигация",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya.json"
+    },
+    "/fumigaciya-zerna/": {
+      "kind": "service",
+      "name": "Фумигация зерна",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-zerna.json"
+    },
+    "/fumigaciya-derevyannoj-tary/": {
+      "kind": "service",
+      "name": "Фумигация деревянной тары",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-derevyannoj-tary.json"
+    },
+    "/fumigaciya-drevesiny/": {
+      "kind": "service",
+      "name": "Фумигация древесины",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-drevesiny.json"
+    },
+    "/fumigaciya-sklada/": {
+      "kind": "service",
+      "name": "Фумигация складов",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-sklada.json"
+    },
+    "/fumigaciya-kontejnerov/": {
+      "kind": "service",
+      "name": "Фумигация контейнеров",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-kontejnerov.json"
+    },
+    "/fumigaciya-pomeshchenij/": {
+      "kind": "service",
+      "name": "Фумигация помещений",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-pomeshchenij.json"
+    },
+    "/fumigaciya-ot-koroeda/": {
+      "kind": "service",
+      "name": "Фумигация от короеда",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-ot-koroeda.json"
+    },
+    "/fitosanitarnaya-obrabotka-ispm-15/": {
+      "kind": "service",
+      "name": "Фитосанитарная обработка и ISPM 15",
+      "php_template": "public/views/page.php",
+      "data": "content/fitosanitarnaya-obrabotka-ispm-15.json"
+    },
+    "/fumigaciya-gruzov/": {
+      "kind": "service",
+      "name": "Фумигация грузов и продукции",
+      "php_template": "public/views/page.php",
+      "data": "content/fumigaciya-gruzov.json"
+    },
+    "/demerkurizatsiya/": {
+      "kind": "service",
+      "name": "Демеркуризация / удаление ртути",
+      "php_template": "public/views/page.php",
+      "data": "content/demerkurizatsiya.json"
+    },
+    "/biznesu/": {
+      "kind": "business",
+      "name": "Решения для бизнеса",
+      "php_template": "public/views/business.php",
+      "data": "content/biznesu.json",
+      "live_url": "https://saneko-24.ru/biznesu/"
+    },
+    "/pest-kontrol/": {
+      "kind": "service",
+      "name": "Пест-контроль / ХАССП",
+      "php_template": "public/views/page.php",
+      "data": "content/pest-kontrol.json"
+    },
+    "/abonentskoe-obsluzhivanie/": {
+      "kind": "service",
+      "name": "Абонентское санитарное обслуживание",
+      "php_template": "public/views/page.php",
+      "data": "content/abonentskoe-obsluzhivanie.json"
+    },
+    "/setevoj-biznes/": {
+      "kind": "service",
+      "name": "Обслуживание сетевых объектов по России",
+      "php_template": "public/views/page.php",
+      "data": "content/setevoj-biznes.json"
+    },
+    "/biznesu/restorany-i-kafe/": {
+      "kind": "service",
+      "name": "Рестораны, кафе и общепит",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/restorany-i-kafe.json"
+    },
+    "/biznesu/pishchevye-proizvodstva/": {
+      "kind": "service",
+      "name": "Пищевые производства",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/pishchevye-proizvodstva.json"
+    },
+    "/biznesu/sklady-i-logistika/": {
+      "kind": "service",
+      "name": "Склады и логистика",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/sklady-i-logistika.json"
+    },
+    "/biznesu/magaziny-i-torgovye-centry/": {
+      "kind": "service",
+      "name": "Магазины и торговые центры",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/magaziny-i-torgovye-centry.json"
+    },
+    "/biznesu/gostinicy-i-oteli/": {
+      "kind": "service",
+      "name": "Гостиницы и отели",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/gostinicy-i-oteli.json"
+    },
+    "/biznesu/ofisy-i-biznes-centry/": {
+      "kind": "service",
+      "name": "Офисы и бизнес-центры",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/ofisy-i-biznes-centry.json"
+    },
+    "/biznesu/uk-tszh-zhkh/": {
+      "kind": "service",
+      "name": "УК, ТСЖ и ЖКХ",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/uk-tszh-zhkh.json"
+    },
+    "/biznesu/obrazovatelnye-uchrezhdeniya/": {
+      "kind": "service",
+      "name": "Образовательные учреждения",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/obrazovatelnye-uchrezhdeniya.json"
+    },
+    "/biznesu/medicinskie-uchrezhdeniya/": {
+      "kind": "service",
+      "name": "Медицинские учреждения",
+      "php_template": "public/views/page.php",
+      "data": "content/biznesu/medicinskie-uchrezhdeniya.json"
+    },
+    "/ceny/": {
+      "kind": "prices",
+      "name": "Цены",
+      "php_template": "public/views/prices.php",
+      "data": "content/ceny.json"
+    },
+    "/o-kompanii/": {
+      "kind": "company",
+      "name": "О компании",
+      "php_template": "public/views/company.php",
+      "data": "content/o-kompanii.json",
+      "live_url": "https://saneko-24.ru/o-kompanii/"
+    },
+    "/preparaty-i-oborudovanie/": {
+      "kind": "service",
+      "name": "Препараты и оборудование",
+      "php_template": "public/views/page.php",
+      "data": "content/preparaty-i-oborudovanie.json",
+      "live_url": "https://saneko-24.ru/preparaty-i-oborudovanie/"
+    },
+    "/garantiya/": {
+      "kind": "service",
+      "name": "Гарантия",
+      "php_template": "public/views/page.php",
+      "data": "content/garantiya.json",
+      "live_url": "https://saneko-24.ru/garantiya/"
+    },
+    "/nashi-raboty/": {
+      "kind": "cases",
+      "name": "Наши работы / кейсы",
+      "php_template": "public/views/cases.php",
+      "data": "content/nashi-raboty.json"
+    },
+    "/instrukcii/": {
+      "kind": "knowledge",
+      "name": "Инструкции",
+      "php_template": "public/views/knowledge.php",
+      "data": "content/instrukcii.json",
+      "live_url": "https://saneko-24.ru/instrukcii/"
+    },
+    "/podgotovka-k-obrabotke/": {
+      "kind": "guide",
+      "name": "Как подготовиться к обработке",
+      "php_template": "public/views/guide.php",
+      "data": "content/podgotovka-k-obrabotke.json",
+      "live_url": "https://saneko-24.ru/blog/podgotovka-kvartiry-k-dezinsekcii/"
+    },
+    "/posle-obrabotki/": {
+      "kind": "guide",
+      "name": "Что делать после обработки",
+      "php_template": "public/views/guide.php",
+      "data": "content/posle-obrabotki.json"
+    },
+    "/bezopasnost/": {
+      "kind": "guide",
+      "name": "Безопасность для людей и животных",
+      "php_template": "public/views/guide.php",
+      "data": "content/bezopasnost.json"
+    },
+    "/metody-obrabotki/": {
+      "kind": "guide",
+      "name": "Методы обработки",
+      "php_template": "public/views/guide.php",
+      "data": "content/metody-obrabotki.json"
+    },
+    "/holodnyj-tuman/": {
+      "kind": "guide",
+      "name": "Холодный туман",
+      "php_template": "public/views/guide.php",
+      "data": "content/holodnyj-tuman.json"
+    },
+    "/goryachij-tuman/": {
+      "kind": "guide",
+      "name": "Горячий туман",
+      "php_template": "public/views/guide.php",
+      "data": "content/goryachij-tuman.json"
+    },
+    "/barernaya-obrabotka/": {
+      "kind": "guide",
+      "name": "Барьерная обработка",
+      "php_template": "public/views/guide.php",
+      "data": "content/barernaya-obrabotka.json"
+    },
+    "/faq/": {
+      "kind": "faq",
+      "name": "Частые вопросы",
+      "php_template": "public/views/faq.php",
+      "data": "content/faq.json",
+      "live_url": "https://saneko-24.ru/faq/"
+    },
+    "/kontakty/": {
+      "kind": "contacts",
+      "name": "Контакты",
+      "php_template": "public/views/contacts.php",
+      "data": "content/kontakty.json",
+      "live_url": "https://saneko-24.ru/kontakty/"
+    },
+    "/moskva/": {
+      "kind": "city",
+      "php_template": "public/views/city.php",
+      "data": "cities/moskva.json",
+      "shared_data": [
+        "city-page.json",
+        "city-objects.json",
+        "pricing.json"
+      ]
+    },
+    "/sankt-peterburg/": {
+      "kind": "city",
+      "php_template": "public/views/city.php",
+      "data": "cities/sankt-peterburg.json",
+      "shared_data": [
+        "city-page.json",
+        "city-objects.json",
+        "pricing.json"
+      ]
+    },
+    "/novosibirsk/": {
+      "kind": "city",
+      "php_template": "public/views/city.php",
+      "data": "cities/novosibirsk.json",
+      "shared_data": [
+        "city-page.json",
+        "city-objects.json",
+        "pricing.json"
+      ]
+    },
+    "/ekaterinburg/": {
+      "kind": "city",
+      "php_template": "public/views/city.php",
+      "data": "cities/ekaterinburg.json",
+      "shared_data": [
+        "city-page.json",
+        "city-objects.json",
+        "pricing.json"
+      ]
+    },
+    "/nizhnij-novgorod/": {
+      "kind": "city",
+      "php_template": "public/views/city.php",
+      "data": "cities/nizhnij-novgorod.json",
+      "shared_data": [
+        "city-page.json",
+        "city-objects.json",
+        "pricing.json"
+      ]
+    },
+    "/kazan/": {
+      "kind": "city",
+      "php_template": "public/views/city.php",
+      "data": "cities/kazan.json",
+      "shared_data": [
+        "city-page.json",
+        "city-objects.json",
+        "pricing.json"
+      ]
+    },
+    "/blog/": {
+      "kind": "blog-index",
+      "php_template": "public/views/blog-index.php",
+      "data": "blog/index.json"
+    },
+    "/blog/nasekomye/": {
+      "kind": "blog-category",
+      "php_template": "public/views/blog-category.php",
+      "data": "blog/index.json",
+      "category": "nasekomye"
+    },
+    "/blog/gryzuny/": {
+      "kind": "blog-category",
+      "php_template": "public/views/blog-category.php",
+      "data": "blog/index.json",
+      "category": "gryzuny"
+    },
+    "/blog/plesen/": {
+      "kind": "blog-category",
+      "php_template": "public/views/blog-category.php",
+      "data": "blog/index.json",
+      "category": "plesen"
+    },
+    "/blog/zapahi/": {
+      "kind": "blog-category",
+      "php_template": "public/views/blog-category.php",
+      "data": "blog/index.json",
+      "category": "zapahi"
+    },
+    "/blog/dezinfekciya/": {
+      "kind": "blog-category",
+      "php_template": "public/views/blog-category.php",
+      "data": "blog/index.json",
+      "category": "dezinfekciya"
+    },
+    "/blog/metody/": {
+      "kind": "blog-category",
+      "php_template": "public/views/blog-category.php",
+      "data": "blog/index.json",
+      "category": "metody"
+    },
+    "/blog/blohi-v-dome/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/blohi-v-dome.json"
+    },
+    "/blog/kak-izbavitsya-ot-domashnih-klopov/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/kak-izbavitsya-ot-domashnih-klopov.json"
+    },
+    "/404.html": {
+      "kind": "not-found",
+      "php_template": "public/views/404.php",
+      "data": null
+    },
+    "/spasibo/": {
+      "kind": "thank-you",
+      "php_template": "public/views/thank-you.php",
+      "data": "spasibo.json",
+      "preview_optional": true
+    },
+    "/blog/kak-opredelit-istochnik-zapaha-v-kvartire/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/kak-opredelit-istochnik-zapaha-v-kvartire.json"
+    },
+    "/blog/plesen-na-stenah-prichiny-i-ustranenie/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/plesen-na-stenah-prichiny-i-ustranenie.json"
+    },
+    "/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/dezinfekciya-i-dezinsekciya-v-chem-raznica.json"
+    },
+    "/blog/ukusy-postelnyh-klopov/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/ukusy-postelnyh-klopov.json"
+    },
+    "/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti.json"
+    },
+    "/blog/plesen-v-vannoj-prichiny-i-profilaktika/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/plesen-v-vannoj-prichiny-i-profilaktika.json"
+    },
+    "/blog/kak-ubrat-koshachij-zapah-v-kvartire/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/kak-ubrat-koshachij-zapah-v-kvartire.json"
+    },
+    "/blog/kroty-na-uchastke-kak-opredelit-hody/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/kroty-na-uchastke-kak-opredelit-hody.json"
+    },
+    "/blog/holodnyj-tuman-kak-rabotaet/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/holodnyj-tuman-kak-rabotaet.json"
+    },
+    "/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/profilakticheskaya-dezinfekciya-vidy-i-zadachi.json"
+    },
+    "/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet/": {
+      "kind": "article",
+      "php_template": "public/views/blog-article.php",
+      "data": "blog/articles/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet.json"
+    }
+  },
+  "shared_templates": [
+    "public/views/layout/header.php",
+    "public/views/layout/footer.php",
+    "public/views/partials/price-tables.php",
+    "public/views/partials/blog-card.php"
+  ],
+  "shared_data": [
+    "site.json",
+    "structure.json",
+    "pricing.json",
+    "cities.json",
+    "regions.json",
+    "faq.json"
+  ],
+  "preview_constraint": "Static HTML/CSS/JS only; no live application form submissions.",
+  "source_site_modified": false
+}

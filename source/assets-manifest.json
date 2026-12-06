@@ -1,0 +1,474 @@
+{
+  "origin": "https://saneko-24.ru",
+  "assets": [
+    {
+      "path": "assets/img/blog/blohi-adult-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-adult-mobile.webp",
+      "bytes": 35382,
+      "sha256": "9f16c15ccba6d73c029691dc83bb9d31b6ef152121695c27cf4967947d675453",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/blohi-adult.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-adult.webp",
+      "bytes": 145246,
+      "sha256": "30181fd04fe3a08cfcbdd68f3afe1f13f56571b580e4d00c7dafd48c22b3bdea",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/blohi-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-cover-mobile.webp",
+      "bytes": 31352,
+      "sha256": "1ff3c2efb60766e24ffebe90417efdf205dc44f1cb88630caadc80b2d4a40260",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/blohi-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-cover.webp",
+      "bytes": 98942,
+      "sha256": "b800b95a28d3ddc185a600ed842cbb3668c7e56b1f1df35a06a7d7ffa4c09718",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/blohi-cycle-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-cycle-mobile.webp",
+      "bytes": 9892,
+      "sha256": "04748e66c8485088838d46b034d924b2e43d33b19516e941d16d0cb06ad36eb6",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/blohi-cycle.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-cycle.webp",
+      "bytes": 35650,
+      "sha256": "07a9bfa9c4382d6e2e5abac559aec7960b05ff81069b59309535fe34eeba13b4",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/blohi-habitat-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-habitat-mobile.webp",
+      "bytes": 34452,
+      "sha256": "8cd91617398e042daec5c61b58d053e0b493303475bba3f1f5f2f57349701f59",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/blohi-habitat.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/blohi-habitat.webp",
+      "bytes": 138094,
+      "sha256": "107731c6ec71afcd885f03e3835d636bfc6fc0130d5b2639292758cfd4b89444",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-cover-mobile.webp",
+      "bytes": 22850,
+      "sha256": "f9d55b70bac6ea1efe64a16f980e4472238ed1e18988b1a44a53f8731e547a30",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-cover.webp",
+      "bytes": 80340,
+      "sha256": "a2477e3de2ff27a922a603332f4c217da9738a7fd6df11658a4300c3bb6435e9",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-inline-mobile.webp",
+      "bytes": 20516,
+      "sha256": "d520ccc7462ce648a019a3697cb87b3401a6f7fb2fe6387aaf627cab9c9a28c3",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-inline.webp",
+      "bytes": 60276,
+      "sha256": "24e9eeba6ad7ecfd145ba601abf95e0a80e74995d3205e343ea01d795df65ce1",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-cover-mobile.webp",
+      "bytes": 24852,
+      "sha256": "6f98245bb538b90f9d44ab251326216657bcaa4646021dcbafbaebb938c9ec2e",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-cover.webp",
+      "bytes": 91454,
+      "sha256": "98769b08b2e8f40b124c10c952462a8d3104184d554302ea3d0225c1876962df",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-inline-mobile.webp",
+      "bytes": 12908,
+      "sha256": "1e17e1aeee6ee0e2c90d4326beedabd3c454f4ef75b9d6e4a7a85593ea00e57b",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-inline.webp",
+      "bytes": 32322,
+      "sha256": "a6a0093bf4f4a1e6c4a4a2854c57019d0be64c2d0898336d5f8486bda1323e3f",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/holodnyj-tuman-kak-rabotaet-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/holodnyj-tuman-kak-rabotaet-cover-mobile.webp",
+      "bytes": 32140,
+      "sha256": "f6ccbb2ca071d6118a941d8127788ef36032f58cd38df1a6320047a792e73422",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/holodnyj-tuman-kak-rabotaet-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/holodnyj-tuman-kak-rabotaet-cover.webp",
+      "bytes": 134994,
+      "sha256": "212fc67ccb7d23b89353a4868c928c8fd4f1754153f7c2750993eee9b1b52440",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/holodnyj-tuman-kak-rabotaet-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/holodnyj-tuman-kak-rabotaet-inline-mobile.webp",
+      "bytes": 24610,
+      "sha256": "8b2b31e18c43e9d2d6a688ceb06fa4cb17cf9c8b1b4250dd37c935d98561f183",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/holodnyj-tuman-kak-rabotaet-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/holodnyj-tuman-kak-rabotaet-inline.webp",
+      "bytes": 102370,
+      "sha256": "0b58be13fbcfbf1a4f730d2d80d62970f330bc64312069567cb84266e1278d60",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-cover-mobile.webp",
+      "bytes": 22876,
+      "sha256": "3c947974bf497642dca1e338ed56bc7a4368c5961b9ae6fa0df36080ae35a1c0",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-cover.webp",
+      "bytes": 106132,
+      "sha256": "ffb0a1e2ffeedd2173df2be5862a01829f7547246020c2797b458c87810e914c",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-inline-mobile.webp",
+      "bytes": 22104,
+      "sha256": "3d57f6cd74ff42e9e2c6ccefc6425c67e291e40d76e8e5905ee11b725abaf5f1",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-inline.webp",
+      "bytes": 63814,
+      "sha256": "b32f08edd4034dc1a392b2525572ea79acc8056773fbc7feb94a9ce2a8db4f8a",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-cover-mobile.webp",
+      "bytes": 19456,
+      "sha256": "37cb8c68508ff0fd3a94298fc9bbd0a5e45b796dcebc82c7ec39fed34a694f8d",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-cover.webp",
+      "bytes": 61958,
+      "sha256": "41f1ff24dd0c8983411f44138200e4177b0711493418bb88813016094adb4f61",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-inline-mobile.webp",
+      "bytes": 11520,
+      "sha256": "f2bf58336c20e59a9b5402785ab7ede67a89f0cb428a0bba59e540adeec6127d",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-inline.webp",
+      "bytes": 27698,
+      "sha256": "4542c366b3f337b5a5435a64059e78e277e92043f1661e8af701ff633ca0a3c5",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-cover-mobile.webp",
+      "bytes": 29994,
+      "sha256": "37296e695c508f64e8c2fcd7fe2b6cd1d9036879df237fc9447137abb64eace5",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-cover.webp",
+      "bytes": 110846,
+      "sha256": "975e6950de474832b5d9cd1fa6ba7e04157b0feb66687818c8a6c010a2c5b84a",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-inline-mobile.webp",
+      "bytes": 43230,
+      "sha256": "c5d6283f3fee395dad43a90c3a17b32399b5804db6831421d375e59647e76080",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-inline.webp",
+      "bytes": 185884,
+      "sha256": "ab74b0a1813555d100f87db0a1e920e97ca39d9ee7cfe94daea41771335ee94b",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-cover-mobile.webp",
+      "bytes": 77678,
+      "sha256": "f4d64accbc780cc8c60101feb75814b5606bca017df100de4b0cba414daa0b76",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-cover.webp",
+      "bytes": 299244,
+      "sha256": "ad09adde5b85fbe36cee19e93609407f6245b078845521d35839379d47a20a9a",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-inline-mobile.webp",
+      "bytes": 69910,
+      "sha256": "1fd88d078da8753433dfa347fe186092f9ed59cf79a24cd64095ff2c9e1abc94",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-inline.webp",
+      "bytes": 262430,
+      "sha256": "17a00973ca9c17a8cec730dd30fae7924b84a9aec94d5d97477d1a024a4fe97a",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-cover-mobile.webp",
+      "bytes": 28756,
+      "sha256": "5cd8f677898a9c8c7eb125da6f72ce3224da11bffb5e8ccc264f01f05f387a92",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-cover.webp",
+      "bytes": 111020,
+      "sha256": "ddcd45176cb9f881e65693b8d2151d86d26d1178dd56bf9631ff505e97ee3030",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-inline-mobile.webp",
+      "bytes": 17596,
+      "sha256": "1d632d701469f41a527e8d555d9a75a6ba7afa5b2419fd83489b9f33ed71fe3f",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-inline.webp",
+      "bytes": 44526,
+      "sha256": "c08e3708417a517227bb3a3c1e115ecc85672af3889c4ef3a77ac019f633c768",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-cover-mobile.webp",
+      "bytes": 19698,
+      "sha256": "9e18c0636a19544928e416f2b38a9a66f5e0cddcd2d20b793c470a24fbb392d1",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-cover.webp",
+      "bytes": 82238,
+      "sha256": "16b48cc2ce0c422bd5ca386a15150584ebe410994063bfd41b9273a799cead6c",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-inline-mobile.webp",
+      "bytes": 25710,
+      "sha256": "f1e26bea3b2ad390e617c376f362b91709fc5744e056490ae91893cfcbbe65a9",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-inline.webp",
+      "bytes": 86816,
+      "sha256": "981c9e43da8e50106b65d908e3432dc8815fcb8759c68424625601e917f2a065",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-cover-mobile.webp",
+      "bytes": 13838,
+      "sha256": "4f6f290b0347231089dc352fbb098f8c32e3519491a7156e7b2777da2171e62b",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-cover.webp",
+      "bytes": 53394,
+      "sha256": "6a7576499eb80eac7d1aeb568951c758f2b19aea3d44e5f66cf5ed49c739714d",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-inline-mobile.webp",
+      "bytes": 24888,
+      "sha256": "eb1e952560f1a8280856b427680b53e681c72fbf05a18274b8cc76ae371737e9",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-inline.webp",
+      "bytes": 76008,
+      "sha256": "8fd9f4e08e0d0c3d57ee7b249764fa3333923a942e9207f15663ea03565300cc",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-cover-mobile.webp",
+      "bytes": 32596,
+      "sha256": "a6ac19c0ac5324aed60b3813c25971fcf8b05895a340cd269cf2daafe10cf91a",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-cover.webp",
+      "bytes": 85818,
+      "sha256": "209ae1c9cd8481484aed2d6abb2182f2b336e8dd86ec999532896aca335b45b9",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-inline-mobile.webp",
+      "bytes": 25120,
+      "sha256": "c242ecbc9b628c0bcc11c0cdd9858e550cf70685706f36b0ea50b85377c87ff0",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-inline.webp",
+      "bytes": 76884,
+      "sha256": "e48104818830e3405592db761945b44140a61768392b9a1b625a414c683a51bb",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/ukusy-postelnyh-klopov-cover-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/ukusy-postelnyh-klopov-cover-mobile.webp",
+      "bytes": 48264,
+      "sha256": "df3244f12343cf30a385c775945493340f76b38601e06c8ebc2540a5eb9b0a1c",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/ukusy-postelnyh-klopov-cover.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/ukusy-postelnyh-klopov-cover.webp",
+      "bytes": 148544,
+      "sha256": "acfbd975138ca303d47d144191ad7be6897b1a9616ff82d4cde8165a4a0f30dc",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/ukusy-postelnyh-klopov-inline-mobile.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/ukusy-postelnyh-klopov-inline-mobile.webp",
+      "bytes": 46702,
+      "sha256": "fb1e8abcaeb67f38bbe52df4fa4ae2044f7930103ad709a1c41a18c6c24f349c",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/blog/ukusy-postelnyh-klopov-inline.webp",
+      "url": "https://saneko-24.ru/assets/img/blog/ukusy-postelnyh-klopov-inline.webp",
+      "bytes": 189374,
+      "sha256": "509e15ca164037b1f0f7fdd6a5912c68765cf15baabbd73fae3283b45345f47d",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/case-1.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/case-1.webp",
+      "bytes": 39060,
+      "sha256": "b00914adb38b816d2d7b3841c75a1520db041e95bee2ebddc977172da3106567",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/case-2.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/case-2.webp",
+      "bytes": 23608,
+      "sha256": "829338270fdd2c550341d094316c3d0e7659636d666831131d1cf6176d55e69e",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/case-3.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/case-3.webp",
+      "bytes": 33020,
+      "sha256": "e41dfbd37544f05c4ba17f5434dfebf5e6399ccf56b1bbffba20131451420513",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/case-4.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/case-4.webp",
+      "bytes": 39214,
+      "sha256": "2e8248e55bb01e91ee9e342fef22d41a5e575817bba956c9bffacc8ba33c8b9a",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/case-5.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/case-5.webp",
+      "bytes": 110522,
+      "sha256": "8356b251c00a3a4807c0a6d9e96e48fe35a97368838ccbde924898abe6232b6a",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/case-6.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/case-6.webp",
+      "bytes": 47698,
+      "sha256": "589c9b7706b35e8809751c88870cd11b5a20261e0bbce9d675ab8fe12014a477",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/case-7.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/case-7.webp",
+      "bytes": 44940,
+      "sha256": "d3dc3e3ed468bc617f3ef07aeda5eec42575e67ff11147d853ed9ac17433a392",
+      "copied_local": false
+    },
+    {
+      "path": "assets/img/cases/hero.webp",
+      "url": "https://saneko-24.ru/assets/img/cases/hero.webp",
+      "bytes": 14662,
+      "sha256": "b7a59330b33fee2f648aa2359b899f41f59ec932d1ce229c26718a8b6908e8d6",
+      "copied_local": true
+    },
+    {
+      "path": "assets/img/favicon.svg",
+      "url": "https://saneko-24.ru/assets/img/favicon.svg",
+      "bytes": 303,
+      "sha256": "42908c4e64e71e67a41c8fe6895ba6bc9c9118bf8bd9fe35fbd27b1cb1ea959a",
+      "copied_local": true
+    },
+    {
+      "path": "assets/img/logo-inverse.svg",
+      "url": "https://saneko-24.ru/assets/img/logo-inverse.svg",
+      "bytes": 607,
+      "sha256": "6d348c9f753c72c24b6bfeb89f072c09bdc17db7115db921c41609a1b2ed3c0f",
+      "copied_local": true
+    },
+    {
+      "path": "assets/img/logo.svg",
+      "url": "https://saneko-24.ru/assets/img/logo.svg",
+      "bytes": 607,
+      "sha256": "2449b6d723a89ff0dadfca5b60167360799d35d19c4fbc6995b0603c85f4a42f",
+      "copied_local": true
+    }
+  ]
+}

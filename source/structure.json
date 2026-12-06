@@ -1,0 +1,755 @@
+[
+  {
+    "row": 5,
+    "section": null,
+    "subsection": null,
+    "name": "Федеральная главная СанЭко",
+    "url": "/",
+    "type": "Коммерческая",
+    "priority": "P1"
+  },
+  {
+    "row": 6,
+    "section": null,
+    "subsection": null,
+    "name": "Все услуги",
+    "url": "/uslugi/",
+    "type": "Хаб",
+    "priority": "P1"
+  },
+  {
+    "row": 6.1,
+    "section": "География",
+    "subsection": "География",
+    "name": "Города и регионы",
+    "url": "/goroda/",
+    "type": "Хаб",
+    "priority": "P1"
+  },
+  {
+    "row": 7,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Дезинсекция / уничтожение насекомых",
+    "url": "/dezinsekciya/",
+    "type": "Хаб",
+    "priority": "P1"
+  },
+  {
+    "row": 8,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение клопов",
+    "url": "/unichtozhenie-klopov/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 9,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение тараканов",
+    "url": "/unichtozhenie-tarakanov/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 10,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение муравьёв",
+    "url": "/unichtozhenie-muravyev/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 11,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение блох",
+    "url": "/unichtozhenie-bloh/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 12,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение ос и шершней",
+    "url": "/unichtozhenie-os-i-shershnej/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 13,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение мух",
+    "url": "/unichtozhenie-muh/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 14,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение моли",
+    "url": "/unichtozhenie-moli/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 15,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение мошек",
+    "url": "/unichtozhenie-moshek/",
+    "type": "Услуга",
+    "priority": "P3"
+  },
+  {
+    "row": 16,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение мокриц",
+    "url": "/unichtozhenie-mokrits/",
+    "type": "Услуга",
+    "priority": "P3"
+  },
+  {
+    "row": 17,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение чешуйниц",
+    "url": "/unichtozhenie-cheshuynits/",
+    "type": "Услуга",
+    "priority": "P3"
+  },
+  {
+    "row": 18,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение кожеедов",
+    "url": "/unichtozhenie-kozheedov/",
+    "type": "Услуга",
+    "priority": "P3"
+  },
+  {
+    "row": 19,
+    "section": "Услуги",
+    "subsection": "Дезинсекция",
+    "name": "Уничтожение сеноедов",
+    "url": "/unichtozhenie-senoedov/",
+    "type": "Услуга",
+    "priority": "P3"
+  },
+  {
+    "row": 20,
+    "section": "Услуги",
+    "subsection": "Обработка территорий",
+    "name": "Обработка территорий и участков",
+    "url": "/obrabotka-territorij/",
+    "type": "Хаб",
+    "priority": "P1"
+  },
+  {
+    "row": 21,
+    "section": "Услуги",
+    "subsection": "Обработка территорий",
+    "name": "Обработка участка от клещей",
+    "url": "/obrabotka-ot-kleshchey/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 22,
+    "section": "Услуги",
+    "subsection": "Обработка территорий",
+    "name": "Обработка участка от комаров",
+    "url": "/obrabotka-ot-komarov/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 23,
+    "section": "Услуги",
+    "subsection": "Обработка территорий",
+    "name": "Уничтожение борщевика",
+    "url": "/unichtozhenie-borschevika/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 24,
+    "section": "Услуги",
+    "subsection": "Обработка территорий",
+    "name": "Обработка от сорняков",
+    "url": "/obrabotka-ot-sornyakov/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 25,
+    "section": "Услуги",
+    "subsection": "Обработка территорий",
+    "name": "Борьба с кротами",
+    "url": "/unichtozhenie-krotov/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 26,
+    "section": "Услуги",
+    "subsection": "Обработка территорий",
+    "name": "Комплексная обработка участка",
+    "url": "/kompleksnaya-obrabotka-uchastka/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 27,
+    "section": "Услуги",
+    "subsection": "Дератизация",
+    "name": "Дератизация / уничтожение грызунов",
+    "url": "/deratizaciya/",
+    "type": "Хаб",
+    "priority": "P1"
+  },
+  {
+    "row": 28,
+    "section": "Услуги",
+    "subsection": "Дератизация",
+    "name": "Уничтожение крыс",
+    "url": "/unichtozhenie-krys/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 29,
+    "section": "Услуги",
+    "subsection": "Дератизация",
+    "name": "Уничтожение мышей",
+    "url": "/unichtozhenie-myshej/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 30,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция",
+    "url": "/dezinfekciya/",
+    "type": "Хаб",
+    "priority": "P1"
+  },
+  {
+    "row": 31,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция помещений",
+    "url": "/dezinfekciya-pomeshchenij/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 32,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция квартир",
+    "url": "/dezinfekciya-kvartir/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 33,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция частных домов",
+    "url": "/dezinfekciya-chastnykh-domov/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 34,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция офисов",
+    "url": "/dezinfekciya-ofisov/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 35,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция предприятий",
+    "url": "/dezinfekciya-predpriyatiy/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 36,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция складов",
+    "url": "/dezinfekciya-skladov/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 37,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция подвалов",
+    "url": "/dezinfekciya-podvalov/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 38,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция вентиляции",
+    "url": "/dezinfekciya-ventilyatsii/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 39,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция транспорта",
+    "url": "/dezinfekciya-transporta/",
+    "type": "Хаб/услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 40,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция автотранспорта",
+    "url": "/dezinfekciya-avtotransporta/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 41,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция мусоропроводов и контейнерных площадок",
+    "url": "/dezinfekciya-musoroprovodov/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 42,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция бассейнов",
+    "url": "/dezinfekciya-bassejna/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 43,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция бань и саун",
+    "url": "/dezinfekciya-ban-i-saun/",
+    "type": "Услуга",
+    "priority": "P3"
+  },
+  {
+    "row": 44,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Удаление плесени и грибка",
+    "url": "/udalenie-pleseni/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 45,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Дезинфекция после смерти",
+    "url": "/dezinfekciya-posle-smerti/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 46,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Удаление неприятных запахов / дезодорация",
+    "url": "/udalenie-zapahov/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 47,
+    "section": "Услуги",
+    "subsection": "Дезинфекция",
+    "name": "Озонирование помещений",
+    "url": "/ozonirovanie/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 48,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация",
+    "url": "/fumigaciya/",
+    "type": "Хаб",
+    "priority": "P1"
+  },
+  {
+    "row": 49,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация зерна",
+    "url": "/fumigaciya-zerna/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 50,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация деревянной тары",
+    "url": "/fumigaciya-derevyannoj-tary/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 51,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация древесины",
+    "url": "/fumigaciya-drevesiny/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 52,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация складов",
+    "url": "/fumigaciya-sklada/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 53,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация контейнеров",
+    "url": "/fumigaciya-kontejnerov/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 54,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация помещений",
+    "url": "/fumigaciya-pomeshchenij/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 55,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация от короеда",
+    "url": "/fumigaciya-ot-koroeda/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 56,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фитосанитарная обработка и ISPM 15",
+    "url": "/fitosanitarnaya-obrabotka-ispm-15/",
+    "type": "Услуга",
+    "priority": "P1"
+  },
+  {
+    "row": 57,
+    "section": "Услуги",
+    "subsection": "Фумигация",
+    "name": "Фумигация грузов и продукции",
+    "url": "/fumigaciya-gruzov/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 58,
+    "section": "Услуги",
+    "subsection": "Спецуслуги",
+    "name": "Демеркуризация / удаление ртути",
+    "url": "/demerkurizatsiya/",
+    "type": "Услуга",
+    "priority": "P2"
+  },
+  {
+    "row": 59,
+    "section": null,
+    "subsection": null,
+    "name": "Решения для бизнеса",
+    "url": "/biznesu/",
+    "type": "Хаб B2B",
+    "priority": "P1"
+  },
+  {
+    "row": 60,
+    "section": "Для бизнеса",
+    "subsection": "Сервис",
+    "name": "Пест-контроль / ХАССП",
+    "url": "/pest-kontrol/",
+    "type": "Услуга B2B",
+    "priority": "P1"
+  },
+  {
+    "row": 61,
+    "section": "Для бизнеса",
+    "subsection": "Сервис",
+    "name": "Абонентское санитарное обслуживание",
+    "url": "/abonentskoe-obsluzhivanie/",
+    "type": "Услуга B2B",
+    "priority": "P1"
+  },
+  {
+    "row": 62,
+    "section": "Для бизнеса",
+    "subsection": "Сервис",
+    "name": "Обслуживание сетевых объектов по России",
+    "url": "/setevoj-biznes/",
+    "type": "Услуга B2B",
+    "priority": "P1"
+  },
+  {
+    "row": 63,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Рестораны, кафе и общепит",
+    "url": "/biznesu/restorany-i-kafe/",
+    "type": "Отраслевая",
+    "priority": "P1"
+  },
+  {
+    "row": 64,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Пищевые производства",
+    "url": "/biznesu/pishchevye-proizvodstva/",
+    "type": "Отраслевая",
+    "priority": "P1"
+  },
+  {
+    "row": 65,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Склады и логистика",
+    "url": "/biznesu/sklady-i-logistika/",
+    "type": "Отраслевая",
+    "priority": "P1"
+  },
+  {
+    "row": 66,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Магазины и торговые центры",
+    "url": "/biznesu/magaziny-i-torgovye-centry/",
+    "type": "Отраслевая",
+    "priority": "P2"
+  },
+  {
+    "row": 67,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Гостиницы и отели",
+    "url": "/biznesu/gostinicy-i-oteli/",
+    "type": "Отраслевая",
+    "priority": "P2"
+  },
+  {
+    "row": 68,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Офисы и бизнес-центры",
+    "url": "/biznesu/ofisy-i-biznes-centry/",
+    "type": "Отраслевая",
+    "priority": "P2"
+  },
+  {
+    "row": 69,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "УК, ТСЖ и ЖКХ",
+    "url": "/biznesu/uk-tszh-zhkh/",
+    "type": "Отраслевая",
+    "priority": "P1"
+  },
+  {
+    "row": 70,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Образовательные учреждения",
+    "url": "/biznesu/obrazovatelnye-uchrezhdeniya/",
+    "type": "Отраслевая",
+    "priority": "P3"
+  },
+  {
+    "row": 71,
+    "section": "Для бизнеса",
+    "subsection": "Отрасли",
+    "name": "Медицинские учреждения",
+    "url": "/biznesu/medicinskie-uchrezhdeniya/",
+    "type": "Отраслевая",
+    "priority": "P3"
+  },
+  {
+    "row": 72,
+    "section": null,
+    "subsection": null,
+    "name": "Цены",
+    "url": "/ceny/",
+    "type": "Коммерческая",
+    "priority": "P1"
+  },
+  {
+    "row": 74,
+    "section": null,
+    "subsection": null,
+    "name": "О компании",
+    "url": "/o-kompanii/",
+    "type": "Инфо",
+    "priority": "P1"
+  },
+  {
+    "row": 76,
+    "section": null,
+    "subsection": null,
+    "name": "Препараты и оборудование",
+    "url": "/preparaty-i-oborudovanie/",
+    "type": "Доверие",
+    "priority": "P2"
+  },
+  {
+    "row": 77,
+    "section": null,
+    "subsection": null,
+    "name": "Гарантия",
+    "url": "/garantiya/",
+    "type": "Доверие",
+    "priority": "P2"
+  },
+  {
+    "row": 79,
+    "section": null,
+    "subsection": null,
+    "name": "Наши работы / кейсы",
+    "url": "/nashi-raboty/",
+    "type": "Доверие/SEO",
+    "priority": "P1"
+  },
+  {
+    "row": 80,
+    "section": null,
+    "subsection": null,
+    "name": "Инструкции",
+    "url": "/instrukcii/",
+    "type": "Хаб",
+    "priority": "P2"
+  },
+  {
+    "row": 81,
+    "section": null,
+    "subsection": null,
+    "name": "Как подготовиться к обработке",
+    "url": "/podgotovka-k-obrabotke/",
+    "type": "Гайд",
+    "priority": "P1",
+    "blog_article_id": "C-795ce56e91222b"
+  },
+  {
+    "row": 82,
+    "section": null,
+    "subsection": null,
+    "name": "Что делать после обработки",
+    "url": "/posle-obrabotki/",
+    "type": "Гайд",
+    "priority": "P1",
+    "blog_article_id": "C-b88791edc82388"
+  },
+  {
+    "row": 83,
+    "section": null,
+    "subsection": null,
+    "name": "Безопасность для людей и животных",
+    "url": "/bezopasnost/",
+    "type": "Гайд/доверие",
+    "priority": "P1",
+    "blog_article_id": "C-eae144fc0a8f9e"
+  },
+  {
+    "row": 84,
+    "section": null,
+    "subsection": null,
+    "name": "Методы обработки",
+    "url": "/metody-obrabotki/",
+    "type": "Хаб",
+    "priority": "P2"
+  },
+  {
+    "row": 85,
+    "section": "Инструкции",
+    "subsection": "Методы",
+    "name": "Холодный туман",
+    "url": "/holodnyj-tuman/",
+    "type": "Гайд/SEO",
+    "priority": "P2",
+    "blog_article_id": "C-785a8b5c231555"
+  },
+  {
+    "row": 86,
+    "section": "Инструкции",
+    "subsection": "Методы",
+    "name": "Горячий туман",
+    "url": "/goryachij-tuman/",
+    "type": "Гайд/SEO",
+    "priority": "P2",
+    "blog_article_id": "C-0f212626887839"
+  },
+  {
+    "row": 87,
+    "section": "Инструкции",
+    "subsection": "Методы",
+    "name": "Барьерная обработка",
+    "url": "/barernaya-obrabotka/",
+    "type": "Гайд/SEO",
+    "priority": "P2",
+    "blog_article_id": "S-49933025198fb1"
+  },
+  {
+    "row": 88,
+    "section": null,
+    "subsection": null,
+    "name": "Частые вопросы",
+    "url": "/faq/",
+    "type": "Гайд",
+    "priority": "P2"
+  },
+  {
+    "row": 89,
+    "section": null,
+    "subsection": null,
+    "name": "Контакты",
+    "url": "/kontakty/",
+    "type": "Коммерческая",
+    "priority": "P1"
+  }
+]

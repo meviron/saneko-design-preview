@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "articles": [
+    {
+      "article_id": "C-d4cddfbbb35a5d",
+      "slug": "blohi-v-dome",
+      "category": "nasekomye",
+      "title": "Блохи в доме: причины появления, признаки и что делать",
+      "summary": "Как проверить, что дома именно блохи, где искать источник и почему одной уборки или аэрозоля бывает недостаточно.",
+      "published_at": "2026-11-19",
+      "updated_at": "2026-11-20",
+      "cover": "/assets/img/blog/blohi-cover.webp",
+      "cover_alt": "Взрослая блоха крупным планом на ткани в домашней обстановке"
+    },
+    {
+      "article_id": "C-783484fe2678e3",
+      "slug": "ukusy-postelnyh-klopov",
+      "category": "nasekomye",
+      "title": "Укусы постельных клопов: признаки, проверка и первые действия",
+      "summary": "Понятный план: оценить зудящие следы, осмотреть спальное место, отличить подозрения от подтверждённого заражения и выбрать дальнейшие действия.",
+      "published_at": "2026-11-20",
+      "updated_at": "2026-11-20",
+      "cover": "/assets/img/blog/ukusy-postelnyh-klopov-cover.webp",
+      "cover_alt": "Взрослый постельный клоп на светлой ткани у шва"
+    },
+    {
+      "article_id": "C-8efe1f3b0528f4",
+      "slug": "krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet",
+      "category": "gryzuny",
+      "title": "Крысы в доме: как обнаружить и какие меры помогают",
+      "summary": "План осмотра частного дома: где искать следы крыс, когда ставить ловушки и как понять, что грызуны продолжают ходить в дом.",
+      "published_at": "2026-11-20",
+      "updated_at": "2026-11-20",
+      "cover": "/assets/img/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet-cover.webp",
+      "cover_alt": "Открытые дверцы шкафа под мойкой: сифон, подводки, зазор вокруг труб, погрызенный пакет с крупой и помёт на полу"
+    },
+    {
+      "article_id": "C-a5c1b0e1741cd6",
+      "slug": "kroty-na-uchastke-kak-opredelit-hody",
+      "category": "gryzuny",
+      "title": "Кроты на участке: как определить ходы и защитить газон",
+      "summary": "Полевой тест для кротовых ходов, сравнение способов защиты и план ремонта газона без лишней перекопки.",
+      "published_at": "2026-11-21",
+      "updated_at": "2026-11-25",
+      "cover": "/assets/img/blog/kroty-na-uchastke-kak-opredelit-hody-cover.webp",
+      "cover_alt": "Газон дачного участка с кротовинами из рыхлой земли и приподнятым валиком дёрна над подземным ходом"
+    },
+    {
+      "article_id": "C-f91ea6ad1c504d",
+      "slug": "plesen-na-stenah-prichiny-i-ustranenie",
+      "category": "plesen",
+      "title": "Плесень на стенах: почему появляется и как устранить причину",
+      "summary": "Пятно в холодном углу и развод после дождя требуют разных действий. Как проверить, откуда берётся сырость, и решить, можно ли очистить стену самостоятельно.",
+      "published_at": "2026-11-22",
+      "updated_at": "2026-11-22",
+      "cover": "/assets/img/blog/plesen-na-stenah-prichiny-i-ustranenie-cover.webp",
+      "cover_alt": "Угол жилой комнаты зимой: тёмные пятна на стене у оконного откоса и конденсат на стекле"
+    },
+    {
+      "article_id": "C-8a497ca8f0c741",
+      "slug": "plesen-v-vannoj-prichiny-i-profilaktika",
+      "category": "plesen",
+      "title": "Плесень в ванной: почему появляется и как её предотвратить",
+      "summary": "Как найти источник сырости в ванной, проверить приток и вытяжку, убрать небольшой очаг и снизить риск повторного появления плесени.",
+      "published_at": "2026-11-22",
+      "updated_at": "2026-11-22",
+      "cover": "/assets/img/blog/plesen-v-vannoj-prichiny-i-profilaktika-cover.webp",
+      "cover_alt": "Крупный план угла ванной: потемневшие межплиточные швы и силикон по бортику ванны, капли воды на плитке"
+    },
+    {
+      "article_id": "C-f4750de37f85b0",
+      "slug": "kak-ubrat-koshachij-zapah-v-kvartire",
+      "category": "zapahi",
+      "title": "Как убрать кошачий запах в квартире: порядок действий",
+      "summary": "Порядок уборки от поиска меток до проверки после высыхания. Что делать, если запах идёт из шва, подложки или наполнителя мебели.",
+      "published_at": "2026-11-23",
+      "updated_at": "2026-12-04",
+      "cover": "/assets/img/blog/kak-ubrat-koshachij-zapah-v-kvartire-cover.webp",
+      "cover_alt": "Иллюстрация: рука в резиновой перчатке промокает бумажным полотенцем свежую лужу на светлом полу у плинтуса, рядом коврик, кошачий лоток и кошка в отдалении"
+    },
+    {
+      "article_id": "C-15074a1173eb8c",
+      "slug": "kak-opredelit-istochnik-zapaha-v-kvartire",
+      "category": "zapahi",
+      "title": "Неприятный запах в квартире: как определить источник",
+      "summary": "По месту и времени появления запаха можно сузить поиск. Сравните признаки, проверьте вероятную причину и решите, что можно сделать самим, а когда нужен специалист.",
+      "published_at": "2026-11-24",
+      "updated_at": "2026-11-24",
+      "cover": "/assets/img/blog/kak-opredelit-istochnik-zapaha-v-kvartire-cover.webp",
+      "cover_alt": "Иллюстрация: женщина в светлой квартире у открытой двери в комнату приподнимает голову и принюхивается"
+    },
+    {
+      "article_id": "C-13e3dc4f7368af",
+      "slug": "dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti",
+      "category": "dezinfekciya",
+      "title": "Дезинфицирующие средства для уборки: виды и меры безопасности",
+      "summary": "Как выбрать средство для конкретной поверхности, прочитать инструкцию и избежать ошибок при дезинфекции дома.",
+      "published_at": "2026-11-20",
+      "updated_at": "2026-11-20",
+      "cover": "/assets/img/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti-cover.webp",
+      "cover_alt": "Флакон с распылителем без этикетки, белая пластиковая канистра, прозрачная банка с белыми таблетками, упаковка влажных салфеток, перчатки и салфетка из микрофибры на светлой столешнице, на фоне белое кашпо с зелёным растением"
+    },
+    {
+      "article_id": "C-ed7df8792188db",
+      "slug": "profilakticheskaya-dezinfekciya-vidy-i-zadachi",
+      "category": "dezinfekciya",
+      "title": "Профилактическая дезинфекция: виды, задачи и когда она нужна",
+      "summary": "Когда нужна обработка без выявленного очага, чем отличаются три формы профилактической дезинфекции и когда дома достаточно уборки.",
+      "published_at": "2026-11-25",
+      "updated_at": "2026-11-25",
+      "cover": "/assets/img/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi-cover.webp",
+      "cover_alt": "Работница клининга в защитной маске и перчатках протирает столешницу в светлом офисе, рядом белая канистра и распылитель"
+    },
+    {
+      "article_id": "C-fd895717d27e60",
+      "slug": "dezinfekciya-i-dezinsekciya-v-chem-raznica",
+      "category": "metody",
+      "title": "Дезинсекция и дезинфекция: чем отличаются и что выбрать",
+      "summary": "Как различить обеззараживание, обработку от насекомых и борьбу с грызунами и с чего начать, если причина проблемы ещё не ясна.",
+      "published_at": "2026-11-18",
+      "updated_at": "2026-11-18",
+      "cover": "/assets/img/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica-cover.webp",
+      "cover_alt": "Кухня: на полу у плинтуса таракан, на столешнице — распылитель и сложенная ткань, справа вентиляционная решётка и щель с крошками."
+    },
+    {
+      "article_id": "C-785a8b5c231555",
+      "slug": "holodnyj-tuman-kak-rabotaet",
+      "category": "metody",
+      "title": "Холодный туман: как работает метод и когда его применяют",
+      "summary": "Зачем средство распыляют мелкими каплями, почему туман не достаёт до всех укрытий и что нужно знать до обработки помещения.",
+      "published_at": "2026-11-25",
+      "updated_at": "2026-11-25",
+      "cover": "/assets/img/blog/holodnyj-tuman-kak-rabotaet-cover.webp",
+      "cover_alt": "Светлая комната с диваном и стеллажом; на полу у стены стоит закрытый пластиковый контейнер, вдоль стены виден белый плинтус"
+    },
+    {
+      "article_id": "C-088ec780eaad1b",
+      "slug": "kak-izbavitsya-ot-domashnih-klopov",
+      "category": "nasekomye",
+      "title": "Как избавиться от домашних клопов: пошаговый план",
+      "summary": "План борьбы с постельными клопами: от осмотра кровати и обработки вещей до повторной проверки квартиры.",
+      "published_at": "2026-11-29",
+      "updated_at": "2026-11-29",
+      "cover": "/assets/img/blog/kak-izbavitsya-ot-domashnih-klopov-cover.webp",
+      "cover_alt": "Фрагмент спального места: матрас с кантом у стёганого изголовья, деревянный каркас и включённый фонарик, освещающий шов"
+    }
+  ]
+}

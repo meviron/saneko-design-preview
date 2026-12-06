@@ -1,0 +1,2263 @@
+[
+  {
+    "id": 1,
+    "name": "Москва",
+    "region": "Москва",
+    "slug": "moskva",
+    "url": "/moskva/"
+  },
+  {
+    "id": 2,
+    "name": "Санкт-Петербург",
+    "region": "Санкт-Петербург",
+    "slug": "sankt-peterburg",
+    "url": "/sankt-peterburg/"
+  },
+  {
+    "id": 3,
+    "name": "Новосибирск",
+    "region": "Новосибирская область",
+    "slug": "novosibirsk",
+    "url": "/novosibirsk/"
+  },
+  {
+    "id": 4,
+    "name": "Екатеринбург",
+    "region": "Свердловская область",
+    "slug": "ekaterinburg",
+    "url": "/ekaterinburg/"
+  },
+  {
+    "id": 5,
+    "name": "Нижний Новгород",
+    "region": "Нижегородская область",
+    "slug": "nizhnij-novgorod",
+    "url": "/nizhnij-novgorod/"
+  },
+  {
+    "id": 6,
+    "name": "Казань",
+    "region": "Татарстан",
+    "slug": "kazan",
+    "url": "/kazan/"
+  },
+  {
+    "id": 7,
+    "name": "Челябинск",
+    "region": "Челябинская область",
+    "slug": "chelyabinsk",
+    "url": "/chelyabinsk/"
+  },
+  {
+    "id": 8,
+    "name": "Омск",
+    "region": "Омская область",
+    "slug": "omsk",
+    "url": "/omsk/"
+  },
+  {
+    "id": 9,
+    "name": "Самара",
+    "region": "Самарская область",
+    "slug": "samara",
+    "url": "/samara/"
+  },
+  {
+    "id": 10,
+    "name": "Ростов-на-Дону",
+    "region": "Ростовская область",
+    "slug": "rostov-na-donu",
+    "url": "/rostov-na-donu/"
+  },
+  {
+    "id": 11,
+    "name": "Уфа",
+    "region": "Башкортостан",
+    "slug": "ufa",
+    "url": "/ufa/"
+  },
+  {
+    "id": 12,
+    "name": "Красноярск",
+    "region": "Красноярский край",
+    "slug": "krasnoyarsk",
+    "url": "/krasnoyarsk/"
+  },
+  {
+    "id": 13,
+    "name": "Пермь",
+    "region": "Пермский край",
+    "slug": "perm",
+    "url": "/perm/"
+  },
+  {
+    "id": 14,
+    "name": "Воронеж",
+    "region": "Воронежская область",
+    "slug": "voronezh",
+    "url": "/voronezh/"
+  },
+  {
+    "id": 15,
+    "name": "Волгоград",
+    "region": "Волгоградская область",
+    "slug": "volgograd",
+    "url": "/volgograd/"
+  },
+  {
+    "id": 16,
+    "name": "Краснодар",
+    "region": "Краснодарский край",
+    "slug": "krasnodar",
+    "url": "/krasnodar/"
+  },
+  {
+    "id": 17,
+    "name": "Саратов",
+    "region": "Саратовская область",
+    "slug": "saratov",
+    "url": "/saratov/"
+  },
+  {
+    "id": 18,
+    "name": "Тюмень",
+    "region": "Тюменская область",
+    "slug": "tyumen",
+    "url": "/tyumen/"
+  },
+  {
+    "id": 19,
+    "name": "Тольятти",
+    "region": "Самарская область",
+    "slug": "tolyatti",
+    "url": "/tolyatti/"
+  },
+  {
+    "id": 20,
+    "name": "Ижевск",
+    "region": "Удмуртия",
+    "slug": "izhevsk",
+    "url": "/izhevsk/"
+  },
+  {
+    "id": 21,
+    "name": "Барнаул",
+    "region": "Алтайский край",
+    "slug": "barnaul",
+    "url": "/barnaul/"
+  },
+  {
+    "id": 22,
+    "name": "Ульяновск",
+    "region": "Ульяновская область",
+    "slug": "ulyanovsk",
+    "url": "/ulyanovsk/"
+  },
+  {
+    "id": 23,
+    "name": "Иркутск",
+    "region": "Иркутская область",
+    "slug": "irkutsk",
+    "url": "/irkutsk/"
+  },
+  {
+    "id": 24,
+    "name": "Хабаровск",
+    "region": "Хабаровский край",
+    "slug": "habarovsk",
+    "url": "/habarovsk/"
+  },
+  {
+    "id": 25,
+    "name": "Ярославль",
+    "region": "Ярославская область",
+    "slug": "yaroslavl",
+    "url": "/yaroslavl/"
+  },
+  {
+    "id": 26,
+    "name": "Владивосток",
+    "region": "Приморский край",
+    "slug": "vladivostok",
+    "url": "/vladivostok/"
+  },
+  {
+    "id": 27,
+    "name": "Махачкала",
+    "region": "Дагестан",
+    "slug": "mahachkala",
+    "url": "/mahachkala/"
+  },
+  {
+    "id": 28,
+    "name": "Томск",
+    "region": "Томская область",
+    "slug": "tomsk",
+    "url": "/tomsk/"
+  },
+  {
+    "id": 29,
+    "name": "Оренбург",
+    "region": "Оренбургская область",
+    "slug": "orenburg",
+    "url": "/orenburg/"
+  },
+  {
+    "id": 30,
+    "name": "Кемерово",
+    "region": "Кемеровская область",
+    "slug": "kemerovo",
+    "url": "/kemerovo/"
+  },
+  {
+    "id": 31,
+    "name": "Новокузнецк",
+    "region": "Кемеровская область",
+    "slug": "novokuzneck",
+    "url": "/novokuzneck/"
+  },
+  {
+    "id": 32,
+    "name": "Рязань",
+    "region": "Рязанская область",
+    "slug": "ryazan",
+    "url": "/ryazan/"
+  },
+  {
+    "id": 33,
+    "name": "Астрахань",
+    "region": "Астраханская область",
+    "slug": "astrahan",
+    "url": "/astrahan/"
+  },
+  {
+    "id": 34,
+    "name": "Набережные Челны",
+    "region": "Татарстан",
+    "slug": "naberezhnye-chelny",
+    "url": "/naberezhnye-chelny/"
+  },
+  {
+    "id": 35,
+    "name": "Пенза",
+    "region": "Пензенская область",
+    "slug": "penza",
+    "url": "/penza/"
+  },
+  {
+    "id": 36,
+    "name": "Липецк",
+    "region": "Липецкая область",
+    "slug": "lipeck",
+    "url": "/lipeck/"
+  },
+  {
+    "id": 37,
+    "name": "Киров",
+    "region": "Кировская область",
+    "slug": "kirov",
+    "url": "/kirov/"
+  },
+  {
+    "id": 38,
+    "name": "Чебоксары",
+    "region": "Чувашия",
+    "slug": "cheboksary",
+    "url": "/cheboksary/"
+  },
+  {
+    "id": 39,
+    "name": "Тула",
+    "region": "Тульская область",
+    "slug": "tula",
+    "url": "/tula/"
+  },
+  {
+    "id": 40,
+    "name": "Калининград",
+    "region": "Калининградская область",
+    "slug": "kaliningrad",
+    "url": "/kaliningrad/"
+  },
+  {
+    "id": 41,
+    "name": "Балашиха",
+    "region": "Московская область",
+    "slug": "balashiha",
+    "url": "/balashiha/"
+  },
+  {
+    "id": 42,
+    "name": "Курск",
+    "region": "Курская область",
+    "slug": "kursk",
+    "url": "/kursk/"
+  },
+  {
+    "id": 43,
+    "name": "Севастополь",
+    "region": "Севастополь",
+    "slug": "sevastopol",
+    "url": "/sevastopol/"
+  },
+  {
+    "id": 44,
+    "name": "Ставрополь",
+    "region": "Ставропольский край",
+    "slug": "stavropol",
+    "url": "/stavropol/"
+  },
+  {
+    "id": 45,
+    "name": "Улан-Удэ",
+    "region": "Бурятия",
+    "slug": "ulan-udeh",
+    "url": "/ulan-udeh/"
+  },
+  {
+    "id": 46,
+    "name": "Тверь",
+    "region": "Тверская область",
+    "slug": "tver",
+    "url": "/tver/"
+  },
+  {
+    "id": 47,
+    "name": "Магнитогорск",
+    "region": "Челябинская область",
+    "slug": "magnitogorsk",
+    "url": "/magnitogorsk/"
+  },
+  {
+    "id": 48,
+    "name": "Сочи",
+    "region": "Краснодарский край",
+    "slug": "sochi",
+    "url": "/sochi/"
+  },
+  {
+    "id": 49,
+    "name": "Иваново",
+    "region": "Ивановская область",
+    "slug": "ivanovo",
+    "url": "/ivanovo/"
+  },
+  {
+    "id": 50,
+    "name": "Брянск",
+    "region": "Брянская область",
+    "slug": "bryansk",
+    "url": "/bryansk/"
+  },
+  {
+    "id": 51,
+    "name": "Белгород",
+    "region": "Белгородская область",
+    "slug": "belgorod",
+    "url": "/belgorod/"
+  },
+  {
+    "id": 52,
+    "name": "Сургут",
+    "region": "Ханты-Мансийский АО — Югра",
+    "slug": "surgut",
+    "url": "/surgut/"
+  },
+  {
+    "id": 53,
+    "name": "Владимир",
+    "region": "Владимирская область",
+    "slug": "vladimir",
+    "url": "/vladimir/"
+  },
+  {
+    "id": 54,
+    "name": "Нижний Тагил",
+    "region": "Свердловская область",
+    "slug": "nizhnij-tagil",
+    "url": "/nizhnij-tagil/"
+  },
+  {
+    "id": 55,
+    "name": "Архангельск",
+    "region": "Архангельская область",
+    "slug": "arhangelsk",
+    "url": "/arhangelsk/"
+  },
+  {
+    "id": 56,
+    "name": "Чита",
+    "region": "Забайкальский край",
+    "slug": "chita",
+    "url": "/chita/"
+  },
+  {
+    "id": 57,
+    "name": "Калуга",
+    "region": "Калужская область",
+    "slug": "kaluga",
+    "url": "/kaluga/"
+  },
+  {
+    "id": 58,
+    "name": "Симферополь",
+    "region": "Крым",
+    "slug": "simferopol",
+    "url": "/simferopol/"
+  },
+  {
+    "id": 59,
+    "name": "Смоленск",
+    "region": "Смоленская область",
+    "slug": "smolensk",
+    "url": "/smolensk/"
+  },
+  {
+    "id": 60,
+    "name": "Волжский",
+    "region": "Волгоградская область",
+    "slug": "volzhskij",
+    "url": "/volzhskij/"
+  },
+  {
+    "id": 61,
+    "name": "Курган",
+    "region": "Курганская область",
+    "slug": "kurgan",
+    "url": "/kurgan/"
+  },
+  {
+    "id": 62,
+    "name": "Череповец",
+    "region": "Вологодская область",
+    "slug": "cherepovec",
+    "url": "/cherepovec/"
+  },
+  {
+    "id": 63,
+    "name": "Орёл",
+    "region": "Орловская область",
+    "slug": "oryol",
+    "url": "/oryol/"
+  },
+  {
+    "id": 64,
+    "name": "Саранск",
+    "region": "Мордовия",
+    "slug": "saransk",
+    "url": "/saransk/"
+  },
+  {
+    "id": 65,
+    "name": "Вологда",
+    "region": "Вологодская область",
+    "slug": "vologda",
+    "url": "/vologda/"
+  },
+  {
+    "id": 66,
+    "name": "Якутск",
+    "region": "Якутия",
+    "slug": "yakutsk",
+    "url": "/yakutsk/"
+  },
+  {
+    "id": 67,
+    "name": "Владикавказ",
+    "region": "Северная Осетия - Алания",
+    "slug": "vladikavkaz",
+    "url": "/vladikavkaz/"
+  },
+  {
+    "id": 68,
+    "name": "Подольск",
+    "region": "Московская область",
+    "slug": "podolsk",
+    "url": "/podolsk/"
+  },
+  {
+    "id": 69,
+    "name": "Мурманск",
+    "region": "Мурманская область",
+    "slug": "murmansk",
+    "url": "/murmansk/"
+  },
+  {
+    "id": 70,
+    "name": "Грозный",
+    "region": "Чечня",
+    "slug": "groznyj",
+    "url": "/groznyj/"
+  },
+  {
+    "id": 71,
+    "name": "Тамбов",
+    "region": "Тамбовская область",
+    "slug": "tambov",
+    "url": "/tambov/"
+  },
+  {
+    "id": 72,
+    "name": "Стерлитамак",
+    "region": "Башкортостан",
+    "slug": "sterlitamak",
+    "url": "/sterlitamak/"
+  },
+  {
+    "id": 73,
+    "name": "Петрозаводск",
+    "region": "Карелия",
+    "slug": "petrozavodsk",
+    "url": "/petrozavodsk/"
+  },
+  {
+    "id": 74,
+    "name": "Кострома",
+    "region": "Костромская область",
+    "slug": "kostroma",
+    "url": "/kostroma/"
+  },
+  {
+    "id": 75,
+    "name": "Нижневартовск",
+    "region": "Ханты-Мансийский АО — Югра",
+    "slug": "nizhnevartovsk",
+    "url": "/nizhnevartovsk/"
+  },
+  {
+    "id": 76,
+    "name": "Новороссийск",
+    "region": "Краснодарский край",
+    "slug": "novorossijsk",
+    "url": "/novorossijsk/"
+  },
+  {
+    "id": 77,
+    "name": "Йошкар-Ола",
+    "region": "Марий Эл",
+    "slug": "joshkar-ola",
+    "url": "/joshkar-ola/"
+  },
+  {
+    "id": 78,
+    "name": "Таганрог",
+    "region": "Ростовская область",
+    "slug": "taganrog",
+    "url": "/taganrog/"
+  },
+  {
+    "id": 79,
+    "name": "Комсомольск-на-Амуре",
+    "region": "Хабаровский край",
+    "slug": "komsomolsk-na-amure",
+    "url": "/komsomolsk-na-amure/"
+  },
+  {
+    "id": 80,
+    "name": "Сыктывкар",
+    "region": "Коми",
+    "slug": "syktyvkar",
+    "url": "/syktyvkar/"
+  },
+  {
+    "id": 81,
+    "name": "Химки",
+    "region": "Московская область",
+    "slug": "himki",
+    "url": "/himki/"
+  },
+  {
+    "id": 82,
+    "name": "Зеленоград",
+    "region": "Москва",
+    "slug": "zelenograd",
+    "url": "/zelenograd/"
+  },
+  {
+    "id": 83,
+    "name": "Нальчик",
+    "region": "Кабардино-Балкария",
+    "slug": "nalchik",
+    "url": "/nalchik/"
+  },
+  {
+    "id": 84,
+    "name": "Нижнекамск",
+    "region": "Татарстан",
+    "slug": "nizhnekamsk",
+    "url": "/nizhnekamsk/"
+  },
+  {
+    "id": 85,
+    "name": "Шахты",
+    "region": "Ростовская область",
+    "slug": "shahty",
+    "url": "/shahty/"
+  },
+  {
+    "id": 86,
+    "name": "Дзержинск",
+    "region": "Нижегородская область",
+    "slug": "dzerzhinsk",
+    "url": "/dzerzhinsk/"
+  },
+  {
+    "id": 87,
+    "name": "Братск",
+    "region": "Иркутская область",
+    "slug": "bratsk",
+    "url": "/bratsk/"
+  },
+  {
+    "id": 88,
+    "name": "Орск",
+    "region": "Оренбургская область",
+    "slug": "orsk",
+    "url": "/orsk/"
+  },
+  {
+    "id": 89,
+    "name": "Ангарск",
+    "region": "Иркутская область",
+    "slug": "angarsk",
+    "url": "/angarsk/"
+  },
+  {
+    "id": 90,
+    "name": "Энгельс",
+    "region": "Саратовская область",
+    "slug": "ehngels",
+    "url": "/ehngels/"
+  },
+  {
+    "id": 91,
+    "name": "Благовещенск",
+    "region": "Амурская область",
+    "slug": "blagoveshchensk",
+    "url": "/blagoveshchensk/"
+  },
+  {
+    "id": 92,
+    "name": "Старый Оскол",
+    "region": "Белгородская область",
+    "slug": "staryj-oskol",
+    "url": "/staryj-oskol/"
+  },
+  {
+    "id": 93,
+    "name": "Великий Новгород",
+    "region": "Новгородская область",
+    "slug": "velikij-novgorod",
+    "url": "/velikij-novgorod/"
+  },
+  {
+    "id": 94,
+    "name": "Королёв",
+    "region": "Московская область",
+    "slug": "korolyov",
+    "url": "/korolyov/"
+  },
+  {
+    "id": 95,
+    "name": "Псков",
+    "region": "Псковская область",
+    "slug": "pskov",
+    "url": "/pskov/"
+  },
+  {
+    "id": 96,
+    "name": "Мытищи",
+    "region": "Московская область",
+    "slug": "mytishchi",
+    "url": "/mytishchi/"
+  },
+  {
+    "id": 97,
+    "name": "Бийск",
+    "region": "Алтайский край",
+    "slug": "bijsk",
+    "url": "/bijsk/"
+  },
+  {
+    "id": 98,
+    "name": "Люберцы",
+    "region": "Московская область",
+    "slug": "lyubercy",
+    "url": "/lyubercy/"
+  },
+  {
+    "id": 99,
+    "name": "Прокопьевск",
+    "region": "Кемеровская область",
+    "slug": "prokopevsk",
+    "url": "/prokopevsk/"
+  },
+  {
+    "id": 100,
+    "name": "Южно-Сахалинск",
+    "region": "Сахалинская область",
+    "slug": "yuzhno-sahalinsk",
+    "url": "/yuzhno-sahalinsk/"
+  },
+  {
+    "id": 101,
+    "name": "Балаково",
+    "region": "Саратовская область",
+    "slug": "balakovo",
+    "url": "/balakovo/"
+  },
+  {
+    "id": 102,
+    "name": "Армавир",
+    "region": "Краснодарский край",
+    "slug": "armavir",
+    "url": "/armavir/"
+  },
+  {
+    "id": 103,
+    "name": "Рыбинск",
+    "region": "Ярославская область",
+    "slug": "rybinsk",
+    "url": "/rybinsk/"
+  },
+  {
+    "id": 104,
+    "name": "Северодвинск",
+    "region": "Архангельская область",
+    "slug": "severodvinsk",
+    "url": "/severodvinsk/"
+  },
+  {
+    "id": 105,
+    "name": "Абакан",
+    "region": "Хакасия",
+    "slug": "abakan",
+    "url": "/abakan/"
+  },
+  {
+    "id": 106,
+    "name": "Петропавловск-Камчатский",
+    "region": "Камчатский край",
+    "slug": "petropavlovsk-kamchatskij",
+    "url": "/petropavlovsk-kamchatskij/"
+  },
+  {
+    "id": 107,
+    "name": "Норильск",
+    "region": "Красноярский край",
+    "slug": "norilsk",
+    "url": "/norilsk/"
+  },
+  {
+    "id": 108,
+    "name": "Сызрань",
+    "region": "Самарская область",
+    "slug": "syzran",
+    "url": "/syzran/"
+  },
+  {
+    "id": 109,
+    "name": "Волгодонск",
+    "region": "Ростовская область",
+    "slug": "volgodonsk",
+    "url": "/volgodonsk/"
+  },
+  {
+    "id": 110,
+    "name": "Уссурийск",
+    "region": "Приморский край",
+    "slug": "ussurijsk",
+    "url": "/ussurijsk/"
+  },
+  {
+    "id": 111,
+    "name": "Каменск-Уральский",
+    "region": "Свердловская область",
+    "slug": "kamensk-uralskij",
+    "url": "/kamensk-uralskij/"
+  },
+  {
+    "id": 112,
+    "name": "Новочеркасск",
+    "region": "Ростовская область",
+    "slug": "novocherkassk",
+    "url": "/novocherkassk/"
+  },
+  {
+    "id": 113,
+    "name": "Златоуст",
+    "region": "Челябинская область",
+    "slug": "zlatoust",
+    "url": "/zlatoust/"
+  },
+  {
+    "id": 114,
+    "name": "Электросталь",
+    "region": "Московская область",
+    "slug": "ehlektrostal",
+    "url": "/ehlektrostal/"
+  },
+  {
+    "id": 115,
+    "name": "Альметьевск",
+    "region": "Татарстан",
+    "slug": "almetevsk",
+    "url": "/almetevsk/"
+  },
+  {
+    "id": 116,
+    "name": "Красногорск",
+    "region": "Московская область",
+    "slug": "krasnogorsk",
+    "url": "/krasnogorsk/"
+  },
+  {
+    "id": 117,
+    "name": "Салават",
+    "region": "Башкортостан",
+    "slug": "salavat",
+    "url": "/salavat/"
+  },
+  {
+    "id": 118,
+    "name": "Миасс",
+    "region": "Челябинская область",
+    "slug": "miass",
+    "url": "/miass/"
+  },
+  {
+    "id": 119,
+    "name": "Находка",
+    "region": "Приморский край",
+    "slug": "nahodka",
+    "url": "/nahodka/"
+  },
+  {
+    "id": 120,
+    "name": "Керчь",
+    "region": "Крым",
+    "slug": "kerch",
+    "url": "/kerch/"
+  },
+  {
+    "id": 121,
+    "name": "Копейск",
+    "region": "Челябинская область",
+    "slug": "kopejsk",
+    "url": "/kopejsk/"
+  },
+  {
+    "id": 122,
+    "name": "Пятигорск",
+    "region": "Ставропольский край",
+    "slug": "pyatigorsk",
+    "url": "/pyatigorsk/"
+  },
+  {
+    "id": 123,
+    "name": "Рубцовск",
+    "region": "Алтайский край",
+    "slug": "rubcovsk",
+    "url": "/rubcovsk/"
+  },
+  {
+    "id": 124,
+    "name": "Адлер",
+    "region": "Краснодарский край",
+    "slug": "adler",
+    "url": "/adler/"
+  },
+  {
+    "id": 125,
+    "name": "Березники",
+    "region": "Пермский край",
+    "slug": "berezniki",
+    "url": "/berezniki/"
+  },
+  {
+    "id": 126,
+    "name": "Колпино",
+    "region": "Санкт-Петербург",
+    "slug": "kolpino",
+    "url": "/kolpino/"
+  },
+  {
+    "id": 127,
+    "name": "Коломна",
+    "region": "Московская область",
+    "slug": "kolomna",
+    "url": "/kolomna/"
+  },
+  {
+    "id": 128,
+    "name": "Майкоп",
+    "region": "Адыгея",
+    "slug": "majkop",
+    "url": "/majkop/"
+  },
+  {
+    "id": 129,
+    "name": "Одинцово",
+    "region": "Московская область",
+    "slug": "odincovo",
+    "url": "/odincovo/"
+  },
+  {
+    "id": 130,
+    "name": "Хасавюрт",
+    "region": "Дагестан",
+    "slug": "hasavyurt",
+    "url": "/hasavyurt/"
+  },
+  {
+    "id": 131,
+    "name": "Ковров",
+    "region": "Владимирская область",
+    "slug": "kovrov",
+    "url": "/kovrov/"
+  },
+  {
+    "id": 132,
+    "name": "Кисловодск",
+    "region": "Ставропольский край",
+    "slug": "kislovodsk",
+    "url": "/kislovodsk/"
+  },
+  {
+    "id": 133,
+    "name": "Нефтекамск",
+    "region": "Башкортостан",
+    "slug": "neftekamsk",
+    "url": "/neftekamsk/"
+  },
+  {
+    "id": 134,
+    "name": "Нефтеюганск",
+    "region": "Ханты-Мансийский АО — Югра",
+    "slug": "nefteyugansk",
+    "url": "/nefteyugansk/"
+  },
+  {
+    "id": 135,
+    "name": "Новочебоксарск",
+    "region": "Чувашия",
+    "slug": "novocheboksarsk",
+    "url": "/novocheboksarsk/"
+  },
+  {
+    "id": 136,
+    "name": "Серпухов",
+    "region": "Московская область",
+    "slug": "serpuhov",
+    "url": "/serpuhov/"
+  },
+  {
+    "id": 137,
+    "name": "Щелково",
+    "region": "Московская область",
+    "slug": "shchelkovo",
+    "url": "/shchelkovo/"
+  },
+  {
+    "id": 138,
+    "name": "Новомосковск",
+    "region": "Тульская область",
+    "slug": "novomoskovsk",
+    "url": "/novomoskovsk/"
+  },
+  {
+    "id": 139,
+    "name": "Батайск",
+    "region": "Ростовская область",
+    "slug": "batajsk",
+    "url": "/batajsk/"
+  },
+  {
+    "id": 140,
+    "name": "Первоуральск",
+    "region": "Свердловская область",
+    "slug": "pervouralsk",
+    "url": "/pervouralsk/"
+  },
+  {
+    "id": 141,
+    "name": "Домодедово",
+    "region": "Московская область",
+    "slug": "domodedovo",
+    "url": "/domodedovo/"
+  },
+  {
+    "id": 142,
+    "name": "Дербент",
+    "region": "Дагестан",
+    "slug": "derbent",
+    "url": "/derbent/"
+  },
+  {
+    "id": 143,
+    "name": "Черкесск",
+    "region": "Карачаево-Черкесия",
+    "slug": "cherkessk",
+    "url": "/cherkessk/"
+  },
+  {
+    "id": 144,
+    "name": "Орехово-Зуево",
+    "region": "Московская область",
+    "slug": "orekhovo-zuevo",
+    "url": "/orekhovo-zuevo/"
+  },
+  {
+    "id": 145,
+    "name": "Невинномысск",
+    "region": "Ставропольский край",
+    "slug": "nevinnomyssk",
+    "url": "/nevinnomyssk/"
+  },
+  {
+    "id": 146,
+    "name": "Димитровград",
+    "region": "Ульяновская область",
+    "slug": "dimitrovgrad",
+    "url": "/dimitrovgrad/"
+  },
+  {
+    "id": 147,
+    "name": "Назрань",
+    "region": "Ингушетия",
+    "slug": "nazran",
+    "url": "/nazran/"
+  },
+  {
+    "id": 148,
+    "name": "Кызыл",
+    "region": "Тыва",
+    "slug": "kyzyl",
+    "url": "/kyzyl/"
+  },
+  {
+    "id": 149,
+    "name": "Октябрьский",
+    "region": "Башкортостан",
+    "slug": "oktyabrskij",
+    "url": "/oktyabrskij/"
+  },
+  {
+    "id": 150,
+    "name": "Обнинск",
+    "region": "Калужская область",
+    "slug": "obninsk",
+    "url": "/obninsk/"
+  },
+  {
+    "id": 151,
+    "name": "Каспийск",
+    "region": "Дагестан",
+    "slug": "kaspijsk",
+    "url": "/kaspijsk/"
+  },
+  {
+    "id": 152,
+    "name": "Новый Уренгой",
+    "region": "Ямало-Ненецкий АО",
+    "slug": "novyj-urengoj",
+    "url": "/novyj-urengoj/"
+  },
+  {
+    "id": 153,
+    "name": "Раменское",
+    "region": "Московская область",
+    "slug": "ramenskoe",
+    "url": "/ramenskoe/"
+  },
+  {
+    "id": 154,
+    "name": "Камышин",
+    "region": "Волгоградская область",
+    "slug": "kamyshin",
+    "url": "/kamyshin/"
+  },
+  {
+    "id": 155,
+    "name": "Муром",
+    "region": "Владимирская область",
+    "slug": "murom",
+    "url": "/murom/"
+  },
+  {
+    "id": 156,
+    "name": "Жуковский",
+    "region": "Московская область",
+    "slug": "zhukovskij",
+    "url": "/zhukovskij/"
+  },
+  {
+    "id": 157,
+    "name": "Новошахтинск",
+    "region": "Ростовская область",
+    "slug": "novoshahtinsk",
+    "url": "/novoshahtinsk/"
+  },
+  {
+    "id": 158,
+    "name": "Северск",
+    "region": "Томская область",
+    "slug": "seversk",
+    "url": "/seversk/"
+  },
+  {
+    "id": 159,
+    "name": "Ессентуки",
+    "region": "Ставропольский край",
+    "slug": "essentuki",
+    "url": "/essentuki/"
+  },
+  {
+    "id": 160,
+    "name": "Ноябрьск",
+    "region": "Ямало-Ненецкий АО",
+    "slug": "noyabrsk",
+    "url": "/noyabrsk/"
+  },
+  {
+    "id": 161,
+    "name": "Артём",
+    "region": "Приморский край",
+    "slug": "artyom",
+    "url": "/artyom/"
+  },
+  {
+    "id": 162,
+    "name": "Пушкино",
+    "region": "Московская область",
+    "slug": "pushkino",
+    "url": "/pushkino/"
+  },
+  {
+    "id": 163,
+    "name": "Евпатория",
+    "region": "Крым",
+    "slug": "evpatoriya",
+    "url": "/evpatoriya/"
+  },
+  {
+    "id": 164,
+    "name": "Пушкин",
+    "region": "Санкт-Петербург",
+    "slug": "pushkin",
+    "url": "/pushkin/"
+  },
+  {
+    "id": 165,
+    "name": "Ачинск",
+    "region": "Красноярский край",
+    "slug": "achinsk",
+    "url": "/achinsk/"
+  },
+  {
+    "id": 166,
+    "name": "Елец",
+    "region": "Липецкая область",
+    "slug": "elec",
+    "url": "/elec/"
+  },
+  {
+    "id": 167,
+    "name": "Сергиев Посад",
+    "region": "Московская область",
+    "slug": "sergiev-posad",
+    "url": "/sergiev-posad/"
+  },
+  {
+    "id": 168,
+    "name": "Арзамас",
+    "region": "Нижегородская область",
+    "slug": "arzamas",
+    "url": "/arzamas/"
+  },
+  {
+    "id": 169,
+    "name": "Долгопрудный",
+    "region": "Московская область",
+    "slug": "dolgoprudnyj",
+    "url": "/dolgoprudnyj/"
+  },
+  {
+    "id": 170,
+    "name": "Элиста",
+    "region": "Калмыкия",
+    "slug": "ehlista",
+    "url": "/ehlista/"
+  },
+  {
+    "id": 171,
+    "name": "Бердск",
+    "region": "Новосибирская область",
+    "slug": "berdsk",
+    "url": "/berdsk/"
+  },
+  {
+    "id": 172,
+    "name": "Новокуйбышевск",
+    "region": "Самарская область",
+    "slug": "novokujbyshevsk",
+    "url": "/novokujbyshevsk/"
+  },
+  {
+    "id": 173,
+    "name": "Ногинск",
+    "region": "Московская область",
+    "slug": "noginsk",
+    "url": "/noginsk/"
+  },
+  {
+    "id": 174,
+    "name": "Реутов",
+    "region": "Московская область",
+    "slug": "reutov",
+    "url": "/reutov/"
+  },
+  {
+    "id": 175,
+    "name": "Зеленодольск",
+    "region": "Татарстан",
+    "slug": "zelenodolsk",
+    "url": "/zelenodolsk/"
+  },
+  {
+    "id": 176,
+    "name": "Тобольск",
+    "region": "Тюменская область",
+    "slug": "tobolsk",
+    "url": "/tobolsk/"
+  },
+  {
+    "id": 177,
+    "name": "Ханты-Мансийск",
+    "region": "Ханты-Мансийский АО — Югра",
+    "slug": "hanty-mansijsk",
+    "url": "/hanty-mansijsk/"
+  },
+  {
+    "id": 178,
+    "name": "Воткинск",
+    "region": "Удмуртия",
+    "slug": "votkinsk",
+    "url": "/votkinsk/"
+  },
+  {
+    "id": 179,
+    "name": "Сарапул",
+    "region": "Удмуртия",
+    "slug": "sarapul",
+    "url": "/sarapul/"
+  },
+  {
+    "id": 180,
+    "name": "Междуреченск",
+    "region": "Кемеровская область",
+    "slug": "mezhdurechensk",
+    "url": "/mezhdurechensk/"
+  },
+  {
+    "id": 181,
+    "name": "Ухта",
+    "region": "Коми",
+    "slug": "uhta",
+    "url": "/uhta/"
+  },
+  {
+    "id": 182,
+    "name": "Серов",
+    "region": "Свердловская область",
+    "slug": "serov",
+    "url": "/serov/"
+  },
+  {
+    "id": 183,
+    "name": "Ленинск-Кузнецкий",
+    "region": "Кемеровская область",
+    "slug": "leninsk-kuzneckij",
+    "url": "/leninsk-kuzneckij/"
+  },
+  {
+    "id": 184,
+    "name": "Гатчина",
+    "region": "Ленинградская область",
+    "slug": "gatchina",
+    "url": "/gatchina/"
+  },
+  {
+    "id": 185,
+    "name": "Саров",
+    "region": "Нижегородская область",
+    "slug": "sarov",
+    "url": "/sarov/"
+  },
+  {
+    "id": 186,
+    "name": "Соликамск",
+    "region": "Пермский край",
+    "slug": "solikamsk",
+    "url": "/solikamsk/"
+  },
+  {
+    "id": 187,
+    "name": "Воскресенск",
+    "region": "Московская область",
+    "slug": "voskresensk",
+    "url": "/voskresensk/"
+  },
+  {
+    "id": 188,
+    "name": "Мичуринск",
+    "region": "Тамбовская область",
+    "slug": "michurinsk",
+    "url": "/michurinsk/"
+  },
+  {
+    "id": 189,
+    "name": "Глазов",
+    "region": "Удмуртия",
+    "slug": "glazov",
+    "url": "/glazov/"
+  },
+  {
+    "id": 190,
+    "name": "Великие Луки",
+    "region": "Псковская область",
+    "slug": "velikie-luki",
+    "url": "/velikie-luki/"
+  },
+  {
+    "id": 191,
+    "name": "Магадан",
+    "region": "Магаданская область",
+    "slug": "magadan",
+    "url": "/magadan/"
+  },
+  {
+    "id": 192,
+    "name": "Киселёвск",
+    "region": "Кемеровская область",
+    "slug": "kiselyovsk",
+    "url": "/kiselyovsk/"
+  },
+  {
+    "id": 193,
+    "name": "Канск",
+    "region": "Красноярский край",
+    "slug": "kansk",
+    "url": "/kansk/"
+  },
+  {
+    "id": 194,
+    "name": "Каменск-Шахтинский",
+    "region": "Ростовская область",
+    "slug": "kamensk-shahtinskij",
+    "url": "/kamensk-shahtinskij/"
+  },
+  {
+    "id": 195,
+    "name": "Новотроицк",
+    "region": "Оренбургская область",
+    "slug": "novotroick",
+    "url": "/novotroick/"
+  },
+  {
+    "id": 196,
+    "name": "Михайловск",
+    "region": "Ставропольский край",
+    "slug": "mihajlovsk",
+    "url": "/mihajlovsk/"
+  },
+  {
+    "id": 197,
+    "name": "Губкин",
+    "region": "Белгородская область",
+    "slug": "gubkin",
+    "url": "/gubkin/"
+  },
+  {
+    "id": 198,
+    "name": "Бузулук",
+    "region": "Оренбургская область",
+    "slug": "buzuluk",
+    "url": "/buzuluk/"
+  },
+  {
+    "id": 199,
+    "name": "Бугульма",
+    "region": "Татарстан",
+    "slug": "bugulma",
+    "url": "/bugulma/"
+  },
+  {
+    "id": 200,
+    "name": "Ейск",
+    "region": "Краснодарский край",
+    "slug": "ejsk",
+    "url": "/ejsk/"
+  },
+  {
+    "id": 201,
+    "name": "Железногорск",
+    "region": "Курская область",
+    "slug": "zheleznogorsk",
+    "url": "/zheleznogorsk/"
+  },
+  {
+    "id": 202,
+    "name": "Кинешма",
+    "region": "Ивановская область",
+    "slug": "kineshma",
+    "url": "/kineshma/"
+  },
+  {
+    "id": 203,
+    "name": "Чайковский",
+    "region": "Пермский край",
+    "slug": "chajkovskij",
+    "url": "/chajkovskij/"
+  },
+  {
+    "id": 204,
+    "name": "Кузнецк",
+    "region": "Пензенская область",
+    "slug": "kuzneck",
+    "url": "/kuzneck/"
+  },
+  {
+    "id": 205,
+    "name": "Озёрск",
+    "region": "Челябинская область",
+    "slug": "ozyorsk",
+    "url": "/ozyorsk/"
+  },
+  {
+    "id": 206,
+    "name": "Юрга",
+    "region": "Кемеровская область",
+    "slug": "yurga",
+    "url": "/yurga/"
+  },
+  {
+    "id": 207,
+    "name": "Новоуральск",
+    "region": "Свердловская область",
+    "slug": "novouralsk",
+    "url": "/novouralsk/"
+  },
+  {
+    "id": 208,
+    "name": "Азов",
+    "region": "Ростовская область",
+    "slug": "azov",
+    "url": "/azov/"
+  },
+  {
+    "id": 209,
+    "name": "Кропоткин",
+    "region": "Краснодарский край",
+    "slug": "kropotkin",
+    "url": "/kropotkin/"
+  },
+  {
+    "id": 210,
+    "name": "Петергоф",
+    "region": "Санкт-Петербург",
+    "slug": "petergof",
+    "url": "/petergof/"
+  },
+  {
+    "id": 211,
+    "name": "Ялта",
+    "region": "Крым",
+    "slug": "yalta",
+    "url": "/yalta/"
+  },
+  {
+    "id": 212,
+    "name": "Усть-Илимск",
+    "region": "Иркутская область",
+    "slug": "ust-ilimsk",
+    "url": "/ust-ilimsk/"
+  },
+  {
+    "id": 213,
+    "name": "Клин",
+    "region": "Московская область",
+    "slug": "klin",
+    "url": "/klin/"
+  },
+  {
+    "id": 214,
+    "name": "Выборг",
+    "region": "Ленинградская область",
+    "slug": "vyborg",
+    "url": "/vyborg/"
+  },
+  {
+    "id": 215,
+    "name": "Бор",
+    "region": "Нижегородская область",
+    "slug": "bor",
+    "url": "/bor/"
+  },
+  {
+    "id": 216,
+    "name": "Усолье-Сибирское",
+    "region": "Иркутская область",
+    "slug": "usole-sibirskoe",
+    "url": "/usole-sibirskoe/"
+  },
+  {
+    "id": 217,
+    "name": "Балашов",
+    "region": "Саратовская область",
+    "slug": "balashov",
+    "url": "/balashov/"
+  },
+  {
+    "id": 218,
+    "name": "Шадринск",
+    "region": "Курганская область",
+    "slug": "shadrinsk",
+    "url": "/shadrinsk/"
+  },
+  {
+    "id": 219,
+    "name": "Минеральные Воды",
+    "region": "Ставропольский край",
+    "slug": "mineralnye-vody",
+    "url": "/mineralnye-vody/"
+  },
+  {
+    "id": 220,
+    "name": "Анапа",
+    "region": "Краснодарский край",
+    "slug": "anapa",
+    "url": "/anapa/"
+  },
+  {
+    "id": 221,
+    "name": "Дубна",
+    "region": "Московская область",
+    "slug": "dubna",
+    "url": "/dubna/"
+  },
+  {
+    "id": 222,
+    "name": "Геленджик",
+    "region": "Краснодарский край",
+    "slug": "gelendzhik",
+    "url": "/gelendzhik/"
+  },
+  {
+    "id": 223,
+    "name": "Черногорск",
+    "region": "Хакасия",
+    "slug": "chernogorsk",
+    "url": "/chernogorsk/"
+  },
+  {
+    "id": 224,
+    "name": "Ивантеевка",
+    "region": "Московская область",
+    "slug": "ivanteevka",
+    "url": "/ivanteevka/"
+  },
+  {
+    "id": 225,
+    "name": "Лобня",
+    "region": "Московская область",
+    "slug": "lobnya",
+    "url": "/lobnya/"
+  },
+  {
+    "id": 226,
+    "name": "Биробиджан",
+    "region": "Еврейская АО",
+    "slug": "birobidzhan",
+    "url": "/birobidzhan/"
+  },
+  {
+    "id": 227,
+    "name": "Елабуга",
+    "region": "Татарстан",
+    "slug": "elabuga",
+    "url": "/elabuga/"
+  },
+  {
+    "id": 228,
+    "name": "Егорьевск",
+    "region": "Московская область",
+    "slug": "egorevsk",
+    "url": "/egorevsk/"
+  },
+  {
+    "id": 229,
+    "name": "Новоалтайск",
+    "region": "Алтайский край",
+    "slug": "novoaltajsk",
+    "url": "/novoaltajsk/"
+  },
+  {
+    "id": 230,
+    "name": "Кирово-Чепецк",
+    "region": "Кировская область",
+    "slug": "kirovo-chepeck",
+    "url": "/kirovo-chepeck/"
+  },
+  {
+    "id": 231,
+    "name": "Чапаевск",
+    "region": "Самарская область",
+    "slug": "chapaevsk",
+    "url": "/chapaevsk/"
+  },
+  {
+    "id": 232,
+    "name": "Белово",
+    "region": "Кемеровская область",
+    "slug": "belovo",
+    "url": "/belovo/"
+  },
+  {
+    "id": 233,
+    "name": "Анжеро-Судженск",
+    "region": "Кемеровская область",
+    "slug": "anzhero-sudzhensk",
+    "url": "/anzhero-sudzhensk/"
+  },
+  {
+    "id": 234,
+    "name": "Чехов",
+    "region": "Московская область",
+    "slug": "chekhov",
+    "url": "/chekhov/"
+  },
+  {
+    "id": 235,
+    "name": "Всеволожск",
+    "region": "Ленинградская область",
+    "slug": "vsevolozhsk",
+    "url": "/vsevolozhsk/"
+  },
+  {
+    "id": 236,
+    "name": "Верхняя Пышма",
+    "region": "Свердловская область",
+    "slug": "verhnyaya-pyshma",
+    "url": "/verhnyaya-pyshma/"
+  },
+  {
+    "id": 237,
+    "name": "Георгиевск",
+    "region": "Ставропольский край",
+    "slug": "georgievsk",
+    "url": "/georgievsk/"
+  },
+  {
+    "id": 238,
+    "name": "Минусинск",
+    "region": "Красноярский край",
+    "slug": "minusinsk",
+    "url": "/minusinsk/"
+  },
+  {
+    "id": 239,
+    "name": "Туймазы",
+    "region": "Башкортостан",
+    "slug": "tujmazy",
+    "url": "/tujmazy/"
+  },
+  {
+    "id": 240,
+    "name": "Сосновый Бор",
+    "region": "Ленинградская область",
+    "slug": "sosnovyj-bor",
+    "url": "/sosnovyj-bor/"
+  },
+  {
+    "id": 241,
+    "name": "Феодосия",
+    "region": "Крым",
+    "slug": "feodosiya",
+    "url": "/feodosiya/"
+  },
+  {
+    "id": 242,
+    "name": "Кстово",
+    "region": "Нижегородская область",
+    "slug": "kstovo",
+    "url": "/kstovo/"
+  },
+  {
+    "id": 243,
+    "name": "Дмитров",
+    "region": "Московская область",
+    "slug": "dmitrov",
+    "url": "/dmitrov/"
+  },
+  {
+    "id": 244,
+    "name": "Белогорск",
+    "region": "Амурская область",
+    "slug": "belogorsk",
+    "url": "/belogorsk/"
+  },
+  {
+    "id": 245,
+    "name": "Ступино",
+    "region": "Московская область",
+    "slug": "stupino",
+    "url": "/stupino/"
+  },
+  {
+    "id": 246,
+    "name": "Гуково",
+    "region": "Ростовская область",
+    "slug": "gukovo",
+    "url": "/gukovo/"
+  },
+  {
+    "id": 247,
+    "name": "Кунгур",
+    "region": "Пермский край",
+    "slug": "kungur",
+    "url": "/kungur/"
+  },
+  {
+    "id": 248,
+    "name": "Славянск-на-Кубани",
+    "region": "Краснодарский край",
+    "slug": "slavyansk-na-kubani",
+    "url": "/slavyansk-na-kubani/"
+  },
+  {
+    "id": 249,
+    "name": "Белорецк",
+    "region": "Башкортостан",
+    "slug": "beloreck",
+    "url": "/beloreck/"
+  },
+  {
+    "id": 250,
+    "name": "Павловский Посад",
+    "region": "Московская область",
+    "slug": "pavlovskij-posad",
+    "url": "/pavlovskij-posad/"
+  },
+  {
+    "id": 251,
+    "name": "Ишимбай",
+    "region": "Башкортостан",
+    "slug": "ishimbaj",
+    "url": "/ishimbaj/"
+  },
+  {
+    "id": 252,
+    "name": "Ишим",
+    "region": "Тюменская область",
+    "slug": "ishim",
+    "url": "/ishim/"
+  },
+  {
+    "id": 253,
+    "name": "Видное",
+    "region": "Московская область",
+    "slug": "vidnoe",
+    "url": "/vidnoe/"
+  },
+  {
+    "id": 254,
+    "name": "Заречный",
+    "region": "Пензенская область",
+    "slug": "zarechnyj",
+    "url": "/zarechnyj/"
+  },
+  {
+    "id": 255,
+    "name": "Когалым",
+    "region": "Ханты-Мансийский АО — Югра",
+    "slug": "kogalym",
+    "url": "/kogalym/"
+  },
+  {
+    "id": 256,
+    "name": "Асбест",
+    "region": "Свердловская область",
+    "slug": "asbest",
+    "url": "/asbest/"
+  },
+  {
+    "id": 257,
+    "name": "Буйнакск",
+    "region": "Дагестан",
+    "slug": "bujnaksk",
+    "url": "/bujnaksk/"
+  },
+  {
+    "id": 258,
+    "name": "Вольск",
+    "region": "Саратовская область",
+    "slug": "volsk",
+    "url": "/volsk/"
+  },
+  {
+    "id": 259,
+    "name": "Донской",
+    "region": "Тульская область",
+    "slug": "donskoj",
+    "url": "/donskoj/"
+  },
+  {
+    "id": 260,
+    "name": "Горно-Алтайск",
+    "region": "Алтай",
+    "slug": "gorno-altajsk",
+    "url": "/gorno-altajsk/"
+  },
+  {
+    "id": 261,
+    "name": "Лениногорск",
+    "region": "Татарстан",
+    "slug": "leninogorsk",
+    "url": "/leninogorsk/"
+  },
+  {
+    "id": 262,
+    "name": "Россошь",
+    "region": "Воронежская область",
+    "slug": "rossosh",
+    "url": "/rossosh/"
+  },
+  {
+    "id": 263,
+    "name": "Туапсе",
+    "region": "Краснодарский край",
+    "slug": "tuapse",
+    "url": "/tuapse/"
+  },
+  {
+    "id": 264,
+    "name": "Клинцы",
+    "region": "Брянская область",
+    "slug": "klincy",
+    "url": "/klincy/"
+  },
+  {
+    "id": 265,
+    "name": "Будённовск",
+    "region": "Ставропольский край",
+    "slug": "budyonnovsk",
+    "url": "/budyonnovsk/"
+  },
+  {
+    "id": 266,
+    "name": "Борисоглебск",
+    "region": "Воронежская область",
+    "slug": "borisoglebsk",
+    "url": "/borisoglebsk/"
+  },
+  {
+    "id": 267,
+    "name": "Ревда",
+    "region": "Свердловская область",
+    "slug": "revda",
+    "url": "/revda/"
+  },
+  {
+    "id": 268,
+    "name": "Лысьва",
+    "region": "Пермский край",
+    "slug": "lysva",
+    "url": "/lysva/"
+  },
+  {
+    "id": 269,
+    "name": "Полевской",
+    "region": "Свердловская область",
+    "slug": "polevskoj",
+    "url": "/polevskoj/"
+  },
+  {
+    "id": 270,
+    "name": "Наро-Фоминск",
+    "region": "Московская область",
+    "slug": "naro-fominsk",
+    "url": "/naro-fominsk/"
+  },
+  {
+    "id": 271,
+    "name": "Котлас",
+    "region": "Архангельская область",
+    "slug": "kotlas",
+    "url": "/kotlas/"
+  },
+  {
+    "id": 272,
+    "name": "Сибай",
+    "region": "Башкортостан",
+    "slug": "sibaj",
+    "url": "/sibaj/"
+  },
+  {
+    "id": 273,
+    "name": "Лабинск",
+    "region": "Краснодарский край",
+    "slug": "labinsk",
+    "url": "/labinsk/"
+  },
+  {
+    "id": 274,
+    "name": "Кумертау",
+    "region": "Башкортостан",
+    "slug": "kumertau",
+    "url": "/kumertau/"
+  },
+  {
+    "id": 275,
+    "name": "Чистополь",
+    "region": "Татарстан",
+    "slug": "chistopol",
+    "url": "/chistopol/"
+  },
+  {
+    "id": 276,
+    "name": "Фрязино",
+    "region": "Московская область",
+    "slug": "fryazino",
+    "url": "/fryazino/"
+  },
+  {
+    "id": 277,
+    "name": "Ржев",
+    "region": "Тверская область",
+    "slug": "rzhev",
+    "url": "/rzhev/"
+  },
+  {
+    "id": 278,
+    "name": "Лесосибирск",
+    "region": "Красноярский край",
+    "slug": "lesosibirsk",
+    "url": "/lesosibirsk/"
+  },
+  {
+    "id": 279,
+    "name": "Александров",
+    "region": "Владимирская область",
+    "slug": "aleksandrov",
+    "url": "/aleksandrov/"
+  },
+  {
+    "id": 280,
+    "name": "Белебей",
+    "region": "Башкортостан",
+    "slug": "belebej",
+    "url": "/belebej/"
+  },
+  {
+    "id": 281,
+    "name": "Тихорецк",
+    "region": "Краснодарский край",
+    "slug": "tihoreck",
+    "url": "/tihoreck/"
+  },
+  {
+    "id": 282,
+    "name": "Шуя",
+    "region": "Ивановская область",
+    "slug": "shuya",
+    "url": "/shuya/"
+  },
+  {
+    "id": 283,
+    "name": "Мелеуз",
+    "region": "Башкортостан",
+    "slug": "meleuz",
+    "url": "/meleuz/"
+  },
+  {
+    "id": 284,
+    "name": "Михайловка",
+    "region": "Волгоградская область",
+    "slug": "mihajlovka",
+    "url": "/mihajlovka/"
+  },
+  {
+    "id": 285,
+    "name": "Алексин",
+    "region": "Тульская область",
+    "slug": "aleksin",
+    "url": "/aleksin/"
+  },
+  {
+    "id": 286,
+    "name": "Сальск",
+    "region": "Ростовская область",
+    "slug": "salsk",
+    "url": "/salsk/"
+  },
+  {
+    "id": 287,
+    "name": "Павлово",
+    "region": "Нижегородская область",
+    "slug": "pavlovo",
+    "url": "/pavlovo/"
+  },
+  {
+    "id": 288,
+    "name": "Избербаш",
+    "region": "Дагестан",
+    "slug": "izberbash",
+    "url": "/izberbash/"
+  },
+  {
+    "id": 289,
+    "name": "Воркута",
+    "region": "Коми",
+    "slug": "vorkuta",
+    "url": "/vorkuta/"
+  },
+  {
+    "id": 290,
+    "name": "Щёкино",
+    "region": "Тульская область",
+    "slug": "shchyokino",
+    "url": "/shchyokino/"
+  },
+  {
+    "id": 291,
+    "name": "Тихвин",
+    "region": "Ленинградская область",
+    "slug": "tihvin",
+    "url": "/tihvin/"
+  },
+  {
+    "id": 292,
+    "name": "Прохладный",
+    "region": "Кабардино-Балкария",
+    "slug": "prohladnyj",
+    "url": "/prohladnyj/"
+  },
+  {
+    "id": 293,
+    "name": "Нягань",
+    "region": "Ханты-Мансийский АО — Югра",
+    "slug": "nyagan",
+    "url": "/nyagan/"
+  },
+  {
+    "id": 294,
+    "name": "Лыткарино",
+    "region": "Московская область",
+    "slug": "lytkarino",
+    "url": "/lytkarino/"
+  },
+  {
+    "id": 295,
+    "name": "Краснотурьинск",
+    "region": "Свердловская область",
+    "slug": "krasnoturinsk",
+    "url": "/krasnoturinsk/"
+  },
+  {
+    "id": 296,
+    "name": "Крымск",
+    "region": "Краснодарский край",
+    "slug": "krymsk",
+    "url": "/krymsk/"
+  },
+  {
+    "id": 297,
+    "name": "Нерюнгри",
+    "region": "Якутия",
+    "slug": "neryungri",
+    "url": "/neryungri/"
+  },
+  {
+    "id": 298,
+    "name": "Берёзовский",
+    "region": "Свердловская область",
+    "slug": "beryozovskij",
+    "url": "/beryozovskij/"
+  },
+  {
+    "id": 299,
+    "name": "Искитим",
+    "region": "Новосибирская область",
+    "slug": "iskitim",
+    "url": "/iskitim/"
+  },
+  {
+    "id": 300,
+    "name": "Апатиты",
+    "region": "Мурманская область",
+    "slug": "apatity",
+    "url": "/apatity/"
+  },
+  {
+    "id": 301,
+    "name": "Климовск",
+    "region": "Московская область",
+    "slug": "klimovsk",
+    "url": "/klimovsk/"
+  },
+  {
+    "id": 302,
+    "name": "Гусь-Хрустальный",
+    "region": "Владимирская область",
+    "slug": "gus-hrustalnyj",
+    "url": "/gus-hrustalnyj/"
+  },
+  {
+    "id": 303,
+    "name": "Дзержинский",
+    "region": "Московская область",
+    "slug": "dzerzhinskij",
+    "url": "/dzerzhinskij/"
+  },
+  {
+    "id": 304,
+    "name": "Волжск",
+    "region": "Марий Эл",
+    "slug": "volzhsk",
+    "url": "/volzhsk/"
+  },
+  {
+    "id": 305,
+    "name": "Жигулёвск",
+    "region": "Самарская область",
+    "slug": "zhigulyovsk",
+    "url": "/zhigulyovsk/"
+  },
+  {
+    "id": 306,
+    "name": "Лиски",
+    "region": "Воронежская область",
+    "slug": "liski",
+    "url": "/liski/"
+  },
+  {
+    "id": 307,
+    "name": "Свободный",
+    "region": "Амурская область",
+    "slug": "svobodnyj",
+    "url": "/svobodnyj/"
+  },
+  {
+    "id": 308,
+    "name": "Краснокамск",
+    "region": "Пермский край",
+    "slug": "krasnokamsk",
+    "url": "/krasnokamsk/"
+  },
+  {
+    "id": 309,
+    "name": "Выкса",
+    "region": "Нижегородская область",
+    "slug": "vyksa",
+    "url": "/vyksa/"
+  },
+  {
+    "id": 310,
+    "name": "Вязьма",
+    "region": "Смоленская область",
+    "slug": "vyazma",
+    "url": "/vyazma/"
+  },
+  {
+    "id": 311,
+    "name": "Краснокаменск",
+    "region": "Забайкальский край",
+    "slug": "krasnokamensk",
+    "url": "/krasnokamensk/"
+  },
+  {
+    "id": 312,
+    "name": "Арсеньев",
+    "region": "Приморский край",
+    "slug": "arsenev",
+    "url": "/arsenev/"
+  },
+  {
+    "id": 313,
+    "name": "Солнечногорск",
+    "region": "Московская область",
+    "slug": "solnechnogorsk",
+    "url": "/solnechnogorsk/"
+  },
+  {
+    "id": 314,
+    "name": "Тимашёвск",
+    "region": "Краснодарский край",
+    "slug": "timashyovsk",
+    "url": "/timashyovsk/"
+  },
+  {
+    "id": 315,
+    "name": "Белореченск",
+    "region": "Краснодарский край",
+    "slug": "belorechensk",
+    "url": "/belorechensk/"
+  },
+  {
+    "id": 316,
+    "name": "Кириши",
+    "region": "Ленинградская область",
+    "slug": "kirishi",
+    "url": "/kirishi/"
+  },
+  {
+    "id": 317,
+    "name": "Узловая",
+    "region": "Тульская область",
+    "slug": "uzlovaya",
+    "url": "/uzlovaya/"
+  },
+  {
+    "id": 318,
+    "name": "Черемхово",
+    "region": "Иркутская область",
+    "slug": "cheremhovo",
+    "url": "/cheremhovo/"
+  },
+  {
+    "id": 319,
+    "name": "Североморск",
+    "region": "Мурманская область",
+    "slug": "severomorsk",
+    "url": "/severomorsk/"
+  },
+  {
+    "id": 320,
+    "name": "Боровичи",
+    "region": "Новгородская область",
+    "slug": "borovichi",
+    "url": "/borovichi/"
+  },
+  {
+    "id": 321,
+    "name": "Рославль",
+    "region": "Смоленская область",
+    "slug": "roslavl",
+    "url": "/roslavl/"
+  },
+  {
+    "id": 322,
+    "name": "Назарово",
+    "region": "Красноярский край",
+    "slug": "nazarovo",
+    "url": "/nazarovo/"
+  },
+  {
+    "id": 323,
+    "name": "Московский",
+    "region": "Москва",
+    "slug": "moskovskij",
+    "url": "/moskovskij/"
+  }
+]

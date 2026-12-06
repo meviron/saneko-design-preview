@@ -1,0 +1,567 @@
+{
+  "/": {
+    "title": "Санитарный сервис для дома и бизнеса",
+    "kind": "Главная",
+    "source_template": "public/views/home.php"
+  },
+  "/uslugi/": {
+    "title": "Все услуги",
+    "kind": "Каталог услуг",
+    "source_template": "public/views/services.php"
+  },
+  "/goroda/": {
+    "title": "Города и регионы",
+    "kind": "География",
+    "source_template": "public/views/cities.php"
+  },
+  "/dezinsekciya/": {
+    "title": "Дезинсекция / уничтожение насекомых",
+    "kind": "Направление услуг",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-klopov/": {
+    "title": "Уничтожение клопов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-tarakanov/": {
+    "title": "Уничтожение тараканов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-muravyev/": {
+    "title": "Уничтожение муравьёв",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-bloh/": {
+    "title": "Уничтожение блох",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-os-i-shershnej/": {
+    "title": "Уничтожение ос и шершней",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-muh/": {
+    "title": "Уничтожение мух",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-moli/": {
+    "title": "Уничтожение моли",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-moshek/": {
+    "title": "Уничтожение мошек",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-mokrits/": {
+    "title": "Уничтожение мокриц",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-cheshuynits/": {
+    "title": "Уничтожение чешуйниц",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-kozheedov/": {
+    "title": "Уничтожение кожеедов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-senoedov/": {
+    "title": "Уничтожение сеноедов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/obrabotka-territorij/": {
+    "title": "Обработка территорий и участков",
+    "kind": "Направление услуг",
+    "source_template": "public/views/page.php"
+  },
+  "/obrabotka-ot-kleshchey/": {
+    "title": "Обработка участка от клещей",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/obrabotka-ot-komarov/": {
+    "title": "Обработка участка от комаров",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-borschevika/": {
+    "title": "Уничтожение борщевика",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/obrabotka-ot-sornyakov/": {
+    "title": "Обработка от сорняков",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-krotov/": {
+    "title": "Борьба с кротами",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/kompleksnaya-obrabotka-uchastka/": {
+    "title": "Комплексная обработка участка",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/deratizaciya/": {
+    "title": "Дератизация / уничтожение грызунов",
+    "kind": "Направление услуг",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-krys/": {
+    "title": "Уничтожение крыс",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/unichtozhenie-myshej/": {
+    "title": "Уничтожение мышей",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya/": {
+    "title": "Дезинфекция",
+    "kind": "Направление услуг",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-pomeshchenij/": {
+    "title": "Дезинфекция помещений",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-kvartir/": {
+    "title": "Дезинфекция квартир",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-chastnykh-domov/": {
+    "title": "Дезинфекция частных домов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-ofisov/": {
+    "title": "Дезинфекция офисов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-predpriyatiy/": {
+    "title": "Дезинфекция предприятий",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-skladov/": {
+    "title": "Дезинфекция складов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-podvalov/": {
+    "title": "Дезинфекция подвалов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-ventilyatsii/": {
+    "title": "Дезинфекция вентиляции",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-transporta/": {
+    "title": "Дезинфекция транспорта",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-avtotransporta/": {
+    "title": "Дезинфекция автотранспорта",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-musoroprovodov/": {
+    "title": "Дезинфекция мусоропроводов и контейнерных площадок",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-bassejna/": {
+    "title": "Дезинфекция бассейнов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-ban-i-saun/": {
+    "title": "Дезинфекция бань и саун",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/udalenie-pleseni/": {
+    "title": "Удаление плесени и грибка",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/dezinfekciya-posle-smerti/": {
+    "title": "Дезинфекция после смерти",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/udalenie-zapahov/": {
+    "title": "Удаление неприятных запахов / дезодорация",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/ozonirovanie/": {
+    "title": "Озонирование помещений",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya/": {
+    "title": "Фумигация",
+    "kind": "Направление услуг",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-zerna/": {
+    "title": "Фумигация зерна",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-derevyannoj-tary/": {
+    "title": "Фумигация деревянной тары",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-drevesiny/": {
+    "title": "Фумигация древесины",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-sklada/": {
+    "title": "Фумигация складов",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-kontejnerov/": {
+    "title": "Фумигация контейнеров",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-pomeshchenij/": {
+    "title": "Фумигация помещений",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-ot-koroeda/": {
+    "title": "Фумигация от короеда",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fitosanitarnaya-obrabotka-ispm-15/": {
+    "title": "Фитосанитарная обработка и ISPM 15",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/fumigaciya-gruzov/": {
+    "title": "Фумигация грузов и продукции",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/demerkurizatsiya/": {
+    "title": "Демеркуризация / удаление ртути",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/": {
+    "title": "Решения для бизнеса",
+    "kind": "Бизнес",
+    "source_template": "public/views/business.php"
+  },
+  "/pest-kontrol/": {
+    "title": "Пест-контроль / ХАССП",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/abonentskoe-obsluzhivanie/": {
+    "title": "Абонентское санитарное обслуживание",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/setevoj-biznes/": {
+    "title": "Обслуживание сетевых объектов по России",
+    "kind": "Услуга",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/restorany-i-kafe/": {
+    "title": "Рестораны, кафе и общепит",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/pishchevye-proizvodstva/": {
+    "title": "Пищевые производства",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/sklady-i-logistika/": {
+    "title": "Склады и логистика",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/magaziny-i-torgovye-centry/": {
+    "title": "Магазины и торговые центры",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/gostinicy-i-oteli/": {
+    "title": "Гостиницы и отели",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/ofisy-i-biznes-centry/": {
+    "title": "Офисы и бизнес-центры",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/uk-tszh-zhkh/": {
+    "title": "УК, ТСЖ и ЖКХ",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/obrazovatelnye-uchrezhdeniya/": {
+    "title": "Образовательные учреждения",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/biznesu/medicinskie-uchrezhdeniya/": {
+    "title": "Медицинские учреждения",
+    "kind": "Отрасль бизнеса",
+    "source_template": "public/views/page.php"
+  },
+  "/ceny/": {
+    "title": "Цены",
+    "kind": "Цены",
+    "source_template": "public/views/prices.php"
+  },
+  "/o-kompanii/": {
+    "title": "О компании",
+    "kind": "О компании",
+    "source_template": "public/views/company.php"
+  },
+  "/preparaty-i-oborudovanie/": {
+    "title": "Препараты и оборудование",
+    "kind": "Доверие и методы",
+    "source_template": "public/views/page.php"
+  },
+  "/garantiya/": {
+    "title": "Гарантия",
+    "kind": "Доверие и методы",
+    "source_template": "public/views/page.php"
+  },
+  "/nashi-raboty/": {
+    "title": "Типовые ситуации при санитарной обработке",
+    "kind": "Типовые ситуации",
+    "source_template": "public/views/cases.php"
+  },
+  "/instrukcii/": {
+    "title": "Инструкции",
+    "kind": "Инструкции",
+    "source_template": "public/views/knowledge.php"
+  },
+  "/podgotovka-k-obrabotke/": {
+    "title": "Как подготовиться к обработке",
+    "kind": "Руководство",
+    "source_template": "public/views/guide.php"
+  },
+  "/posle-obrabotki/": {
+    "title": "Что делать после обработки",
+    "kind": "Руководство",
+    "source_template": "public/views/guide.php"
+  },
+  "/bezopasnost/": {
+    "title": "Безопасность для людей и животных",
+    "kind": "Руководство",
+    "source_template": "public/views/guide.php"
+  },
+  "/metody-obrabotki/": {
+    "title": "Методы обработки",
+    "kind": "Руководство",
+    "source_template": "public/views/guide.php"
+  },
+  "/holodnyj-tuman/": {
+    "title": "Холодный туман",
+    "kind": "Руководство",
+    "source_template": "public/views/guide.php"
+  },
+  "/goryachij-tuman/": {
+    "title": "Горячий туман",
+    "kind": "Руководство",
+    "source_template": "public/views/guide.php"
+  },
+  "/barernaya-obrabotka/": {
+    "title": "Барьерная обработка",
+    "kind": "Руководство",
+    "source_template": "public/views/guide.php"
+  },
+  "/faq/": {
+    "title": "Частые вопросы",
+    "kind": "Вопросы и ответы",
+    "source_template": "public/views/faq.php"
+  },
+  "/kontakty/": {
+    "title": "Контакты",
+    "kind": "Контакты",
+    "source_template": "public/views/contacts.php"
+  },
+  "/moskva/": {
+    "title": "Москва",
+    "kind": "Город",
+    "source_template": "public/views/city.php"
+  },
+  "/sankt-peterburg/": {
+    "title": "Санкт-Петербург",
+    "kind": "Город",
+    "source_template": "public/views/city.php"
+  },
+  "/novosibirsk/": {
+    "title": "Новосибирск",
+    "kind": "Город",
+    "source_template": "public/views/city.php"
+  },
+  "/ekaterinburg/": {
+    "title": "Екатеринбург",
+    "kind": "Город",
+    "source_template": "public/views/city.php"
+  },
+  "/nizhnij-novgorod/": {
+    "title": "Нижний Новгород",
+    "kind": "Город",
+    "source_template": "public/views/city.php"
+  },
+  "/kazan/": {
+    "title": "Казань",
+    "kind": "Город",
+    "source_template": "public/views/city.php"
+  },
+  "/blog/": {
+    "title": "Журнал СанЭко",
+    "kind": "Журнал",
+    "source_template": "public/views/blog-index.php"
+  },
+  "/blog/nasekomye/": {
+    "title": "Насекомые и клещи",
+    "kind": "Категория журнала",
+    "source_template": "public/views/blog-category.php"
+  },
+  "/blog/gryzuny/": {
+    "title": "Грызуны и кроты",
+    "kind": "Категория журнала",
+    "source_template": "public/views/blog-category.php"
+  },
+  "/blog/plesen/": {
+    "title": "Плесень и грибок",
+    "kind": "Категория журнала",
+    "source_template": "public/views/blog-category.php"
+  },
+  "/blog/zapahi/": {
+    "title": "Запахи и дезодорация",
+    "kind": "Категория журнала",
+    "source_template": "public/views/blog-category.php"
+  },
+  "/blog/dezinfekciya/": {
+    "title": "Дезинфекция",
+    "kind": "Категория журнала",
+    "source_template": "public/views/blog-category.php"
+  },
+  "/blog/metody/": {
+    "title": "Методы, средства и безопасность",
+    "kind": "Категория журнала",
+    "source_template": "public/views/blog-category.php"
+  },
+  "/blog/blohi-v-dome/": {
+    "title": "Блохи в доме: причины появления, признаки и что делать",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/ukusy-postelnyh-klopov/": {
+    "title": "Укусы постельных клопов: признаки, проверка и первые действия",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/krysy-v-dome-kak-obnaruzhit-i-chto-pomogaet/": {
+    "title": "Крысы в доме: как обнаружить и какие меры помогают",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/kroty-na-uchastke-kak-opredelit-hody/": {
+    "title": "Кроты на участке: как определить ходы и защитить газон",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/plesen-na-stenah-prichiny-i-ustranenie/": {
+    "title": "Плесень на стенах: почему появляется и как устранить причину",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/plesen-v-vannoj-prichiny-i-profilaktika/": {
+    "title": "Плесень в ванной: почему появляется и как её предотвратить",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/kak-ubrat-koshachij-zapah-v-kvartire/": {
+    "title": "Как убрать кошачий запах в квартире: порядок действий",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/kak-opredelit-istochnik-zapaha-v-kvartire/": {
+    "title": "Неприятный запах в квартире: как определить источник",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/dezinficiruyushchie-sredstva-dlya-uborki-vidy-i-mery-bezopasnosti/": {
+    "title": "Дезинфицирующие средства для уборки: виды и меры безопасности",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/profilakticheskaya-dezinfekciya-vidy-i-zadachi/": {
+    "title": "Профилактическая дезинфекция: виды, задачи и когда она нужна",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/dezinfekciya-i-dezinsekciya-v-chem-raznica/": {
+    "title": "Дезинсекция и дезинфекция: чем отличаются и что выбрать",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/holodnyj-tuman-kak-rabotaet/": {
+    "title": "Холодный туман: как работает метод и когда его применяют",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/blog/kak-izbavitsya-ot-domashnih-klopov/": {
+    "title": "Как избавиться от домашних клопов: пошаговый план",
+    "kind": "Статья",
+    "source_template": "public/views/blog-article.php"
+  },
+  "/spasibo/": {
+    "title": "Демонстрация подтверждения",
+    "kind": "Служебная",
+    "source_template": "public/views/thank-you.php"
+  },
+  "/404/": {
+    "title": "Страница не найдена",
+    "kind": "Служебная",
+    "source_template": "public/views/404.php"
+  },
+  "/all-pages/": {
+    "title": "Все страницы дизайна",
+    "kind": "Карта макетов",
+    "source_template": null
+  },
+  "/preview/": {
+    "title": "Телефон, планшет, компьютер",
+    "kind": "Инструмент просмотра",
+    "source_template": null
+  }
+}

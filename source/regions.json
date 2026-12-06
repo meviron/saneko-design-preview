@@ -1,0 +1,334 @@
+{
+  "Адыгея": {
+    "hub_slug": "majkop",
+    "hub_kind": "capital"
+  },
+  "Алтай": {
+    "hub_slug": "gorno-altajsk",
+    "hub_kind": "capital"
+  },
+  "Алтайский край": {
+    "hub_slug": "barnaul",
+    "hub_kind": "capital"
+  },
+  "Амурская область": {
+    "hub_slug": "blagoveshchensk",
+    "hub_kind": "capital"
+  },
+  "Архангельская область": {
+    "hub_slug": "arhangelsk",
+    "hub_kind": "capital"
+  },
+  "Астраханская область": {
+    "hub_slug": "astrahan",
+    "hub_kind": "capital"
+  },
+  "Башкортостан": {
+    "hub_slug": "ufa",
+    "hub_kind": "capital"
+  },
+  "Белгородская область": {
+    "hub_slug": "belgorod",
+    "hub_kind": "capital"
+  },
+  "Брянская область": {
+    "hub_slug": "bryansk",
+    "hub_kind": "capital"
+  },
+  "Бурятия": {
+    "hub_slug": "ulan-udeh",
+    "hub_kind": "capital"
+  },
+  "Владимирская область": {
+    "hub_slug": "vladimir",
+    "hub_kind": "capital"
+  },
+  "Волгоградская область": {
+    "hub_slug": "volgograd",
+    "hub_kind": "capital"
+  },
+  "Вологодская область": {
+    "hub_slug": "vologda",
+    "hub_kind": "capital"
+  },
+  "Воронежская область": {
+    "hub_slug": "voronezh",
+    "hub_kind": "capital"
+  },
+  "Дагестан": {
+    "hub_slug": "mahachkala",
+    "hub_kind": "capital"
+  },
+  "Еврейская АО": {
+    "hub_slug": "birobidzhan",
+    "hub_kind": "capital"
+  },
+  "Забайкальский край": {
+    "hub_slug": "chita",
+    "hub_kind": "capital"
+  },
+  "Ивановская область": {
+    "hub_slug": "ivanovo",
+    "hub_kind": "capital"
+  },
+  "Ингушетия": {
+    "hub_slug": "nazran",
+    "hub_kind": "service_hub"
+  },
+  "Иркутская область": {
+    "hub_slug": "irkutsk",
+    "hub_kind": "capital"
+  },
+  "Кабардино-Балкария": {
+    "hub_slug": "nalchik",
+    "hub_kind": "capital"
+  },
+  "Калининградская область": {
+    "hub_slug": "kaliningrad",
+    "hub_kind": "capital"
+  },
+  "Калмыкия": {
+    "hub_slug": "ehlista",
+    "hub_kind": "capital"
+  },
+  "Калужская область": {
+    "hub_slug": "kaluga",
+    "hub_kind": "capital"
+  },
+  "Камчатский край": {
+    "hub_slug": "petropavlovsk-kamchatskij",
+    "hub_kind": "capital"
+  },
+  "Карачаево-Черкесия": {
+    "hub_slug": "cherkessk",
+    "hub_kind": "capital"
+  },
+  "Карелия": {
+    "hub_slug": "petrozavodsk",
+    "hub_kind": "capital"
+  },
+  "Кемеровская область": {
+    "hub_slug": "kemerovo",
+    "hub_kind": "capital"
+  },
+  "Кировская область": {
+    "hub_slug": "kirov",
+    "hub_kind": "capital"
+  },
+  "Коми": {
+    "hub_slug": "syktyvkar",
+    "hub_kind": "capital"
+  },
+  "Костромская область": {
+    "hub_slug": "kostroma",
+    "hub_kind": "capital"
+  },
+  "Краснодарский край": {
+    "hub_slug": "krasnodar",
+    "hub_kind": "capital"
+  },
+  "Красноярский край": {
+    "hub_slug": "krasnoyarsk",
+    "hub_kind": "capital"
+  },
+  "Крым": {
+    "hub_slug": "simferopol",
+    "hub_kind": "capital"
+  },
+  "Курганская область": {
+    "hub_slug": "kurgan",
+    "hub_kind": "capital"
+  },
+  "Курская область": {
+    "hub_slug": "kursk",
+    "hub_kind": "capital"
+  },
+  "Ленинградская область": {
+    "hub_slug": "gatchina",
+    "hub_kind": "capital"
+  },
+  "Липецкая область": {
+    "hub_slug": "lipeck",
+    "hub_kind": "capital"
+  },
+  "Магаданская область": {
+    "hub_slug": "magadan",
+    "hub_kind": "capital"
+  },
+  "Марий Эл": {
+    "hub_slug": "joshkar-ola",
+    "hub_kind": "capital"
+  },
+  "Мордовия": {
+    "hub_slug": "saransk",
+    "hub_kind": "capital"
+  },
+  "Москва": {
+    "hub_slug": "moskva",
+    "hub_kind": "federal_city"
+  },
+  "Московская область": {
+    "hub_slug": "krasnogorsk",
+    "hub_kind": "service_hub"
+  },
+  "Мурманская область": {
+    "hub_slug": "murmansk",
+    "hub_kind": "capital"
+  },
+  "Нижегородская область": {
+    "hub_slug": "nizhnij-novgorod",
+    "hub_kind": "capital"
+  },
+  "Новгородская область": {
+    "hub_slug": "velikij-novgorod",
+    "hub_kind": "capital"
+  },
+  "Новосибирская область": {
+    "hub_slug": "novosibirsk",
+    "hub_kind": "capital"
+  },
+  "Омская область": {
+    "hub_slug": "omsk",
+    "hub_kind": "capital"
+  },
+  "Оренбургская область": {
+    "hub_slug": "orenburg",
+    "hub_kind": "capital"
+  },
+  "Орловская область": {
+    "hub_slug": "oryol",
+    "hub_kind": "capital"
+  },
+  "Пензенская область": {
+    "hub_slug": "penza",
+    "hub_kind": "capital"
+  },
+  "Пермский край": {
+    "hub_slug": "perm",
+    "hub_kind": "capital"
+  },
+  "Приморский край": {
+    "hub_slug": "vladivostok",
+    "hub_kind": "capital"
+  },
+  "Псковская область": {
+    "hub_slug": "pskov",
+    "hub_kind": "capital"
+  },
+  "Ростовская область": {
+    "hub_slug": "rostov-na-donu",
+    "hub_kind": "capital"
+  },
+  "Рязанская область": {
+    "hub_slug": "ryazan",
+    "hub_kind": "capital"
+  },
+  "Самарская область": {
+    "hub_slug": "samara",
+    "hub_kind": "capital"
+  },
+  "Санкт-Петербург": {
+    "hub_slug": "sankt-peterburg",
+    "hub_kind": "federal_city"
+  },
+  "Саратовская область": {
+    "hub_slug": "saratov",
+    "hub_kind": "capital"
+  },
+  "Сахалинская область": {
+    "hub_slug": "yuzhno-sahalinsk",
+    "hub_kind": "capital"
+  },
+  "Свердловская область": {
+    "hub_slug": "ekaterinburg",
+    "hub_kind": "capital"
+  },
+  "Севастополь": {
+    "hub_slug": "sevastopol",
+    "hub_kind": "federal_city"
+  },
+  "Северная Осетия - Алания": {
+    "hub_slug": "vladikavkaz",
+    "hub_kind": "capital"
+  },
+  "Смоленская область": {
+    "hub_slug": "smolensk",
+    "hub_kind": "capital"
+  },
+  "Ставропольский край": {
+    "hub_slug": "stavropol",
+    "hub_kind": "capital"
+  },
+  "Тамбовская область": {
+    "hub_slug": "tambov",
+    "hub_kind": "capital"
+  },
+  "Татарстан": {
+    "hub_slug": "kazan",
+    "hub_kind": "capital"
+  },
+  "Тверская область": {
+    "hub_slug": "tver",
+    "hub_kind": "capital"
+  },
+  "Томская область": {
+    "hub_slug": "tomsk",
+    "hub_kind": "capital"
+  },
+  "Тульская область": {
+    "hub_slug": "tula",
+    "hub_kind": "capital"
+  },
+  "Тыва": {
+    "hub_slug": "kyzyl",
+    "hub_kind": "capital"
+  },
+  "Тюменская область": {
+    "hub_slug": "tyumen",
+    "hub_kind": "capital"
+  },
+  "Удмуртия": {
+    "hub_slug": "izhevsk",
+    "hub_kind": "capital"
+  },
+  "Ульяновская область": {
+    "hub_slug": "ulyanovsk",
+    "hub_kind": "capital"
+  },
+  "Хабаровский край": {
+    "hub_slug": "habarovsk",
+    "hub_kind": "capital"
+  },
+  "Хакасия": {
+    "hub_slug": "abakan",
+    "hub_kind": "capital"
+  },
+  "Ханты-Мансийский АО — Югра": {
+    "hub_slug": "hanty-mansijsk",
+    "hub_kind": "capital"
+  },
+  "Челябинская область": {
+    "hub_slug": "chelyabinsk",
+    "hub_kind": "capital"
+  },
+  "Чечня": {
+    "hub_slug": "groznyj",
+    "hub_kind": "capital"
+  },
+  "Чувашия": {
+    "hub_slug": "cheboksary",
+    "hub_kind": "capital"
+  },
+  "Якутия": {
+    "hub_slug": "yakutsk",
+    "hub_kind": "capital"
+  },
+  "Ямало-Ненецкий АО": {
+    "hub_slug": "novyj-urengoj",
+    "hub_kind": "service_hub"
+  },
+  "Ярославская область": {
+    "hub_slug": "yaroslavl",
+    "hub_kind": "capital"
+  }
+}

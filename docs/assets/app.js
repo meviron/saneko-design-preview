@@ -1,0 +1,330 @@
+/* СанЭко: interactions for the static design preview. No requests or persistence. */
+(() => {
+  "use strict";
+
+  const normalize = (value) => String(value || "")
+    .toLocaleLowerCase("ru")
+    .replace(/ё/g, "е")
+    .replace(/\s+/g, " ")
+    .trim();
+
+  // Capture before form-level handlers. A demo must never submit entered details.
+  document.addEventListener("submit", (event) => {
+    const form = event.target;
+    if (!(form instanceof HTMLFormElement) || !form.matches("[data-demo-form]")) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    const status = form.querySelector("[data-form-status]")
+      || form.closest("dialog")?.querySelector("[data-form-status]");
+    if (status) {
+      status.setAttribute("role", "status");
+      status.setAttribute("aria-live", "polite");
+      status.textContent = "Это демонстрация. Заявка не отправлена.";
+      status.hidden = false;
+    }
+    form.reset();
+  }, true);
+
+  function initialize() {
+    if (document.documentElement.dataset.interactionsReady === "true") return;
+
+    const dialogs = [...document.querySelectorAll("dialog[id]")];
+    const returnTargets = new WeakMap();
+    let activeDialog = null;
+    let scrollLock = null;
+
+    function lockScroll() {
+      if (scrollLock) return;
+      const body = document.body;
+      const keys = ["position", "top", "left", "right", "width", "box-sizing", "overflow", "padding-right"];
+      const originalStyles = keys.map((key) => [key, body.style.getPropertyValue(key), body.style.getPropertyPriority(key)]);
+      const scrollbarWidth = Math.max(0, window.innerWidth - document.documentElement.clientWidth);
+      const paddingRight = Number.parseFloat(getComputedStyle(body).paddingRight) || 0;
+      scrollLock = { x: window.scrollX, y: window.scrollY, originalStyles };
+      body.style.position = "fixed";
+      body.style.top = `${-scrollLock.y}px`;
+      body.style.left = `${-scrollLock.x}px`;
+      body.style.right = "auto";
+      body.style.width = "100%";
+      body.style.boxSizing = "border-box";
+      body.style.overflow = "hidden";
+      body.style.paddingRight = `${paddingRight + scrollbarWidth}px`;
+    }
+
+    function unlockScroll() {
+      if (!scrollLock) return;
+      const saved = scrollLock;
+      scrollLock = null;
+      for (const [key, value, priority] of saved.originalStyles) {
+        if (value) document.body.style.setProperty(key, value, priority);
+        else document.body.style.removeProperty(key);
+      }
+      const rootStyle = document.documentElement.style;
+      const behavior = rootStyle.getPropertyValue("scroll-behavior");
+      const priority = rootStyle.getPropertyPriority("scroll-behavior");
+      rootStyle.setProperty("scroll-behavior", "auto", "important");
+      window.scrollTo(saved.x, saved.y);
+      if (behavior) rootStyle.setProperty("scroll-behavior", behavior, priority);
+      else rootStyle.removeProperty("scroll-behavior");
+    }
+
+    function setExpanded(dialog, expanded) {
+      document.querySelectorAll("[data-open-dialog]").forEach((button) => {
+        if (button.dataset.openDialog.replace(/^#/, "") === dialog.id) {
+          button.setAttribute("aria-expanded", String(expanded));
+        }
+      });
+    }
+
+    function closeMegaMenus(except = null) {
+      document.querySelectorAll("details[data-mega][open]").forEach((details) => {
+        if (details !== except) details.open = false;
+      });
+    }
+
+    function canRestoreFocus(element) {
+      return element instanceof HTMLElement && element.isConnected
+        && !element.closest("dialog:not([open]), [inert]")
+        && element.getClientRects().length > 0;
+    }
+
+    function resetDialogForms(dialog) {
+      dialog.querySelectorAll("[data-demo-form]").forEach((form) => {
+        form.reset();
+        form.querySelectorAll("option[data-transient-service]").forEach((option) => option.remove());
+      });
+      dialog.querySelectorAll("[data-form-status]").forEach((status) => {
+        status.textContent = "";
+        status.hidden = true;
+      });
+    }
+
+    function copyService(dialog, value) {
+      if (!value) return;
+      const select = dialog.querySelector('select[name="service"]');
+      if (!select) return;
+      let option = [...select.options].find((item) => normalize(item.value) === normalize(value)
+        || normalize(item.textContent) === normalize(value));
+      if (!option) {
+        option = document.createElement("option");
+        option.value = value;
+        option.textContent = value;
+        option.dataset.transientService = "";
+        select.append(option);
+      }
+      select.value = option.value;
+      select.dispatchEvent(new Event("change", { bubbles: true }));
+    }
+
+    function openDialog(dialog, opener) {
+      if (!(dialog instanceof HTMLDialogElement) || typeof dialog.showModal !== "function") return;
+      if (dialog.open && dialog === activeDialog) return;
+      closeMegaMenus();
+
+      // When moving from the menu into another dialog, return to the visible menu trigger.
+      const parentDialog = opener?.closest("dialog");
+      const returnTarget = parentDialog ? returnTargets.get(parentDialog) : opener;
+      returnTargets.set(dialog, returnTarget || document.activeElement);
+      activeDialog = dialog;
+      for (const other of dialogs) {
+        if (other !== dialog && other.open) other.close();
+      }
+      lockScroll();
+      if (!dialog.open) dialog.showModal();
+      setExpanded(dialog, true);
+      copyService(dialog, opener?.dataset.leadService);
+      const initialFocus = dialog.querySelector("[data-dialog-initial-focus]");
+      if (initialFocus instanceof HTMLElement) initialFocus.focus({ preventScroll: true });
+    }
+
+    dialogs.forEach((dialog) => {
+      dialog.setAttribute("aria-modal", "true");
+      dialog.addEventListener("close", () => {
+        // A queued close event must not reset a dialog that has already reopened.
+        if (dialog.open) return;
+        setExpanded(dialog, false);
+        resetDialogForms(dialog);
+        if (activeDialog !== dialog) return;
+        activeDialog = null;
+        if (dialogs.some((item) => item.open)) return;
+        unlockScroll();
+        const opener = returnTargets.get(dialog);
+        if (canRestoreFocus(opener)) opener.focus({ preventScroll: true });
+      });
+      dialog.addEventListener("click", (event) => {
+        if (event.target !== dialog) return;
+        const bounds = dialog.getBoundingClientRect();
+        if (event.clientX < bounds.left || event.clientX > bounds.right
+          || event.clientY < bounds.top || event.clientY > bounds.bottom) dialog.close();
+      });
+    });
+
+    document.querySelectorAll("[data-open-dialog]").forEach((button) => {
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-controls", button.dataset.openDialog.replace(/^#/, ""));
+      button.setAttribute("aria-expanded", "false");
+    });
+
+    document.addEventListener("click", (event) => {
+      if (!(event.target instanceof Element)) return;
+      const closeButton = event.target.closest("[data-close-dialog]");
+      if (closeButton) {
+        const targetId = closeButton.dataset.closeDialog.replace(/^#/, "");
+        const dialog = targetId ? document.getElementById(targetId) : closeButton.closest("dialog");
+        if (dialog instanceof HTMLDialogElement && dialog.open) {
+          event.preventDefault();
+          dialog.close();
+        }
+        return;
+      }
+      const opener = event.target.closest("[data-open-dialog], [data-lead-service]");
+      if (opener) {
+        const id = (opener.dataset.openDialog || "lead-dialog").replace(/^#/, "");
+        const dialog = document.getElementById(id);
+        if (dialog instanceof HTMLDialogElement) {
+          event.preventDefault();
+          openDialog(dialog, opener);
+        }
+        return;
+      }
+      if (!event.target.closest("details[data-mega]")) closeMegaMenus();
+    });
+
+    document.querySelectorAll("details[data-mega]").forEach((details) => {
+      details.addEventListener("toggle", () => {
+        if (details.open) closeMegaMenus(details);
+      });
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Tab" && activeDialog?.open && !event.altKey && !event.ctrlKey && !event.metaKey) {
+        // Native modal inertness protects page content; wrap the edges explicitly so
+        // keyboard users stay in the task instead of landing in browser chrome.
+        const focusable = [...activeDialog.querySelectorAll("a[href], button, input, select, textarea, [tabindex]")]
+          .filter((element) => element.tabIndex >= 0 && !element.matches(":disabled")
+            && !element.closest("[hidden], [inert]") && element.getClientRects().length > 0);
+        const current = document.activeElement;
+        if (!focusable.length) {
+          event.preventDefault();
+          activeDialog.focus({ preventScroll: true });
+        } else if (event.shiftKey && (current === focusable[0] || !focusable.includes(current))) {
+          event.preventDefault();
+          focusable.at(-1).focus({ preventScroll: true });
+        } else if (!event.shiftKey && current === focusable.at(-1)) {
+          event.preventDefault();
+          focusable[0].focus({ preventScroll: true });
+        }
+        return;
+      }
+      if (event.key !== "Escape" || activeDialog?.open) return;
+      const focusedMenu = document.activeElement?.closest("details[data-mega][open]");
+      closeMegaMenus();
+      focusedMenu?.querySelector("summary")?.focus({ preventScroll: true });
+    });
+
+    document.querySelectorAll("[data-city-search]").forEach((input) => {
+      const scope = input.closest("[data-city-filter], dialog") || document;
+      const cities = [...scope.querySelectorAll("[data-city-name]")];
+      const update = () => {
+        const query = normalize(input.value);
+        let count = 0;
+        cities.forEach((city) => {
+          const matches = normalize(city.dataset.cityName || city.textContent).includes(query);
+          (city.closest("[data-city-item]") || city).hidden = !matches;
+          if (matches) count += 1;
+        });
+        scope.querySelectorAll("[data-city-count]").forEach((node) => { node.textContent = String(count); });
+        scope.querySelectorAll("[data-city-empty]").forEach((node) => { node.hidden = count !== 0; });
+      };
+      input.addEventListener("input", update);
+      update();
+    });
+
+    const catalogScopes = [...document.querySelectorAll("[data-service-catalog]")];
+    if (!catalogScopes.length) catalogScopes.push(document);
+    catalogScopes.forEach((scope) => {
+      const cards = [...scope.querySelectorAll("[data-service-card]")];
+      if (!cards.length) return;
+      const input = scope.querySelector("[data-service-search]");
+      const buttons = [...scope.querySelectorAll("[data-filter]")];
+      let selected = buttons.find((button) => button.getAttribute("aria-pressed") === "true")?.dataset.filter || "all";
+      const update = () => {
+        const query = normalize(input?.value);
+        let count = 0;
+        cards.forEach((card) => {
+          const categories = normalize(card.dataset.category).split(/[\s,;|]+/);
+          const categoryMatches = ["all", "*", ""].includes(selected) || categories.includes(normalize(selected));
+          const queryMatches = normalize(card.dataset.search || card.textContent).includes(query);
+          card.hidden = !(categoryMatches && queryMatches);
+          if (!card.hidden) count += 1;
+        });
+        buttons.forEach((button) => {
+          const pressed = button.dataset.filter === selected;
+          button.setAttribute("aria-pressed", String(pressed));
+          button.classList.toggle("is-active", pressed);
+        });
+        scope.querySelectorAll("[data-service-count]").forEach((node) => { node.textContent = String(count); });
+        scope.querySelectorAll("[data-service-empty]").forEach((node) => { node.hidden = count !== 0; });
+      };
+      input?.addEventListener("input", update);
+      buttons.forEach((button) => button.addEventListener("click", (event) => {
+        event.preventDefault();
+        selected = button.dataset.filter || "all";
+        update();
+      }));
+      update();
+    });
+
+    document.querySelectorAll("[data-demo-submit]").forEach((button) => { button.disabled = false; });
+    document.documentElement.dataset.interactionsReady = "true";
+  }
+
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", initialize, { once: true });
+  else initialize();
+})();
+
+/* Owner-facing preview switcher: isolated from the website's interactions. */
+(() => {
+  const frame = document.querySelector('[data-preview-frame]');
+  if (!frame) return;
+  const stage = document.querySelector('[data-preview-stage]');
+  const wrap = document.querySelector('[data-preview-wrap]');
+  const select = document.querySelector('[data-preview-select]');
+  const open = document.querySelector('[data-preview-open]');
+  const label = document.querySelector('[data-preview-label]');
+  const buttons = [...document.querySelectorAll('[data-preview-size]')];
+  let width = 390;
+  const height = 960;
+  const names = {390:'Телефон',768:'Планшет',1440:'Компьютер'};
+  function fit() {
+    const style = getComputedStyle(stage);
+    const available = Math.max(100, stage.clientWidth - parseFloat(style.paddingLeft) - parseFloat(style.paddingRight));
+    const scale = Math.min(1, available / width);
+    frame.style.width = `${width}px`;
+    frame.style.height = `${height}px`;
+    frame.style.transform = `scale(${scale})`;
+    wrap.style.width = `${width * scale}px`;
+    wrap.style.height = `${height * scale}px`;
+    label.textContent = `${names[width]} · ${width} × ${height} px`;
+  }
+  buttons.forEach(button => button.addEventListener('click', () => {
+    const value = Number(button.dataset.previewSize);
+    if (!names[value]) return;
+    width = value;
+    buttons.forEach(item => item.setAttribute('aria-pressed',String(item === button)));
+    fit();
+  }));
+  select.addEventListener('change', () => {
+    const dest = new URL(select.value, document.baseURI);
+    if (dest.origin !== location.origin) return;
+    frame.src = dest.href;
+    open.href = dest.href;
+  });
+  frame.addEventListener('load', () => {
+    try {
+      const current = frame.contentWindow.location.href;
+      if (new URL(current).origin === location.origin) open.href = current;
+    } catch { /* An explicit link to the production site can leave the preview. */ }
+  });
+  new ResizeObserver(fit).observe(stage);
+  fit();
+})();

@@ -1,0 +1,2343 @@
+{
+  "tables": {
+    "apt-insects": {
+      "service": "Дезинсекция",
+      "title": "Квартиры",
+      "unit": "объект",
+      "rows": [
+        {
+          "name": "Студия / комната",
+          "format": "from",
+          "price": 3500
+        },
+        {
+          "name": "1-комнатная квартира",
+          "format": "from",
+          "price": 3950
+        },
+        {
+          "name": "2-комнатная квартира",
+          "format": "from",
+          "price": 4750
+        },
+        {
+          "name": "3-комнатная квартира",
+          "format": "from",
+          "price": 5650
+        },
+        {
+          "name": "4-комнатная квартира",
+          "format": "from",
+          "price": 5700
+        },
+        {
+          "name": "5-комнатная и больше",
+          "format": "from",
+          "price": 6700
+        },
+        {
+          "name": "Нестандартная планировка",
+          "format": "request"
+        }
+      ],
+      "conditions": "Стандартная обработка квартиры: выезд, осмотр, обработка мест обитания и путей перемещения, рекомендации. При сильном заражении и дополнительных работах стоимость согласуется отдельно."
+    },
+    "apt-bedbugs": {
+      "service": "Уничтожение клопов",
+      "title": "Квартиры",
+      "unit": "объект",
+      "rows": [
+        {
+          "name": "Студия / комната",
+          "format": "from",
+          "price": 3750
+        },
+        {
+          "name": "1-комнатная квартира",
+          "format": "from",
+          "price": 5100
+        },
+        {
+          "name": "2-комнатная квартира",
+          "format": "from",
+          "price": 6850
+        },
+        {
+          "name": "3-комнатная квартира",
+          "format": "from",
+          "price": 8000
+        },
+        {
+          "name": "4-комнатная квартира",
+          "format": "from",
+          "price": 10650
+        },
+        {
+          "name": "5-комнатная и больше",
+          "format": "from",
+          "price": 13000
+        },
+        {
+          "name": "Нестандартная планировка",
+          "format": "request"
+        }
+      ],
+      "conditions": "Итоговая цена зависит от числа спальных мест и от того, в каких комнатах и предметах мебели обнаружены клопы. Какие зоны и каким способом обработать, согласуйте с исполнителем."
+    },
+    "apt-rats": {
+      "service": "Дератизация",
+      "title": "Квартиры",
+      "unit": "объект",
+      "rows": [
+        {
+          "name": "Студия / комната",
+          "format": "from",
+          "price": 3800
+        },
+        {
+          "name": "1-комнатная квартира",
+          "format": "from",
+          "price": 4600
+        },
+        {
+          "name": "2-комнатная квартира",
+          "format": "from",
+          "price": 5600
+        },
+        {
+          "name": "3-комнатная квартира",
+          "format": "from",
+          "price": 7100
+        },
+        {
+          "name": "4-комнатная квартира",
+          "format": "from",
+          "price": 10000,
+          "note": "выборка ограничена одним сопоставимым предложением"
+        },
+        {
+          "name": "5-комнатная и больше",
+          "format": "from",
+          "price": 11500
+        },
+        {
+          "name": "Нестандартная планировка",
+          "format": "request"
+        }
+      ],
+      "conditions": "Обследование, размещение закрытых приманочных станций и механических средств, рекомендации по защите. При нескольких очагах и доступе в соседние помещения состав работ согласуется отдельно."
+    },
+    "apt-disinfection": {
+      "service": "Дезинфекция",
+      "title": "Квартиры",
+      "unit": "объект",
+      "rows": [
+        {
+          "name": "Студия / комната",
+          "format": "from",
+          "price": 4100
+        },
+        {
+          "name": "1-комнатная квартира",
+          "format": "from",
+          "price": 4600
+        },
+        {
+          "name": "2-комнатная квартира",
+          "format": "from",
+          "price": 5600
+        },
+        {
+          "name": "3-комнатная квартира",
+          "format": "from",
+          "price": 6600
+        },
+        {
+          "name": "4-комнатная квартира",
+          "format": "from",
+          "price": 9000
+        },
+        {
+          "name": "5-комнатная и больше",
+          "format": "from",
+          "price": 10500
+        },
+        {
+          "name": "Нестандартная планировка",
+          "format": "request"
+        }
+      ],
+      "conditions": "Профилактическая или заключительная дезинфекция квартиры: обработка поверхностей, санитарных зон и мест общего пользования. При очаговой дезинфекции после инфекции состав и экспозиция согласуются отдельно."
+    },
+    "apt-ozone": {
+      "service": "Озонирование",
+      "title": "Площадь помещения",
+      "unit": "м²",
+      "rows": [
+        {
+          "name": "До 50 м²",
+          "format": "from",
+          "price": 3250
+        },
+        {
+          "name": "51–100 м²",
+          "format": "from",
+          "price": 6500
+        },
+        {
+          "name": "Более 100 м²",
+          "format": "request"
+        }
+      ],
+      "conditions": "Озонирование помещения без людей и животных, с последующим проветриванием. Стоимость зависит от площади, кратности и необходимости устранения источника запаха."
+    },
+    "apt-odor": {
+      "service": "Удаление запахов",
+      "title": "Объект",
+      "unit": "объект",
+      "rows": [
+        {
+          "name": "Комната или студия до 30 м²",
+          "format": "from",
+          "price": 2700
+        },
+        {
+          "name": "Квартира до 80 м²",
+          "format": "from",
+          "price": 5400
+        },
+        {
+          "name": "Квартира или дом до 150 м²",
+          "format": "from",
+          "price": 9700
+        },
+        {
+          "name": "Более 150 м²",
+          "format": "request"
+        }
+      ],
+      "conditions": "Устранение источника и обработка поверхностей; при необходимости — озонирование. Для стойких запахов после затопления, пожара или длительного загрязнения составляется отдельный план."
+    },
+    "mold": {
+      "service": "Удаление плесени",
+      "title": "Площадь обработки",
+      "unit": "м²",
+      "billing": {
+        "kind": "area",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "minimum_charge": 7000
+      },
+      "rows": [
+        {
+          "name": "До 10 м² включительно",
+          "format": "from",
+          "price": 7000,
+          "area_from": 1,
+          "area_to": 10,
+          "min_total": 7000,
+          "group": "default"
+        },
+        {
+          "name": "Свыше 10 м²",
+          "format": "from",
+          "price": 700,
+          "unit": "м²",
+          "area_from": 10,
+          "area_to": null,
+          "min_total": 7000,
+          "group": "default"
+        },
+        {
+          "name": "Сложные конструкции",
+          "format": "request"
+        }
+      ],
+      "conditions": "Обработка поражённых поверхностей с удалением видимого налёта. Площадь — обрабатываемая поражённая поверхность (очаги на стенах, потолке, откосах, швах), а не вся квартира. До 10 м² включительно — минимальная стоимость 7 000 ₽; свыше 10 м² — 700 ₽/м², но не менее 7 000 ₽. Стоимость зависит от материала основания и необходимости повторной обработки."
+    },
+    "mercury": {
+      "service": "Демеркуризация",
+      "title": "Объект и площадь",
+      "unit": "объект / м²",
+      "rows": [
+        {
+          "name": "Квартира, до 50 м²",
+          "format": "from",
+          "price": 8600
+        },
+        {
+          "name": "Квартира, 51–100 м²",
+          "format": "from",
+          "price": 16150
+        },
+        {
+          "name": "Более 100 м²",
+          "format": "from",
+          "price": 26900
+        },
+        {
+          "name": "За 1 м²",
+          "format": "from",
+          "price": 400,
+          "unit": "м²"
+        }
+      ],
+      "conditions": "Демеркуризация выполняется по результатам замера паров ртути. Итоговая смета зависит от площади, типа покрытия и объёма демонтажа."
+    },
+    "house-rats": {
+      "service": "Дератизация",
+      "title": "Частные дома, коттеджи и дачи",
+      "unit": "объект",
+      "billing": {
+        "kind": "area_totals",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 50 м²",
+          "format": "from",
+          "price": 3750,
+          "area_from": 1,
+          "area_to": 50,
+          "min_total": 3750,
+          "group": "default"
+        },
+        {
+          "name": "51–100 м²",
+          "format": "from",
+          "price": 6000,
+          "area_from": 51,
+          "area_to": 100,
+          "min_total": 6000,
+          "group": "default"
+        },
+        {
+          "name": "101–200 м²",
+          "format": "from",
+          "price": 13000,
+          "area_from": 101,
+          "area_to": 200,
+          "min_total": 13000,
+          "group": "default"
+        },
+        {
+          "name": "201–300 м²",
+          "format": "from",
+          "price": 18000,
+          "area_from": 201,
+          "area_to": 300,
+          "min_total": 18000,
+          "group": "default"
+        },
+        {
+          "name": "Более 300 м²",
+          "format": "from",
+          "price": 23000,
+          "area_from": 301,
+          "area_to": null,
+          "min_total": 23000,
+          "group": "default"
+        }
+      ],
+      "conditions": "Дом, коттедж, дачный дом, хозяйственные помещения. Обработка участка в стоимость дома не входит и рассчитывается отдельно по соткам."
+    },
+    "house-insects": {
+      "service": "Дезинсекция",
+      "title": "Частные дома, коттеджи и дачи",
+      "unit": "объект",
+      "billing": {
+        "kind": "area_totals",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 50 м²",
+          "format": "from",
+          "price": 5000,
+          "area_from": 1,
+          "area_to": 50,
+          "min_total": 5000,
+          "group": "default"
+        },
+        {
+          "name": "51–100 м²",
+          "format": "from",
+          "price": 7750,
+          "area_from": 51,
+          "area_to": 100,
+          "min_total": 7750,
+          "group": "default"
+        },
+        {
+          "name": "101–200 м²",
+          "format": "from",
+          "price": 11500,
+          "area_from": 101,
+          "area_to": 200,
+          "min_total": 11500,
+          "group": "default"
+        },
+        {
+          "name": "201–300 м²",
+          "format": "from",
+          "price": 15500,
+          "area_from": 201,
+          "area_to": 300,
+          "min_total": 15500,
+          "group": "default"
+        },
+        {
+          "name": "Более 300 м²",
+          "format": "from",
+          "price": 19500,
+          "area_from": 301,
+          "area_to": null,
+          "min_total": 19500,
+          "group": "default"
+        }
+      ],
+      "conditions": "Обработка дома и хозяйственных помещений. Подвал, чердак и прилегающий участок включаются в смету отдельно, если требуют самостоятельной обработки."
+    },
+    "house-disinfection": {
+      "service": "Дезинфекция",
+      "title": "Частные дома, коттеджи и дачи",
+      "unit": "объект",
+      "billing": {
+        "kind": "area_totals",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 50 м²",
+          "format": "from",
+          "price": 5000,
+          "area_from": 1,
+          "area_to": 50,
+          "min_total": 5000,
+          "group": "default"
+        },
+        {
+          "name": "51–100 м²",
+          "format": "from",
+          "price": 6500,
+          "area_from": 51,
+          "area_to": 100,
+          "min_total": 6500,
+          "group": "default"
+        },
+        {
+          "name": "101–200 м²",
+          "format": "from",
+          "price": 9000,
+          "area_from": 101,
+          "area_to": 200,
+          "min_total": 9000,
+          "group": "default"
+        },
+        {
+          "name": "201–300 м²",
+          "format": "from",
+          "price": 12500,
+          "area_from": 201,
+          "area_to": 300,
+          "min_total": 12500,
+          "group": "default"
+        },
+        {
+          "name": "Более 300 м²",
+          "format": "from",
+          "price": 16000,
+          "area_from": 301,
+          "area_to": null,
+          "min_total": 16000,
+          "group": "default"
+        }
+      ],
+      "conditions": "Профилактическая или заключительная дезинфекция дома. При обработке после инфекции или длительного загрязнения состав работ и экспозиция согласуются отдельно."
+    },
+    "nest-wasps": {
+      "service": "Уничтожение ос и шершней",
+      "title": "Гнездо",
+      "unit": "гнездо",
+      "rows": [
+        {
+          "name": "Гнездо на участке или фасаде",
+          "format": "from",
+          "price": 3600
+        },
+        {
+          "name": "Гнездо в труднодоступном месте",
+          "format": "request"
+        },
+        {
+          "name": "Несколько гнёзд",
+          "format": "request"
+        }
+      ],
+      "conditions": "Удаление гнезда с последующей обработкой места прикрепления. Работы на высоте и в труднодоступных конструкциях оцениваются отдельно."
+    },
+    "biz-insects": {
+      "service": "Дезинсекция",
+      "title": "Дезинсекция",
+      "unit": "м² / объект",
+      "columns": [
+        {
+          "key": "once",
+          "label": "Разовая обработка"
+        },
+        {
+          "key": "month",
+          "label": "Абонентское обслуживание, в месяц"
+        }
+      ],
+      "billing": {
+        "kind": "area",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "columns": [
+          {
+            "minimum_charge": 4500
+          },
+          {
+            "minimum_charge": 2500
+          }
+        ]
+      },
+      "rows": [
+        {
+          "name": "До 50 м²",
+          "area_from": 1,
+          "area_to": 50,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 4500,
+              "min_total": 4500
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 2500,
+              "min_total": 2500
+            }
+          ]
+        },
+        {
+          "name": "51–150 м²",
+          "area_from": 51,
+          "area_to": 150,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 6000,
+              "min_total": 6000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 3000,
+              "min_total": 3000
+            }
+          ]
+        },
+        {
+          "name": "151–250 м²",
+          "area_from": 151,
+          "area_to": 250,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 35,
+              "unit": "м²",
+              "note": "мин. 6 000 ₽",
+              "min_total": 6000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 20,
+              "unit": "м²",
+              "min_total": 3020
+            }
+          ]
+        },
+        {
+          "name": "251–400 м²",
+          "area_from": 251,
+          "area_to": 400,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 25,
+              "unit": "м²",
+              "note": "мин. 8 750 ₽",
+              "min_total": 8750
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 20,
+              "unit": "м²",
+              "min_total": 5020
+            }
+          ]
+        },
+        {
+          "name": "401–600 м²",
+          "area_from": 401,
+          "area_to": 600,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 20,
+              "unit": "м²",
+              "note": "мин. 10 000 ₽",
+              "min_total": 10000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 15,
+              "unit": "м²",
+              "note": "мин. 8 000 ₽",
+              "min_total": 8000
+            }
+          ]
+        },
+        {
+          "name": "601–1000 м²",
+          "area_from": 601,
+          "area_to": 1000,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 15,
+              "unit": "м²",
+              "note": "мин. 12 000 ₽",
+              "min_total": 12000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 15,
+              "unit": "м²",
+              "min_total": 9015
+            }
+          ]
+        },
+        {
+          "name": "1001–2000 м²",
+          "area_from": 1001,
+          "area_to": 2000,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 10,
+              "unit": "м²",
+              "note": "мин. 15 000 ₽",
+              "min_total": 15000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 7,
+              "unit": "м²",
+              "note": "мин. 15 000 ₽",
+              "min_total": 15000,
+              "minimum_dominates": true
+            }
+          ]
+        },
+        {
+          "name": "Более 2000 м²",
+          "area_from": 2001,
+          "area_to": null,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "request"
+            },
+            {
+              "name": "",
+              "format": "request"
+            }
+          ]
+        }
+      ],
+      "conditions": "Стоимость за площадь — за один выезд. Минимальный заказ — 4 500 ₽; итог не ниже стоимости предыдущего диапазона. Абонентское обслуживание включает плановые проверки и контрольные точки; периодичность фиксируется в договоре."
+    },
+    "biz-disinfection": {
+      "service": "Дезинфекция",
+      "title": "Дезинфекция",
+      "unit": "м² / объект",
+      "columns": [
+        {
+          "key": "once",
+          "label": "Разовая обработка"
+        },
+        {
+          "key": "month",
+          "label": "Абонентское обслуживание, в месяц"
+        }
+      ],
+      "billing": {
+        "kind": "area",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "columns": [
+          {
+            "minimum_charge": 3500
+          },
+          {
+            "minimum_charge": 2200
+          }
+        ]
+      },
+      "rows": [
+        {
+          "name": "До 50 м²",
+          "area_from": 1,
+          "area_to": 50,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 5000,
+              "min_total": 5000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 2200,
+              "min_total": 2200
+            }
+          ]
+        },
+        {
+          "name": "51–150 м²",
+          "area_from": 51,
+          "area_to": 150,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 5000,
+              "min_total": 5000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 2800,
+              "min_total": 2800
+            }
+          ]
+        },
+        {
+          "name": "151–250 м²",
+          "area_from": 151,
+          "area_to": 250,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 25,
+              "unit": "м²",
+              "note": "мин. 5 000 ₽",
+              "min_total": 5000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 15,
+              "unit": "м²",
+              "note": "мин. 2 800 ₽",
+              "min_total": 2800
+            }
+          ]
+        },
+        {
+          "name": "251–400 м²",
+          "area_from": 251,
+          "area_to": 400,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 20,
+              "unit": "м²",
+              "note": "мин. 6 250 ₽",
+              "min_total": 6250
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 10,
+              "unit": "м²",
+              "note": "мин. 3 750 ₽",
+              "min_total": 3750
+            }
+          ]
+        },
+        {
+          "name": "401–600 м²",
+          "area_from": 401,
+          "area_to": 600,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 20,
+              "unit": "м²",
+              "min_total": 8020
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 10,
+              "unit": "м²",
+              "min_total": 4010
+            }
+          ]
+        },
+        {
+          "name": "601–1000 м²",
+          "area_from": 601,
+          "area_to": 1000,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 15,
+              "unit": "м²",
+              "note": "мин. 12 000 ₽",
+              "min_total": 12000
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 8,
+              "unit": "м²",
+              "note": "мин. 6 000 ₽",
+              "min_total": 6000
+            }
+          ]
+        },
+        {
+          "name": "1001–2000 м²",
+          "area_from": 1001,
+          "area_to": 2000,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "from",
+              "price": 15,
+              "unit": "м²",
+              "min_total": 15015
+            },
+            {
+              "name": "",
+              "format": "from",
+              "price": 6,
+              "unit": "м²",
+              "note": "мин. 8 000 ₽",
+              "min_total": 8000
+            }
+          ]
+        },
+        {
+          "name": "Более 2000 м²",
+          "area_from": 2001,
+          "area_to": null,
+          "group": "default",
+          "cells": [
+            {
+              "name": "",
+              "format": "request"
+            },
+            {
+              "name": "",
+              "format": "request"
+            }
+          ]
+        }
+      ],
+      "conditions": "Обработка поверхностей и санитарных зон. Минимальный заказ — 3 500 ₽; итог не ниже предыдущего диапазона. Для пищевых производств и медицинских объектов состав работ согласуется с санитарным режимом предприятия."
+    },
+    "biz-deratization": {
+      "service": "Дератизация",
+      "title": "Дератизация",
+      "unit": "объект / м²",
+      "billing": {
+        "kind": "area",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "minimum_charge": 5000
+      },
+      "rows": [
+        {
+          "name": "Офис, магазин, кафе до 100 м²",
+          "format": "from",
+          "price": 5000,
+          "area_from": 1,
+          "area_to": 100,
+          "min_total": 5000,
+          "group": "office"
+        },
+        {
+          "name": "Офис, магазин, кафе 101–500 м²",
+          "format": "from",
+          "price": 7550,
+          "area_from": 101,
+          "area_to": 500,
+          "min_total": 7550,
+          "group": "office"
+        },
+        {
+          "name": "Склад, производство 501–1000 м²",
+          "format": "from",
+          "price": 14,
+          "unit": "м²",
+          "note": "за 1 м²; мин. 7 550 ₽",
+          "area_from": 501,
+          "area_to": 1000,
+          "min_total": 7550,
+          "group": "warehouse"
+        },
+        {
+          "name": "Склад, производство 1001–2000 м²",
+          "format": "from",
+          "price": 11,
+          "unit": "м²",
+          "note": "за 1 м²; мин. 14 000 ₽",
+          "area_from": 1001,
+          "area_to": 2000,
+          "min_total": 14000,
+          "group": "warehouse"
+        },
+        {
+          "name": "Склад, производство 2001–3000 м²",
+          "format": "from",
+          "price": 9,
+          "unit": "м²",
+          "note": "за 1 м²; мин. 22 000 ₽",
+          "area_from": 2001,
+          "area_to": 3000,
+          "min_total": 22000,
+          "group": "warehouse"
+        },
+        {
+          "name": "Склад, производство 3001–5000 м²",
+          "format": "from",
+          "price": 7,
+          "unit": "м²",
+          "note": "за 1 м²; мин. 27 000 ₽",
+          "area_from": 3001,
+          "area_to": 5000,
+          "min_total": 27000,
+          "group": "warehouse"
+        },
+        {
+          "name": "Подвал МКД, техпомещения",
+          "format": "from",
+          "price": 32,
+          "unit": "м²"
+        },
+        {
+          "name": "Чердак и кровельные пространства",
+          "format": "from",
+          "price": 32,
+          "unit": "м²"
+        },
+        {
+          "name": "Пищевое производство, объект",
+          "format": "from",
+          "price": 7550
+        },
+        {
+          "name": "Мусорная площадка до 100 м²",
+          "format": "from",
+          "price": 3200
+        },
+        {
+          "name": "Прилегающая территория, 100 м²",
+          "format": "from",
+          "price": 3200
+        },
+        {
+          "name": "Подъезд МКД",
+          "format": "from",
+          "price": 3800
+        },
+        {
+          "name": "Свыше 5000 м² и несколько адресов",
+          "format": "request",
+          "area_from": 5001,
+          "area_to": null,
+          "group": "warehouse"
+        }
+      ],
+      "conditions": "Обследование, приманочные станции, контрольные точки, схема размещения. Склады и производства — 14 / 11 / 9 / 7 ₽/м², итог не ниже предыдущего диапазона. Офисы, магазины и кафе — фиксированные суммы от 5 000 ₽; подвалы и чердаки — 32 ₽/м². Для УК и сетей периодичность и отчёты — по договору."
+    },
+    "biz-deratization-sub": {
+      "service": "Дератизация",
+      "title": "Абонентское обслуживание",
+      "unit": "месяц",
+      "rows": [
+        {
+          "name": "Объект до 500 м²",
+          "format": "from",
+          "price": 3800,
+          "unit": "мес"
+        },
+        {
+          "name": "Объект 501–1000 м²",
+          "format": "from",
+          "price": 5000,
+          "unit": "мес"
+        },
+        {
+          "name": "Объект 1001–2000 м²",
+          "format": "from",
+          "price": 7500,
+          "unit": "мес"
+        },
+        {
+          "name": "Более 2000 м² и сеть объектов",
+          "format": "request"
+        }
+      ],
+      "conditions": "Плановые проверки, обновление приманок, ведение схемы контрольных точек. Периодичность — по договору; при выявлении активности проводится внеплановая обработка."
+    },
+    "biz-pest-control": {
+      "service": "Пест-контроль",
+      "title": "Комплексное обслуживание",
+      "unit": "м² / месяц",
+      "billing": {
+        "kind": "area",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "minimum_charge": 5000
+      },
+      "rows": [
+        {
+          "name": "Объект до 300 м²",
+          "format": "from",
+          "price": 5000,
+          "unit": "мес",
+          "note": "за объект в месяц",
+          "area_from": 1,
+          "area_to": 300,
+          "min_total": 5000,
+          "group": "object"
+        },
+        {
+          "name": "301–1000 м²",
+          "format": "from",
+          "price": 3,
+          "unit": "м²/мес",
+          "note": "за объект в месяц; мин. 5 000 ₽/мес",
+          "area_from": 301,
+          "area_to": 1000,
+          "min_total": 5000,
+          "group": "object",
+          "minimum_dominates": true
+        },
+        {
+          "name": "1001–3000 м²",
+          "format": "from",
+          "price": 2,
+          "unit": "м²/мес",
+          "note": "за 1 м² в месяц; мин. 5 000 ₽/мес",
+          "area_from": 1001,
+          "area_to": 3000,
+          "min_total": 5000,
+          "group": "object"
+        },
+        {
+          "name": "Более 3000 м²",
+          "format": "request",
+          "area_from": 3001,
+          "area_to": null,
+          "group": "object"
+        },
+        {
+          "name": "Санитарный паспорт объекта",
+          "format": "fixed",
+          "price": 10000
+        }
+      ],
+      "conditions": "Комплекс дезинсекции и дератизации по графику, контрольные точки и отчётность. Минимальная стоимость — 5 000 ₽/мес; итог не ниже предыдущего диапазона. Санитарный паспорт оформляется при договоре на профилактическое обслуживание."
+    },
+    "biz-mkd": {
+      "service": "УК, ТСЖ и ЖКХ",
+      "title": "Многоквартирный дом",
+      "unit": "подъезд / м²",
+      "rows": [
+        {
+          "name": "Подъезд, дератизация",
+          "format": "from",
+          "price": 3800
+        },
+        {
+          "name": "Подъезд, дезинсекция",
+          "format": "from",
+          "price": 4800
+        },
+        {
+          "name": "Мусорная площадка до 100 м²",
+          "format": "from",
+          "price": 3200
+        },
+        {
+          "name": "Подвал, техпомещения",
+          "format": "from",
+          "price": 32,
+          "unit": "м²"
+        },
+        {
+          "name": "Чердак",
+          "format": "from",
+          "price": 32,
+          "unit": "м²"
+        },
+        {
+          "name": "Несколько домов и адресов",
+          "format": "request"
+        }
+      ],
+      "conditions": "Разовая обработка или обслуживание по графику. Мусоропровод рассчитывается по отдельной таблице дезинфекции мусоропроводов. Для нескольких домов и адресов составляется единая смета с указанием периодичности."
+    },
+    "biz-vent": {
+      "service": "Дезинфекция вентиляции",
+      "title": "Вентиляция и кондиционирование",
+      "unit": "объект",
+      "rows": [
+        {
+          "name": "Квартира или небольшой офис",
+          "format": "from",
+          "price": 5400
+        },
+        {
+          "name": "Офис",
+          "format": "from",
+          "price": 8100
+        },
+        {
+          "name": "Магазин",
+          "format": "from",
+          "price": 9150
+        },
+        {
+          "name": "Кафе или ресторан",
+          "format": "from",
+          "price": 10750
+        },
+        {
+          "name": "Несколько систем",
+          "format": "request"
+        }
+      ],
+      "conditions": "Обработка воздуховодов и решёток. Стоимость зависит от размера системы, протяжённости сети, доступа к воздуховодам и кратности обработки."
+    },
+    "biz-garbage": {
+      "service": "Дезинфекция мусоропроводов",
+      "title": "Мусоропровод",
+      "unit": "ствол",
+      "rows": [
+        {
+          "name": "Ствол до 10 этажей",
+          "format": "from",
+          "price": 3250,
+          "unit": "ствол"
+        },
+        {
+          "name": "Ствол 11–17 этажей",
+          "format": "from",
+          "price": 6450,
+          "unit": "ствол"
+        },
+        {
+          "name": "Ствол 18 этажей и выше",
+          "format": "from",
+          "price": 10800,
+          "unit": "ствол"
+        },
+        {
+          "name": "За 1 этаж",
+          "format": "from",
+          "price": 750,
+          "unit": "этаж"
+        }
+      ],
+      "conditions": "Механическая очистка и дезинфекция ствола, приёмных клапанов и мусоросборной камеры. Кратность обработки определяется договором."
+    },
+    "biz-transport": {
+      "service": "Дезинфекция транспорта",
+      "title": "Транспорт",
+      "unit": "автомобиль",
+      "billing": {
+        "kind": "per_unit",
+        "unit": "автомобиль",
+        "boundary": "minimum_per_order",
+        "minimum_charge": 3500
+      },
+      "rows": [
+        {
+          "name": "Легковой автомобиль",
+          "format": "from",
+          "price": 2500,
+          "note": "2 500 ₽/авто, минимум заказа 3 500 ₽",
+          "min_total": 3500,
+          "minimum_dominates": true
+        },
+        {
+          "name": "Фургон, микроавтобус",
+          "format": "from",
+          "price": 3500,
+          "min_total": 3500
+        },
+        {
+          "name": "Грузовой автомобиль",
+          "format": "from",
+          "price": 5000,
+          "min_total": 5000
+        },
+        {
+          "name": "Рефрижератор, изотермический фургон",
+          "format": "from",
+          "price": 6500,
+          "note": "за автомобиль",
+          "min_total": 6500
+        },
+        {
+          "name": "Автобус",
+          "format": "from",
+          "price": 6000,
+          "min_total": 6000
+        },
+        {
+          "name": "Скорая помощь, спецтранспорт",
+          "format": "from",
+          "price": 4500,
+          "note": "за автомобиль",
+          "min_total": 4500
+        },
+        {
+          "name": "Мусоровоз, ассенизатор",
+          "format": "from",
+          "price": 8000,
+          "note": "за автомобиль",
+          "min_total": 8000
+        },
+        {
+          "name": "Автопарк от 3 единиц, по договору",
+          "format": "request",
+          "note": "договорные ставки зависят от состава парка и периодичности; точную стоимость исполнитель рассчитает по парку"
+        }
+      ],
+      "conditions": "Разовая обработка одной единицы с выездом специалиста: подготовка, аэрозольная обработка и протирание контактных зон. Экспозиция — это время, в течение которого средство оставляют действовать на поверхностях; проветривание и уборка учитываются отдельно, их порядок и сроки — по инструкции к средству. Цена — за один автомобиль. Минимальная сумма выезда — 3 500 ₽. Акт и запись в журнале согласуют с исполнителем по заказу: состав документов зависит от задачи и требований получателя. Договорное обслуживание автопарка — по отдельным ставкам; состав и периодичность согласуют по парку. Фумигация автофур — в разделе фумигации грузов."
+    },
+    "biz-pool": {
+      "service": "Дезинфекция бассейнов",
+      "title": "Бассейн",
+      "unit": "м³",
+      "billing": {
+        "kind": "volume_totals",
+        "unit": "м³",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 30 м³",
+          "format": "from",
+          "price": 5400,
+          "area_from": 1,
+          "area_to": 30,
+          "min_total": 5400,
+          "group": "default"
+        },
+        {
+          "name": "31–100 м³",
+          "format": "from",
+          "price": 9700,
+          "area_from": 31,
+          "area_to": 100,
+          "min_total": 9700,
+          "group": "default"
+        },
+        {
+          "name": "Более 100 м³",
+          "format": "from",
+          "price": 16000,
+          "area_from": 101,
+          "area_to": null,
+          "min_total": 16000,
+          "group": "default"
+        }
+      ],
+      "conditions": "Обработка чаши, систем подачи и слива воды. Стоимость зависит от объёма, конструкции чаши и требуемой кратности."
+    },
+    "biz-sauna": {
+      "service": "Дезинфекция бань и саун",
+      "title": "Баня или сауна",
+      "unit": "м²",
+      "billing": {
+        "kind": "area_totals",
+        "unit": "м²",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 30 м²",
+          "format": "from",
+          "price": 5400,
+          "area_from": 1,
+          "area_to": 30,
+          "min_total": 5400,
+          "group": "default"
+        },
+        {
+          "name": "31–50 м²",
+          "format": "from",
+          "price": 5950,
+          "area_from": 31,
+          "area_to": 50,
+          "min_total": 5950,
+          "group": "default"
+        },
+        {
+          "name": "51–100 м²",
+          "format": "from",
+          "price": 8650,
+          "area_from": 51,
+          "area_to": 100,
+          "min_total": 8650,
+          "group": "default"
+        },
+        {
+          "name": "Более 100 м²",
+          "format": "request",
+          "area_from": 101,
+          "area_to": null,
+          "group": "default"
+        }
+      ],
+      "conditions": "Обработка парной, моечной и поверхностей. Деревянные конструкции обрабатываются средствами, разрешёнными для таких оснований."
+    },
+    "fum-containers": {
+      "service": "Фумигация контейнеров",
+      "title": "Контейнеры и транспорт",
+      "unit": "единица",
+      "rows": [
+        {
+          "name": "Контейнер 20 футов",
+          "format": "from",
+          "price": 8000
+        },
+        {
+          "name": "Контейнер 40 футов",
+          "format": "from",
+          "price": 12000
+        },
+        {
+          "name": "Контейнер-рефрижератор",
+          "format": "request"
+        },
+        {
+          "name": "Автофура",
+          "format": "from",
+          "price": 5000
+        },
+        {
+          "name": "Железнодорожный вагон",
+          "format": "from",
+          "price": 15000
+        },
+        {
+          "name": "Партия контейнеров",
+          "format": "request"
+        }
+      ],
+      "conditions": "Газация контейнера с герметизацией, экспозицией и дегазацией. Стоимость зависит от типоразмера, груза, площадки и требуемых документов."
+    },
+    "fum-volume": {
+      "service": "Фумигация",
+      "title": "Объём помещения или склада",
+      "unit": "м³",
+      "billing": {
+        "kind": "volume_totals",
+        "unit": "м³",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 100 м³",
+          "format": "from",
+          "price": 10000,
+          "area_from": 1,
+          "area_to": 100,
+          "min_total": 10000,
+          "group": "default"
+        },
+        {
+          "name": "101–300 м³",
+          "format": "from",
+          "price": 22000,
+          "area_from": 101,
+          "area_to": 300,
+          "min_total": 22000,
+          "group": "default"
+        },
+        {
+          "name": "301–500 м³",
+          "format": "from",
+          "price": 30000,
+          "area_from": 301,
+          "area_to": 500,
+          "min_total": 30000,
+          "group": "default"
+        },
+        {
+          "name": "501–650 м³",
+          "format": "from",
+          "price": 40000,
+          "area_from": 501,
+          "area_to": 650,
+          "min_total": 40000,
+          "group": "default"
+        },
+        {
+          "name": "Более 650 м³",
+          "format": "request",
+          "area_from": 651,
+          "area_to": null,
+          "group": "default"
+        }
+      ],
+      "conditions": "Фумигация герметизированного объёма: склада, производственного помещения или иного объекта. Стоимость зависит от объёма, герметичности, груза и длительности экспозиции."
+    },
+    "fum-grain": {
+      "service": "Фумигация зерна",
+      "title": "Зерно и зернохранилища",
+      "unit": "тонна",
+      "rows": [
+        {
+          "name": "Зерно, за тонну",
+          "format": "from",
+          "price": 15,
+          "unit": "тонна"
+        },
+        {
+          "name": "Партия до 100 т",
+          "format": "request"
+        }
+      ],
+      "conditions": "Обработка зерна в складе или силосе. Стоимость зависит от объёма партии, герметичности ёмкости и требуемой экспозиции."
+    },
+    "fum-wood": {
+      "service": "Фумигация древесины",
+      "title": "Древесина и пиломатериалы",
+      "unit": "м³",
+      "billing": {
+        "kind": "volume_totals",
+        "unit": "м³",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 100 м³",
+          "format": "from",
+          "price": 10000,
+          "area_from": 1,
+          "area_to": 100,
+          "min_total": 10000,
+          "group": "default"
+        },
+        {
+          "name": "101–200 м³",
+          "format": "from",
+          "price": 14000,
+          "area_from": 101,
+          "area_to": 200,
+          "min_total": 14000,
+          "group": "default"
+        },
+        {
+          "name": "201–300 м³",
+          "format": "from",
+          "price": 20000,
+          "area_from": 201,
+          "area_to": 300,
+          "min_total": 20000,
+          "group": "default"
+        },
+        {
+          "name": "301–400 м³",
+          "format": "from",
+          "price": 26000,
+          "area_from": 301,
+          "area_to": 400,
+          "min_total": 26000,
+          "group": "default"
+        },
+        {
+          "name": "401–500 м³",
+          "format": "from",
+          "price": 31000,
+          "area_from": 401,
+          "area_to": 500,
+          "min_total": 31000,
+          "group": "default"
+        },
+        {
+          "name": "Более 500 м³",
+          "format": "request",
+          "area_from": 501,
+          "area_to": null,
+          "group": "default"
+        }
+      ],
+      "conditions": "Фумигация штабеля или камеры. Стоимость зависит от породы, влажности, плотности укладки и герметизации."
+    },
+    "fum-cargo": {
+      "service": "Фумигация грузов",
+      "title": "Грузы и продукция",
+      "unit": "партия / контейнер",
+      "rows": [
+        {
+          "name": "Груз в контейнере 20 футов",
+          "format": "from",
+          "price": 8000
+        },
+        {
+          "name": "Груз в контейнере 40 футов",
+          "format": "from",
+          "price": 12000
+        },
+        {
+          "name": "Груз в автофуре",
+          "format": "from",
+          "price": 5000
+        },
+        {
+          "name": "Груз в железнодорожном вагоне",
+          "format": "from",
+          "price": 15000
+        },
+        {
+          "name": "Навалочный и насыпной груз",
+          "format": "request"
+        }
+      ],
+      "conditions": "Стоимость определяется типом груза, упаковкой, объёмом партии и площадкой обработки. Для навалочных грузов составляется отдельный расчёт."
+    },
+    "fum-woodpack": {
+      "service": "Фумигация деревянной тары",
+      "title": "Обработка деревянной тары",
+      "unit": "шт. / партия",
+      "billing": {
+        "kind": "quantity_totals",
+        "unit": "шт.",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "За 1 шт.",
+          "format": "from",
+          "price": 250,
+          "unit": "шт."
+        },
+        {
+          "name": "Партия 50–99 шт.",
+          "format": "from",
+          "price": 12000,
+          "area_from": 50,
+          "area_to": 99,
+          "min_total": 12000,
+          "group": "default"
+        },
+        {
+          "name": "Партия 100–199 шт.",
+          "format": "from",
+          "price": 22000,
+          "area_from": 100,
+          "area_to": 199,
+          "min_total": 22000,
+          "group": "default"
+        },
+        {
+          "name": "Партия 200–400 шт.",
+          "format": "from",
+          "price": 40000,
+          "area_from": 200,
+          "area_to": 400,
+          "min_total": 40000,
+          "group": "default"
+        },
+        {
+          "name": "Партия более 400 шт.",
+          "format": "request",
+          "area_from": 401,
+          "area_to": null,
+          "group": "default"
+        }
+      ],
+      "conditions": "Обработка тары на площадке исполнителя или заказчика. Партия более 400 шт. — по запросу; ISPM 15 с документами и маркировкой — в отдельной таблице. Выезд за пределы Москвы и МО рассчитывается отдельно."
+    },
+    "ispm15": {
+      "service": "Фитосанитарная обработка ISPM 15",
+      "title": "ISPM 15 — обработка с документами",
+      "unit": "партия / шт.",
+      "billing": {
+        "kind": "quantity_totals",
+        "unit": "шт.",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "Партия 50–99 шт.",
+          "format": "from",
+          "price": 12000,
+          "area_from": 50,
+          "area_to": 99,
+          "min_total": 12000,
+          "group": "default"
+        },
+        {
+          "name": "Партия 100–199 шт.",
+          "format": "from",
+          "price": 22000,
+          "area_from": 100,
+          "area_to": 199,
+          "min_total": 22000,
+          "group": "default"
+        },
+        {
+          "name": "Партия 200–400 шт.",
+          "format": "from",
+          "price": 40000,
+          "area_from": 200,
+          "area_to": 400,
+          "min_total": 40000,
+          "group": "default"
+        },
+        {
+          "name": "Партия более 400 шт.",
+          "format": "from",
+          "price": 42000,
+          "note": "надбавка 60 ₽ за единицу тары; в базовую цену не включена — точную сумму исполнитель рассчитает по составу партии",
+          "area_from": 401,
+          "area_to": null,
+          "min_total": 42000,
+          "group": "default"
+        },
+        {
+          "name": "Выезд специалиста до 300 км",
+          "format": "fixed",
+          "price": 4200
+        },
+        {
+          "name": "Паллета и маркировка",
+          "format": "request"
+        }
+      ],
+      "conditions": "Термообработка или фумигация деревянной тары с оформлением документов и маркировкой. Партия более 400 шт. — 42 000 ₽ плюс надбавка. Маркировка и её объём подтверждаются исполнителем до начала работ."
+    },
+    "territory-ticks": {
+      "service": "Обработка от клещей",
+      "title": "Участок",
+      "unit": "сотка",
+      "billing": {
+        "kind": "area",
+        "unit": "сотка",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0,
+        "volume_discount_from": [
+          100
+        ]
+      },
+      "rows": [
+        {
+          "name": "До 10 соток",
+          "format": "from",
+          "price": 1200,
+          "unit": "сотка",
+          "area_from": 1,
+          "area_to": 10,
+          "min_total": 1200,
+          "group": "default"
+        },
+        {
+          "name": "11–20 соток",
+          "format": "from",
+          "price": 1100,
+          "unit": "сотка",
+          "area_from": 11,
+          "area_to": 20,
+          "min_total": 12100,
+          "group": "default"
+        },
+        {
+          "name": "21–30 соток",
+          "format": "from",
+          "price": 950,
+          "unit": "сотка",
+          "note": "мин. 22 000 ₽",
+          "area_from": 21,
+          "area_to": 30,
+          "min_total": 22000,
+          "group": "default"
+        },
+        {
+          "name": "31–99 соток",
+          "format": "from",
+          "price": 387,
+          "unit": "сотка",
+          "note": "мин. 28 500 ₽",
+          "area_from": 31,
+          "area_to": 99,
+          "min_total": 28500,
+          "group": "default"
+        },
+        {
+          "name": "100 соток и более (от 1 гектара)",
+          "format": "from",
+          "price": 207,
+          "unit": "сотка",
+          "area_from": 100,
+          "area_to": null,
+          "min_total": 20700,
+          "group": "default"
+        }
+      ],
+      "conditions": "Акарицидная обработка травы и границы участка. Участки до 99 соток — по ставке за сотку, итог не ниже предыдущего диапазона. Участки от 1 гектара (100 соток) — только сплошные массивы с возможностью заезда техники — по гектарной шкале: 20 700 ₽ за гектар (207 ₽/сотка); переход на гектарную шкалу — объёмная скидка для сплошных участков от 1 га при стандартной обработке, несмежные куски в гектарную шкалу не входят. Гектарная шкала — стандартное опрыскивание; горячий туман и комплексный метод в неё не входят. Стоимость зависит от рельефа, наличия водоёма и пасеки поблизости."
+    },
+    "territory-mosquitoes": {
+      "service": "Обработка от комаров",
+      "title": "Участок",
+      "unit": "сотка",
+      "billing": {
+        "kind": "area",
+        "unit": "сотка",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 10 соток",
+          "format": "from",
+          "price": 600,
+          "unit": "сотка",
+          "area_from": 1,
+          "area_to": 10,
+          "min_total": 600,
+          "group": "default"
+        },
+        {
+          "name": "11–20 соток",
+          "format": "from",
+          "price": 550,
+          "unit": "сотка",
+          "area_from": 11,
+          "area_to": 20,
+          "min_total": 6050,
+          "group": "default"
+        },
+        {
+          "name": "21–30 соток",
+          "format": "from",
+          "price": 500,
+          "unit": "сотка",
+          "note": "мин. 11 000 ₽",
+          "area_from": 21,
+          "area_to": 30,
+          "min_total": 11000,
+          "group": "default"
+        },
+        {
+          "name": "31 сотка и больше",
+          "format": "from",
+          "price": 450,
+          "unit": "сотка",
+          "note": "мин. 15 000 ₽",
+          "area_from": 31,
+          "area_to": null,
+          "min_total": 15000,
+          "group": "default"
+        }
+      ],
+      "conditions": "Обработка травы, кустарника и мест выплода. Итог — ставка × площадь, но не ниже предыдущего диапазона. Зависит от площади, заболоченности и обработки водоёма."
+    },
+    "territory-weeds": {
+      "service": "Обработка от сорняков",
+      "title": "Участок",
+      "unit": "сотка",
+      "billing": {
+        "kind": "area",
+        "unit": "сотка",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 10 соток",
+          "format": "from",
+          "price": 350,
+          "unit": "сотка",
+          "area_from": 1,
+          "area_to": 10,
+          "min_total": 350,
+          "group": "default"
+        },
+        {
+          "name": "11–30 соток",
+          "format": "from",
+          "price": 330,
+          "unit": "сотка",
+          "area_from": 11,
+          "area_to": 30,
+          "min_total": 3630,
+          "group": "default"
+        },
+        {
+          "name": "31 сотка и больше",
+          "format": "from",
+          "price": 300,
+          "unit": "сотка",
+          "note": "мин. 9 900 ₽",
+          "area_from": 31,
+          "area_to": null,
+          "min_total": 9900,
+          "group": "default"
+        }
+      ],
+      "conditions": "Обработка сорной растительности. Итог — ставка × площадь, но не ниже предыдущего диапазона. Зависит от вида сорняка, площади и кратности обработки."
+    },
+    "territory-hogweed": {
+      "service": "Уничтожение борщевика",
+      "title": "Участок",
+      "unit": "сотка",
+      "billing": {
+        "kind": "area",
+        "unit": "сотка",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 10 соток",
+          "format": "from",
+          "price": 700,
+          "unit": "сотка",
+          "area_from": 1,
+          "area_to": 10,
+          "min_total": 700,
+          "group": "default"
+        },
+        {
+          "name": "11–30 соток",
+          "format": "from",
+          "price": 650,
+          "unit": "сотка",
+          "area_from": 11,
+          "area_to": 30,
+          "min_total": 7150,
+          "group": "default"
+        },
+        {
+          "name": "31 сотка и больше",
+          "format": "from",
+          "price": 600,
+          "unit": "сотка",
+          "note": "мин. 19 500 ₽",
+          "area_from": 31,
+          "area_to": null,
+          "min_total": 19500,
+          "group": "default"
+        },
+        {
+          "name": "Заросший участок",
+          "format": "request"
+        }
+      ],
+      "conditions": "Обработка борщевика с учётом фазы роста. Итог — ставка × площадь, но не ниже предыдущего диапазона. Для плотных зарослей требуется повторная обработка; кратность согласуется отдельно."
+    },
+    "territory-moles": {
+      "service": "Борьба с кротами",
+      "title": "Участок",
+      "unit": "сотка / объект",
+      "rows": [
+        {
+          "name": "За 1 сотку",
+          "format": "from",
+          "price": 400,
+          "unit": "сотка"
+        },
+        {
+          "name": "Участок до 10 соток",
+          "format": "from",
+          "price": 4000
+        },
+        {
+          "name": "Большие территории",
+          "format": "request"
+        }
+      ],
+      "conditions": "Обследование участка, работа с ходами и установка средств. Стоимость зависит от площади и числа активных ходов."
+    },
+    "territory-complex": {
+      "service": "Комплексная обработка участка",
+      "title": "Участок",
+      "unit": "сотка",
+      "billing": {
+        "kind": "area",
+        "unit": "сотка",
+        "boundary": "not_below_previous",
+        "minimum_charge": 0
+      },
+      "rows": [
+        {
+          "name": "До 10 соток",
+          "format": "from",
+          "price": 700,
+          "unit": "сотка",
+          "area_from": 1,
+          "area_to": 10,
+          "min_total": 700,
+          "group": "default"
+        },
+        {
+          "name": "11–30 соток",
+          "format": "from",
+          "price": 650,
+          "unit": "сотка",
+          "area_from": 11,
+          "area_to": 30,
+          "min_total": 7150,
+          "group": "default"
+        },
+        {
+          "name": "31 сотка и больше",
+          "format": "from",
+          "price": 600,
+          "unit": "сотка",
+          "note": "мин. 19 500 ₽",
+          "area_from": 31,
+          "area_to": null,
+          "min_total": 19500,
+          "group": "default"
+        },
+        {
+          "name": "Участок с постройками",
+          "format": "request"
+        }
+      ],
+      "conditions": "Комплекс включает обработку от насекомых и клещей по согласованному списку. Итог — ставка × площадь, но не ниже предыдущего диапазона. Постройки и водоём считаются отдельно."
+    }
+  },
+  "pages": {
+    "/dezinsekciya/": {
+      "tables": [
+        "apt-insects",
+        "biz-insects"
+      ]
+    },
+    "/unichtozhenie-klopov/": {
+      "tables": [
+        "apt-bedbugs"
+      ]
+    },
+    "/unichtozhenie-tarakanov/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-muravyev/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-bloh/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-muh/": {
+      "tables": [
+        "apt-insects",
+        "biz-insects"
+      ]
+    },
+    "/unichtozhenie-moli/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-moshek/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-mokrits/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-cheshuynits/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-kozheedov/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-senoedov/": {
+      "tables": [
+        "apt-insects",
+        "house-insects"
+      ]
+    },
+    "/unichtozhenie-os-i-shershnej/": {
+      "tables": [
+        "nest-wasps"
+      ]
+    },
+    "/deratizaciya/": {
+      "tables": [
+        "apt-rats",
+        "house-rats",
+        "biz-deratization",
+        "biz-deratization-sub"
+      ]
+    },
+    "/unichtozhenie-krys/": {
+      "tables": [
+        "apt-rats",
+        "house-rats",
+        "biz-deratization"
+      ]
+    },
+    "/unichtozhenie-myshej/": {
+      "tables": [
+        "apt-rats",
+        "house-rats",
+        "biz-deratization"
+      ]
+    },
+    "/dezinfekciya/": {
+      "tables": [
+        "apt-disinfection",
+        "biz-disinfection"
+      ]
+    },
+    "/dezinfekciya-kvartir/": {
+      "tables": [
+        "apt-disinfection"
+      ]
+    },
+    "/dezinfekciya-chastnykh-domov/": {
+      "tables": [
+        "house-disinfection"
+      ]
+    },
+    "/dezinfekciya-pomeshchenij/": {
+      "tables": [
+        "biz-disinfection"
+      ]
+    },
+    "/dezinfekciya-ofisov/": {
+      "tables": [
+        "biz-disinfection"
+      ]
+    },
+    "/dezinfekciya-predpriyatiy/": {
+      "tables": [
+        "biz-disinfection"
+      ]
+    },
+    "/dezinfekciya-skladov/": {
+      "tables": [
+        "biz-disinfection"
+      ]
+    },
+    "/dezinfekciya-podvalov/": {
+      "tables": [
+        "biz-disinfection"
+      ]
+    },
+    "/dezinfekciya-ventilyatsii/": {
+      "tables": [
+        "biz-vent"
+      ]
+    },
+    "/dezinfekciya-transporta/": {
+      "tables": [
+        "biz-transport"
+      ]
+    },
+    "/dezinfekciya-avtotransporta/": {
+      "tables": [
+        "biz-transport"
+      ]
+    },
+    "/dezinfekciya-musoroprovodov/": {
+      "tables": [
+        "biz-garbage",
+        "biz-mkd"
+      ]
+    },
+    "/dezinfekciya-bassejna/": {
+      "tables": [
+        "biz-pool"
+      ]
+    },
+    "/dezinfekciya-ban-i-saun/": {
+      "tables": [
+        "biz-sauna"
+      ]
+    },
+    "/udalenie-pleseni/": {
+      "tables": [
+        "mold"
+      ]
+    },
+    "/dezinfekciya-posle-smerti/": {
+      "tables": [
+        "apt-odor",
+        "apt-disinfection"
+      ]
+    },
+    "/udalenie-zapahov/": {
+      "tables": [
+        "apt-odor"
+      ]
+    },
+    "/ozonirovanie/": {
+      "tables": [
+        "apt-ozone"
+      ]
+    },
+    "/fumigaciya/": {
+      "tables": [
+        "fum-volume",
+        "fum-containers",
+        "fum-grain"
+      ]
+    },
+    "/fumigaciya-zerna/": {
+      "tables": [
+        "fum-grain"
+      ]
+    },
+    "/fumigaciya-derevyannoj-tary/": {
+      "tables": [
+        "fum-woodpack",
+        "ispm15"
+      ]
+    },
+    "/fumigaciya-drevesiny/": {
+      "tables": [
+        "fum-wood"
+      ]
+    },
+    "/fumigaciya-sklada/": {
+      "tables": [
+        "fum-volume"
+      ]
+    },
+    "/fumigaciya-kontejnerov/": {
+      "tables": [
+        "fum-containers"
+      ]
+    },
+    "/fumigaciya-pomeshchenij/": {
+      "tables": [
+        "fum-volume"
+      ]
+    },
+    "/fumigaciya-ot-koroeda/": {
+      "tables": [
+        "fum-wood"
+      ]
+    },
+    "/fitosanitarnaya-obrabotka-ispm-15/": {
+      "tables": [
+        "ispm15"
+      ]
+    },
+    "/fumigaciya-gruzov/": {
+      "tables": [
+        "fum-cargo"
+      ]
+    },
+    "/demerkurizatsiya/": {
+      "tables": [
+        "mercury"
+      ]
+    },
+    "/obrabotka-territorij/": {
+      "tables": [
+        "territory-ticks",
+        "territory-mosquitoes",
+        "territory-weeds",
+        "territory-complex"
+      ]
+    },
+    "/obrabotka-ot-kleshchey/": {
+      "tables": [
+        "territory-ticks"
+      ]
+    },
+    "/obrabotka-ot-komarov/": {
+      "tables": [
+        "territory-mosquitoes"
+      ]
+    },
+    "/unichtozhenie-borschevika/": {
+      "tables": [
+        "territory-hogweed"
+      ]
+    },
+    "/obrabotka-ot-sornyakov/": {
+      "tables": [
+        "territory-weeds"
+      ]
+    },
+    "/unichtozhenie-krotov/": {
+      "tables": [
+        "territory-moles"
+      ]
+    },
+    "/kompleksnaya-obrabotka-uchastka/": {
+      "tables": [
+        "territory-complex",
+        "territory-ticks"
+      ]
+    },
+    "/biznesu/restorany-i-kafe/": {
+      "tables": [
+        "biz-insects",
+        "biz-deratization"
+      ]
+    },
+    "/biznesu/pishchevye-proizvodstva/": {
+      "tables": [
+        "biz-insects",
+        "biz-deratization"
+      ]
+    },
+    "/biznesu/sklady-i-logistika/": {
+      "tables": [
+        "biz-deratization",
+        "biz-insects"
+      ]
+    },
+    "/biznesu/magaziny-i-torgovye-centry/": {
+      "tables": [
+        "biz-insects",
+        "biz-deratization"
+      ]
+    },
+    "/biznesu/gostinicy-i-oteli/": {
+      "tables": [
+        "biz-insects",
+        "biz-disinfection"
+      ]
+    },
+    "/biznesu/ofisy-i-biznes-centry/": {
+      "tables": [
+        "biz-insects",
+        "biz-disinfection"
+      ]
+    },
+    "/biznesu/uk-tszh-zhkh/": {
+      "tables": [
+        "biz-mkd",
+        "biz-garbage",
+        "biz-deratization-sub"
+      ]
+    },
+    "/biznesu/obrazovatelnye-uchrezhdeniya/": {
+      "tables": [
+        "biz-insects",
+        "biz-disinfection"
+      ]
+    },
+    "/biznesu/medicinskie-uchrezhdeniya/": {
+      "tables": [
+        "biz-insects",
+        "biz-disinfection"
+      ]
+    },
+    "/pest-kontrol/": {
+      "tables": [
+        "biz-pest-control",
+        "biz-deratization-sub"
+      ]
+    },
+    "/abonentskoe-obsluzhivanie/": {
+      "tables": [
+        "biz-deratization-sub",
+        "biz-pest-control"
+      ]
+    },
+    "/setevoj-biznes/": {
+      "tables": [
+        "biz-pest-control",
+        "biz-deratization-sub"
+      ]
+    }
+  },
+  "home": {
+    "url": "/dezinsekciya/",
+    "names": [
+      "1-комнатная квартира",
+      "2-комнатная квартира",
+      "3-комнатная квартира"
+    ]
+  }
+}
