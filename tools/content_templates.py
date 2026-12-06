@@ -284,7 +284,7 @@ def _article_block(block: dict, ctx: dict) -> str:
             rows.append("<tr>" + cells + "</tr>")
         return f'<div class="table-scroll" role="region" aria-label="Таблица" tabindex="0"><table><thead><tr>{headers}</tr></thead><tbody>{"".join(rows)}</tbody></table></div>'
     if kind in ("article_link", "page_link", "service_link"):
-        return '<p>' + _h(block.get("text", ""), ctx) + " " + _link(block.get("url", ""), block.get("label") or "Подробнее", ctx) + "</p>"
+        return '<p>' + _h(block.get("text", ""), ctx) + " " + _link(block.get("url", ""), block.get("label") or "Подробнее", ctx) + _h(block.get("after", ""), ctx) + "</p>"
     return _value({k: v for k, v in block.items() if k != "type"}, ctx, level=3)
 
 
@@ -338,10 +338,18 @@ def render_guide(data: dict, title: str, ctx: dict) -> str:
     parts = []
     for index, section in enumerate(data.get("sections") or []):
         section_title = section.get("heading") or section.get("title") or ""
-        anchor = "section-" + str(index + 1)
+        anchor = str(section.get("id") or "section-" + str(index + 1))
         if section_title:
             anchors.append((anchor, section_title))
-        parts.append(f'<section class="section" id="{anchor}"><h2>{h(section_title)}</h2>{_value(section, ctx, level=3, heading=False)}</section>')
+        content = "".join(_article_block(block, ctx) for block in section["blocks"] if isinstance(block, dict)) if "blocks" in section else _value(section, ctx, level=3, heading=False)
+        parts.append(f'<section class="section" id="{h(anchor)}"><h2>{h(section_title)}</h2>{content}</section>')
+    faq_html = _faq(data.get("faq"), ctx)
+    if faq_html:
+        anchors.append(("voprosy", "Частые вопросы"))
+        parts.append('<section class="section" id="voprosy"><h2>Частые вопросы</h2>' + faq_html + '</section>')
+    for key in ("related_services", "related_articles"):
+        if data.get(key):
+            parts.append('<section class="section">' + _value(data[key], ctx, level=2) + '</section>')
     if data.get("_live_html"):
         parts.append(str(data["_live_html"]))
     if not parts:

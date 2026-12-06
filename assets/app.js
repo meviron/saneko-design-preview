@@ -572,8 +572,14 @@
   });
   frame.addEventListener('load', () => {
     try {
-      const current = frame.contentWindow.location.href;
-      if (new URL(current).origin === location.origin) open.href = current;
+      const current = new URL(frame.contentWindow.location.href);
+      if (current.origin !== location.origin) return;
+      open.href = current.href;
+      const option = [...select.options].find(item => {
+        const destination = new URL(item.value, document.baseURI);
+        return destination.origin === current.origin && destination.pathname === current.pathname;
+      });
+      if (option) select.value = option.value;
     } catch { /* An explicit link to the production site can leave the preview. */ }
   });
   new ResizeObserver(fit).observe(stage);

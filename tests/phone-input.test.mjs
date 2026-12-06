@@ -15,7 +15,7 @@ const pattern = String.raw`\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}`;
 const fixture = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Телефон</title><link rel="stylesheet" href="${baseURL}/assets/app.css"></head><body>
 <button id="open-lead" data-open-dialog="lead-dialog">Рассчитать</button><input id="ordinary-tel" type="tel">
 <dialog id="lead-dialog" aria-labelledby="lead-title"><div class="dialog-head"><h2 id="lead-title" tabindex="-1" data-dialog-initial-focus>Расчёт</h2><button data-close-dialog>Закрыть</button></div><div class="dialog-content">
-<form data-demo-form method="dialog"><div class="field"><label for="lead-phone">Телефон</label><input id="lead-phone" data-phone-input type="tel" inputmode="tel" autocomplete="tel" required pattern="${pattern}" placeholder="+7 (9__) ___-__-__"></div>
+<form data-demo-form method="dialog"><div class="field"><label for="lead-phone">Телефон</label><input id="lead-phone" data-phone-input type="tel" inputmode="tel" autocomplete="tel" required pattern="${pattern}" placeholder="+7 (___) ___-__-__"></div>
 <button data-demo-submit disabled type="submit">Проверить форму</button><p data-form-status hidden></p></form></div></dialog>
 <script src="${baseURL}/assets/app.js" defer></script></body></html>`;
 
@@ -171,6 +171,7 @@ test("generated estimate form has no comment and uses a steady border focus at 3
       const dialog = page.locator("#lead-dialog");
       assert.equal(await dialog.locator("textarea, #lead-comment").count(), 0);
       const phone = dialog.locator("#lead-phone");
+      assert.equal(await phone.getAttribute("placeholder"), "+7 (___) ___-__-__");
       const before = await phone.evaluate(input => {
         const style = getComputedStyle(input), rect = input.getBoundingClientRect();
         return { borderColor: style.borderColor, width: rect.width, height: rect.height, left: rect.left };

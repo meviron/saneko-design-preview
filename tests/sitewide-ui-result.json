@@ -1,0 +1,196 @@
+{
+  "status": "PASS",
+  "scope": "Sitewide UI geometry/content/control audit and common interactions; static preview only",
+  "date": "2026-12-06",
+  "baselineHead": "ebb550e796a31492000bdef417251423b2b27af0",
+  "browser": "Headless Microsoft Edge 158.0.4370.45",
+  "coverage": {
+    "routes": 113,
+    "pageTypes": 22,
+    "uniqueCases": 314,
+    "passed": 314,
+    "failed": 0,
+    "allRoutesWidths": [
+      390,
+      1440
+    ],
+    "representativeWidths": [
+      320,
+      768,
+      1024
+    ],
+    "representativeTextEnlargement": {
+      "width": 320,
+      "rootFontScale": 2
+    },
+    "blockRecords": 5807,
+    "geometryGate": [
+      "page overflow",
+      "visible text clipping",
+      "images and alt text",
+      "H1",
+      "actionable control names",
+      "mobile control size >=44px excluding inline prose links"
+    ],
+    "fullMatrixStartedAt": "2026-12-06T18:32:08.990Z",
+    "fullMatrixCompletedAt": "2026-12-06T18:33:24.445Z"
+  },
+  "tests": {
+    "existing": {
+      "passed": 27,
+      "failed": 0,
+      "durationMs": 68334.9865
+    },
+    "newRegressions": {
+      "passed": 6,
+      "failed": 0
+    },
+    "distinctTotal": 33,
+    "passed": 33,
+    "newRegressionScope": [
+      "skip link at 200% text",
+      "independent city filters",
+      "parent navigation context",
+      "city form default and reset",
+      "viewer navigation synchronization",
+      "six structured guide pages"
+    ],
+    "harnessCorrection": "One parent-navigation test used a relative-href suffix incorrectly; corrected to the exact accessible link name and reran only that test. Original and corrected TAP logs are preserved."
+  },
+  "transportRepair": {
+    "count": 1,
+    "route": "/fumigaciya-drevesiny/",
+    "width": 1440,
+    "textScale": 1,
+    "initialError": "net::ERR_CONNECTION_REFUSED",
+    "targetedRetry": "PASS",
+    "originalMatrixPreserved": true,
+    "resolvedMatrixIncludesRetry": true
+  },
+  "assets": {
+    "matrixCss": "a9598508d5ad",
+    "businessDeltaCss": "59cbfe05ed54",
+    "currentCss": "cb749a715ee2",
+    "currentCssSha256": "cb749a715ee253661e371d34afabc0a496f2c8be7651500f747b2046ac71a507",
+    "js": "d4c10b962be6",
+    "jsSha256": "d4c10b962be6b91c533aa9c4573aae8c8ec464d330c77b3dab30512b5107dd9d",
+    "businessDelta": {
+      "route": "/biznesu/",
+      "passed": 4,
+      "cases": [
+        "320",
+        "390",
+        "1440",
+        "320 at 200% text"
+      ],
+      "wordAt390": "Образовательные",
+      "wordLineRects": 1
+    },
+    "latestCssDelta": {
+      "scope": "Guide h3 spacing only",
+      "validationOwner": "Content visual audit",
+      "validationRecordedSeparatelyIn": "VALIDATION.md",
+      "status": "PASS",
+      "route": "/podgotovka-k-obrabotke/",
+      "widths": [
+        390,
+        1440
+      ],
+      "subheadings": 4,
+      "marginTopPx": 30,
+      "marginBottomPx": 16
+    }
+  },
+  "contrast": {
+    "computedTextSamples": 45065,
+    "remainingCandidates": 0,
+    "scope": "Visible actual text on resolvable solid backgrounds; image/gradient backgrounds, SVG, decorative aria-hidden text and disabled controls excluded."
+  },
+  "whitespace": {
+    "candidates": 2,
+    "reviewed": 2,
+    "remainingDefects": 0,
+    "route": "/ceny/",
+    "widths": [
+      1024,
+      1440
+    ],
+    "gapPx": 162,
+    "classification": "Intentional separation after the final price card before the CTA",
+    "componentsPx": {
+      "cardPaddingAndBorder": 27,
+      "groupMargin": 55,
+      "sectionPadding": 80
+    },
+    "hiddenOrClippedContentObserved": false
+  },
+  "manualReview": {
+    "ownTypes": [
+      "Служебная",
+      "Карта макетов",
+      "Инструмент просмотра"
+    ],
+    "ownRoutes": [
+      "/spasibo/",
+      "/404/",
+      "/all-pages/",
+      "/preview/"
+    ],
+    "reviewedScreenshots": 35,
+    "baselineScreenshots": 25,
+    "finalDeltaScreenshots": 10,
+    "commonStates": [
+      "desktop mega keyboard/escape/outside click",
+      "mobile menu focus containment/scroll restoration",
+      "bottom navigation",
+      "footer and breadcrumbs",
+      "catalog search/filter/empty/reset",
+      "city dialog search/empty/reset/navigation",
+      "cost form keyboard/validation/paste/demo submit/reset",
+      "FAQ single-open",
+      "TOC anchor clearance",
+      "desktop viewer on a phone viewport"
+    ]
+  },
+  "evidence": {
+    "directory": "../saneko-block-audit/interactions/final",
+    "matrix": "resolved-sitewide-ui-audit.json",
+    "blockCoverage": "block-coverage-resolved.json",
+    "existingTests": "existing-tests.tap",
+    "targetedTests": [
+      "targeted-regressions.tap",
+      "targeted-parent-nav.tap"
+    ],
+    "businessScreenshot": "business-cards-390.jpg",
+    "archive": "../saneko-block-audit/interactions/final-evidence.zip",
+    "storage": "Local audit evidence, not deployed with the site"
+  },
+  "limitations": [
+    "Headless Edge viewport simulation; no physical mobile device, Safari or Firefox verification.",
+    "200% text uses the root font size; it is not browser/OS zoom.",
+    "Solid-background contrast sampling is a bounded heuristic, not a complete accessibility certification.",
+    "The 314-case report retains matrix and targeted CSS versions explicitly; the final guide-only spacing delta has a separate visual gate.",
+    "Static demo forms only; no production, PHP, n8n or real submission integration was exercised."
+  ],
+  "staticGate": {
+    "status": "PASS",
+    "html_files": 114,
+    "design_pages": 113,
+    "page_types": 22,
+    "checked_local_references": 9887,
+    "external_links": 3,
+    "errors": []
+  },
+  "independentReview": {
+    "status": "PASS",
+    "scope": "Independent source diff and deterministic contracts, separate from browser audit.",
+    "pageShells": 113,
+    "navLinks": 1582,
+    "previewTransitions": 333,
+    "verbatimChecklistItems": 19,
+    "guideAnchorLinks": 15,
+    "preparationNormalizedTextChars": 5469,
+    "fixedFinding": "Markdown table split in INTEGRATION.md; targeted recheck PASS"
+  },
+  "buildReproducibility": "PASS"
+}

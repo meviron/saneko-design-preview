@@ -705,5 +705,46 @@
     "faq.json"
   ],
   "preview_constraint": "Static HTML/CSS/JS only; no live application form submissions.",
-  "source_site_modified": false
+  "source_site_modified": false,
+  "guide_content_restoration": {
+    "date": "2026-12-06",
+    "public_template": "public/views/guide.php",
+    "template_sha256": "f81ba505208a421cbba61617a482e136da7151502bb8c6dccd67be1d0965b61a",
+    "routes": [
+      "/posle-obrabotki/",
+      "/bezopasnost/",
+      "/holodnyj-tuman/",
+      "/goryachij-tuman/",
+      "/barernaya-obrabotka/"
+    ],
+    "preparation_source": "source/live-copy.json: /podgotovka-k-obrabotke/",
+    "scope": "Checklist text from the original guide view and existing captured article structure only; no PHP emitted. Legacy guide preview layouts are distinct from current production article redirects.",
+    "production_route_resolutions": [
+      {
+        "route": "/posle-obrabotki/",
+        "status": 200,
+        "resolved_url": "https://saneko-24.ru/blog/uborka-posle-dezinsekcii-kogda-mozhno-myt/"
+      },
+      {
+        "route": "/bezopasnost/",
+        "status": 200,
+        "resolved_url": "https://saneko-24.ru/blog/bezopasnost-obrabotki-kvartiry/"
+      },
+      {
+        "route": "/holodnyj-tuman/",
+        "status": 200,
+        "resolved_url": "https://saneko-24.ru/blog/holodnyj-tuman-kak-rabotaet/"
+      },
+      {
+        "route": "/goryachij-tuman/",
+        "status": 200,
+        "resolved_url": "https://saneko-24.ru/blog/goryachij-tuman-princip-i-ogranicheniya/"
+      },
+      {
+        "route": "/barernaya-obrabotka/",
+        "status": 200,
+        "resolved_url": "https://saneko-24.ru/blog/barernaya-obrabotka-ot-nasekomyh-chto-vhodit/"
+      }
+    ]
+  }
 }

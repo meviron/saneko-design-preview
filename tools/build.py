@@ -40,7 +40,6 @@ PREVIEW_CITIES = [c for c in CITIES if c['slug'] in CITY_SLUGS]
 CONTENT = {x['url']: load('content/' + x['url'].strip('/') + '.json', {}) for x in STRUCTURE if x['url'] != '/'}
 TITLES = {x['url']: x['name'] for x in STRUCTURE}
 CAT_NAMES = {c['slug']: c['name'] for c in CATS}
-LIVE_COPY = load('live-copy.json', {})
 ROUTES = {x['url'] for x in STRUCTURE} | {c['url'] for c in PREVIEW_CITIES} | {'/blog/', '/spasibo/', '/404/', '/all-pages/', '/preview/'}
 ROUTES |= {'/blog/' + c['slug'] + '/' for c in CATS}
 ROUTES |= {'/blog/' + a['slug'] + '/' for a in ARTICLES if (SRC / 'blog' / 'articles' / (a['slug'] + '.json')).exists()}
@@ -298,7 +297,7 @@ def prices():
 
 def city_directory():
     cards = ''.join(link(c['url'],h(c['name'])+f'<small>{h(c["region"])}</small>','',f'data-city-name="{h(c["name"])}"') for c in PREVIEW_CITIES)
-    return page_hero('СанЭко в вашем городе','Начните с города, в котором находится объект. Затем выберите нужную услугу или расскажите о ситуации.','География')+f'<section class="section section--white"><div class="container"><label class="search-field">{icon("search")}<span class="sr-only">Найти город</span><input type="search" placeholder="Название города" data-city-search autocomplete="off"></label><p class="city-note">В этой версии представлены шесть городских страниц. Полная география действующего сервиса — по всей России.</p><p class="catalog-status">Городов в предпросмотре: <span data-city-count>{len(PREVIEW_CITIES)}</span></p><div class="city-directory" data-city-list>{cards}</div><p class="empty-state" data-city-empty hidden>В предпросмотре пока нет этого города. Можно открыть расчёт и указать свой населённый пункт.</p></div></section>'+cta('Не нашли свой город?','Укажите населённый пункт и задачу. Координатор уточнит возможность и условия выезда.')
+    return page_hero('СанЭко в вашем городе','Начните с города, в котором находится объект. Затем выберите нужную услугу или расскажите о ситуации.','География')+f'<section class="section section--white"><div class="container" data-city-filter><label class="search-field">{icon("search")}<span class="sr-only">Найти город</span><input type="search" placeholder="Название города" data-city-search autocomplete="off"></label><p class="city-note">В этой версии представлены шесть городских страниц. Полная география действующего сервиса — по всей России.</p><p class="catalog-status">Городов в предпросмотре: <span data-city-count>{len(PREVIEW_CITIES)}</span></p><div class="city-directory" data-city-list>{cards}</div><p class="empty-state" data-city-empty hidden>В предпросмотре пока нет этого города. Можно открыть расчёт и указать свой населённый пункт.</p></div></section>'+cta('Не нашли свой город?','Укажите населённый пункт и задачу. Координатор уточнит возможность и условия выезда.')
 
 def city(c):
     d = load('cities/'+c['slug']+'.json',{})
@@ -314,7 +313,7 @@ def city(c):
 def business():
     d = CONTENT['/biznesu/']
     industries = [x for x in STRUCTURE if x.get('type')=='Отраслевая']
-    cards = ''.join(link(x['url'],icon('building')+'<h2>'+h(x['name'])+'</h2><p>Задачи, условия и организация работ</p>','industry-card') for x in industries)
+    cards = ''.join(link(x['url'],icon('building')+'<h2><span>'+h(x['name'])+'</span>'+icon('chevron')+'</h2><p>Задачи, условия и организация работ</p>','industry-card') for x in industries)
     return page_hero('Санитарная защита для вашего бизнеса',d.get('lead',''),'Для организаций')+f'<section class="section section--white"><div class="container">{section_head('Учитываем специфику','Какой у вас объект?')}<div class="industry-grid">{cards}</div></div></section><section class="section"><div class="container business-band"><div><span class="eyebrow">Пест-контроль</span><h2>Работа по графику.<br><span class="serif">Внимание к деталям.</span></h2><p>Мониторинг, контрольные точки и меры по результатам осмотров. График, доступ к объекту и документы согласуются с исполнителем.</p><div class="actions">{link('/pest-kontrol/','Подробнее о пест-контроле','button button--lime')}</div></div>{image('case-4.webp','Иллюстрация: проходы между стеллажами на складе')}</div></section><section class="section section--white"><div class="container editorial-split"><div><span class="eyebrow">Одна точка входа</span><h2>Один объект<br>или <span class="serif">целая сеть.</span></h2></div><div class="prose"><p>Укажите адреса, назначение помещений, площади и график работы. Для каждого объекта уточняются условия доступа и объём обработки.</p><div class="related-links">{link('/abonentskoe-obsluzhivanie/','Абонентское обслуживание')}{link('/setevoj-biznes/','Сетевые объекты')}</div></div></div></section>'+cta('Обсудим вашу задачу','Укажите тип и количество объектов, города и задачу. Подберём формат санитарного обслуживания.')
 
 def cases():
@@ -350,27 +349,6 @@ def blog(category=None):
     cards = ''.join(article_card(a) for a in reversed(arts))
     return page_hero(title,lead,'Журнал СанЭко')+f'<section class="section section--white blog-index"><div class="container"><nav class="price-categories" aria-label="Темы журнала">{nav}</nav><div class="article-grid">{cards}</div></div></section>'+cta()
 
-def generic_live_guide(route,data,title):
-    # Preserve the actual public text sequence where the production view hardcodes
-    # editorial content instead of storing its sections in JSON.
-    copy = LIVE_COPY.get(route,{})
-    raw = copy.get('text','')
-    heads = {x['text']: x['level'] for x in copy.get('headings',[]) if x['level']!='h1'}
-    body = ''
-    skip = {title,data.get('lead',''),data.get('eyebrow',''),'Рассчитать стоимость','Позвонить','Выбрать город'}
-    for text in raw.splitlines():
-        text = text.strip()
-        if not text or text in skip or len(text)<12:
-            continue
-        if text in heads:
-            tag = 'h2' if heads[text]=='h2' else 'h3'
-            body += f'<{tag}>{h(text)}</{tag}>'
-        else:
-            body += '<p>'+h(text)+'</p>'
-    if not body:
-        body = '<p>Перед обработкой согласуйте с исполнителем метод, условия доступа и порядок действий. Подробности зависят от объекта и выбранного средства.</p>'
-    return page_hero(title,data.get('lead',''),'Памятка СанЭко')+f'<section class="section section--white"><div class="container"><article class="prose">{body}</article></div></section>'+cta()
-
 def status_page(success=False):
     if success:
         title='Так выглядит подтверждение'; text='Это демонстрационный экран. Заявка не отправлена, данные не сохранялись.'; mark=icon('check')
@@ -384,7 +362,7 @@ def index_page():
     for route,meta in sorted(PAGE_KINDS.items(),key=lambda x:x[1]['kind']):
         if route == '/all-pages/': continue
         groups.setdefault(meta['kind'],[]).append((route,meta['title']))
-    content = ''.join('<section><h2>'+h(kind)+'</h2>'+''.join(link(r,h(t)) for r,t in pages)+'</section>' for kind,pages in groups.items())
+    content = ''.join('<section'+(' class="page-index-group--wide"' if len(pages)>12 else '')+'><h2>'+h(kind)+'</h2><div class="page-index-links">'+''.join(link(r,h(t)) for r,t in pages)+'</div></section>' for kind,pages in groups.items())
     return page_hero('Весь дизайн в одном месте','Откройте любой тип страницы. Это отдельная статическая версия: формы ничего не отправляют.','Карта предпросмотра')+f'<div class="container">{link("/preview/","Посмотреть телефон, планшет и компьютер","button button--primary")}</div><section class="section section--white"><div class="container page-index">{content}</div></section>'
 
 def preview_page():
@@ -392,7 +370,17 @@ def preview_page():
     return page_hero('Один сайт. Разные экраны.','Выберите страницу и ширину экрана. Режим компьютера можно рассмотреть прямо с телефона.','Студия предпросмотра')+f'''<section class="section preview-workspace"><div class="container"><div class="preview-toolbar"><label class="field"><span>Страница</span><select data-preview-select aria-label="Страница для просмотра">{options}</select></label><div class="preview-sizes" role="group" aria-label="Ширина экрана"><button type="button" data-preview-size="390" aria-pressed="true">Телефон</button><button type="button" data-preview-size="768" aria-pressed="false">Планшет</button><button type="button" data-preview-size="1440" aria-pressed="false">Компьютер</button></div>{link('/','Открыть без рамки','text-link','data-preview-open target="_blank" rel="noopener"')}</div><p class="preview-dimensions" data-preview-label role="status">Телефон · 390 × 960 px</p><div class="preview-stage" data-preview-stage><div class="preview-frame-wrap" data-preview-wrap><iframe src="{h(url('/'))}" title="Дизайн СанЭко — выбранный экран" data-preview-frame width="390" height="960" loading="lazy"></iframe></div></div><p class="preview-caption">Внутри рамки можно прокручивать страницу, открывать меню и переходить по ссылкам. Для просмотра в натуральном размере нажмите «Открыть без рамки».</p><noscript><p>Для смены размера нужен JavaScript. {link('/all-pages/','Открыть список всех страниц')}.</p></noscript></div></section>'''
 
 def layout(body,title,kind):
-    active_services = CURRENT in CONTENT and (CURRENT.startswith('/unichtozhenie-') or CURRENT in ['/uslugi/','/dezinsekciya/','/deratizaciya/','/dezinfekciya/'])
+    parent_nav = {
+        'Каталог услуг':'/uslugi/', 'Направление услуг':'/uslugi/', 'Услуга':'/uslugi/',
+        'Бизнес':'/biznesu/', 'Отрасль бизнеса':'/biznesu/',
+        'Журнал':'/blog/', 'Категория журнала':'/blog/', 'Статья':'/blog/',
+        'Инструкции':'/instrukcii/', 'Руководство':'/instrukcii/',
+        'География':'/goroda/', 'Город':'/goroda/',
+    }.get(kind)
+    def nav_link(route, label):
+        extra = 'aria-current="true"' if route == parent_nav and route != CURRENT else ''
+        return link(route, label, extra=extra)
+    services_current = ' aria-current="true"' if parent_nav == '/uslugi/' else ''
     mega_groups = [
         ('Для дома',POPULAR[:3]),
         ('Для пространства',POPULAR[3:]),
@@ -400,23 +388,24 @@ def layout(body,title,kind):
     ]
     mega = ''.join('<div class="mega-group"><strong>'+h(g)+'</strong>'+''.join(link(r,h(n)) for n,r,_,_ in items)+'</div>' for g,items in mega_groups)
     nav_items = [('/uslugi/','Услуги'),('/ceny/','Цены'),('/biznesu/','Для бизнеса'),('/blog/','Журнал'),('/instrukcii/','Инструкции'),('/o-kompanii/','О компании'),('/goroda/','Города'),('/kontakty/','Контакты')]
-    mobile_links = ''.join(link(r,h(n)+icon('chevron')) for r,n in nav_items)
+    mobile_links = ''.join(nav_link(r,h(n)+icon('chevron')) for r,n in nav_items)
     city_links = ''.join(link(c['url'],h(c['name'])+'<small>'+h(c['region'])+'</small>','',f'data-city-name="{h(c["name"])}"') for c in PREVIEW_CITIES)
     current_city = next((c['name'] for c in PREVIEW_CITIES if CURRENT==c['url']),'Ваш город')
+    form_city = current_city if current_city != 'Ваш город' else ''
     options = '<option value="">Нужна помощь с выбором</option>'+''.join(f'<option value="{h(n)}">{h(n)}</option>' for n in ['Клопы','Тараканы','Крысы и мыши','Клещи на участке','Плесень','Запахи','Дезинфекция','Для бизнеса'])
     # No form action, method=dialog, no field names for contact details, and disabled
     # submit until the JS prevention handler is active provide layered no-send behavior.
     phone_pattern = r'\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}'
-    form=f'''<form class="demo-form" data-demo-form method="dialog"><div class="field"><label for="lead-service">Что требуется</label><select id="lead-service" name="service">{options}</select></div><div class="field-row"><div class="field"><label for="lead-city">Город</label><input id="lead-city" type="text" autocomplete="address-level2" placeholder="Например, Казань" required></div><div class="field"><label for="lead-object">Тип объекта</label><select id="lead-object"><option>Квартира</option><option>Частный дом</option><option>Участок</option><option>Организация</option><option>Другое</option></select></div></div><div class="field"><label for="lead-phone">Телефон</label><input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (9__) ___-__-__" required pattern="{phone_pattern}" data-phone-input aria-describedby="lead-phone-hint"><small id="lead-phone-hint">В демонстрации можно использовать вымышленный номер.</small></div><button type="submit" class="button button--primary button--full" data-demo-submit disabled>Проверить форму</button><p class="form-status" role="status" aria-live="polite" data-form-status></p><noscript><p>Это предпросмотр. Отправка формы отключена.</p></noscript></form>'''
+    form=f'''<form class="demo-form" data-demo-form method="dialog"><div class="field"><label for="lead-service">Что требуется</label><select id="lead-service" name="service">{options}</select></div><div class="field-row"><div class="field"><label for="lead-city">Город</label><input id="lead-city" type="text" autocomplete="address-level2" value="{h(form_city)}" placeholder="Например, Казань" required></div><div class="field"><label for="lead-object">Тип объекта</label><select id="lead-object"><option>Квартира</option><option>Частный дом</option><option>Участок</option><option>Организация</option><option>Другое</option></select></div></div><div class="field"><label for="lead-phone">Телефон</label><input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (___) ___-__-__" required pattern="{phone_pattern}" data-phone-input aria-describedby="lead-phone-hint"><small id="lead-phone-hint">В демонстрации можно использовать вымышленный номер.</small></div><button type="submit" class="button button--primary button--full" data-demo-submit disabled>Проверить форму</button><p class="form-status" role="status" aria-live="polite" data-form-status></p><noscript><p>Это предпросмотр. Отправка формы отключена.</p></noscript></form>'''
     footer_links = lambda paths: ''.join(link(r,h(n)) for r,n in paths)
     return f'''<!doctype html>
 <html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{h(title)} — СанЭко · дизайн</title><meta name="description" content="Предпросмотр нового дизайна СанЭко. HTML, CSS и JavaScript. Демонстрационные формы без отправки."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#204d3d"><link rel="icon" type="image/svg+xml" href="{rel('/assets/favicon.svg')}"><link rel="stylesheet" href="{rel('/assets/app.css')}?v={ASSET_VERSIONS['app.css']}"><script src="{rel('/assets/app.js')}?v={ASSET_VERSIONS['app.js']}" defer></script></head>
-<body data-page-type="{h(kind)}"><a class="skip-link" href="#main">Перейти к содержимому</a><div class="preview-strip">Предпросмотр нового СанЭко {link('/all-pages/','Все страницы')} {link('/preview/','Экраны')}</div>
-<header class="site-header"><div class="container header-inner">{link('/',f'<img src="{rel("/assets/logo.svg")}" width="164" height="48" alt="СанЭко — главная">','brand')}<nav class="desktop-nav" aria-label="Основная навигация"><details class="mega" data-mega><summary>Услуги {icon('down')}</summary><div class="mega-panel"><div class="container"><div class="mega-grid">{mega}</div><div class="mega-footer">{link('/uslugi/','Все услуги','text-link')}{link('/preparaty-i-oborudovanie/','Методы и оборудование','text-link')}</div></div></div></details>{link('/ceny/','Цены')}{link('/biznesu/','Для бизнеса')}{link('/blog/','Журнал')}{link('/o-kompanii/','О компании')}</nav><div class="header-right"><button type="button" class="city-trigger" data-open-dialog="city-dialog">{icon('pin')} <span class="city-label">{h(current_city)}</span></button><a href="tel:{h(SITE['phone_href'])}" class="icon-button header-call" aria-label="Позвонить в СанЭко">{icon('phone')}</a>{button('Рассчитать','','button button--primary button--small')}<button type="button" class="icon-button header-menu" data-open-dialog="nav-dialog" aria-label="Открыть меню">{icon('menu')}</button></div></div></header>
+<body data-page-type="{h(kind)}"><a class="skip-link" href="#main">Перейти к содержимому</a><div class="preview-strip">Предпросмотр СанЭко {link('/all-pages/','Все страницы')} {link('/preview/','Экраны')}</div>
+<header class="site-header"><div class="container header-inner">{link('/',f'<img src="{rel("/assets/logo.svg")}" width="164" height="48" alt="СанЭко — главная">','brand')}<nav class="desktop-nav" aria-label="Основная навигация"><details class="mega" data-mega><summary{services_current}>Услуги {icon('down')}</summary><div class="mega-panel"><div class="container"><div class="mega-grid">{mega}</div><div class="mega-footer">{link('/uslugi/','Все услуги','text-link')}{link('/preparaty-i-oborudovanie/','Методы и оборудование','text-link')}</div></div></div></details>{nav_link('/ceny/','Цены')}{nav_link('/biznesu/','Для бизнеса')}{nav_link('/blog/','Журнал')}{nav_link('/o-kompanii/','О компании')}</nav><div class="header-right"><button type="button" class="city-trigger" data-open-dialog="city-dialog">{icon('pin')} <span class="city-label">{h(current_city)}</span></button><a href="tel:{h(SITE['phone_href'])}" class="icon-button header-call" aria-label="Позвонить в СанЭко">{icon('phone')}</a>{button('Рассчитать','','button button--primary button--small')}<button type="button" class="icon-button header-menu" data-open-dialog="nav-dialog" aria-label="Открыть меню">{icon('menu')}</button></div></div></header>
 <noscript><div class="no-js-note">Формы в этой версии демонстрационные.<nav class="noscript-links">{footer_links(nav_items[:5])}</nav></div></noscript>
 <main id="main" tabindex="-1">{body}</main>
 <footer class="site-footer"><div class="container"><div class="footer-top"><div class="footer-brand">{link('/',f'<img src="{rel("/assets/logo-inverse.svg")}" width="164" height="48" alt="СанЭко">')}<p>Санитарный сервис для дома, территории и бизнеса. По всей России.</p></div><div class="footer-column"><strong>Услуги</strong><div>{footer_links([('/dezinsekciya/','Дезинсекция'),('/deratizaciya/','Дератизация'),('/dezinfekciya/','Дезинфекция'),('/obrabotka-territorij/','Территории'),('/ceny/','Цены')])}</div></div><div class="footer-column"><strong>Полезное</strong><div>{footer_links([('/blog/','Журнал'),('/instrukcii/','Инструкции'),('/faq/','Вопросы и ответы'),('/nashi-raboty/','Типовые ситуации'),('/garantiya/','Гарантия')])}</div></div><div class="footer-column"><strong>СанЭко</strong><div>{footer_links([('/o-kompanii/','О компании'),('/biznesu/','Для бизнеса'),('/goroda/','Города'),('/kontakty/','Контакты'),('/all-pages/','Карта дизайна')])}</div></div></div><div class="footer-bottom"><span>© 2026 СанЭко</span><p>{h(SITE['legal_notice'])} Предпросмотр: формы не отправляют данные.</p></div></div></footer>
-<nav class="bottom-nav" aria-label="Быстрые действия">{link('/uslugi/',icon('grid')+'<span>Услуги</span>')}{link('/ceny/',icon('ruble')+'<span>Цены</span>')}<a href="tel:{h(SITE['phone_href'])}">{icon('phone')}<span>Позвонить</span></a><button type="button" class="bottom-primary" data-open-dialog="lead-dialog">{icon('calc')}<span>Расчёт</span></button></nav>
+<nav class="bottom-nav" aria-label="Быстрые действия">{nav_link('/uslugi/',icon('grid')+'<span>Услуги</span>')}{nav_link('/ceny/',icon('ruble')+'<span>Цены</span>')}<a href="tel:{h(SITE['phone_href'])}">{icon('phone')}<span>Позвонить</span></a><button type="button" class="bottom-primary" data-open-dialog="lead-dialog">{icon('calc')}<span>Расчёт</span></button></nav>
 <dialog id="nav-dialog" class="nav-dialog" aria-labelledby="nav-title"><div class="dialog-head"><h2 id="nav-title" tabindex="-1" data-dialog-initial-focus>СанЭко</h2><button type="button" class="icon-button" data-close-dialog aria-label="Закрыть меню">{icon('close')}</button></div><div class="dialog-content"><nav class="nav-links" aria-label="Разделы сайта">{mobile_links}</nav><div class="nav-secondary">{link('/nashi-raboty/','Типовые ситуации')}{link('/faq/','Частые вопросы')}{link('/all-pages/','Все макеты')}</div><div class="nav-contact"><a href="tel:{h(SITE['phone_href'])}">{h(SITE['phone_display'])}</a>{button()}</div></div></dialog>
 <dialog id="city-dialog" aria-labelledby="city-title"><div class="dialog-head"><h2 id="city-title" tabindex="-1" data-dialog-initial-focus>Выберите город</h2><button type="button" class="icon-button" data-close-dialog aria-label="Закрыть выбор города">{icon('close')}</button></div><div class="dialog-content"><p class="dialog-note">Городские страницы в предпросмотре. Укажите другой город в форме расчёта.</p><label class="search-field">{icon('search')}<span class="sr-only">Поиск города</span><input type="search" placeholder="Название города" data-city-search autocomplete="off"></label><div class="dialog-city-list" data-city-list>{city_links}</div><p class="empty-state" data-city-empty hidden>Этот город пока не представлен в макетах.</p><p class="dialog-count">Найдено: <span data-city-count>{len(PREVIEW_CITIES)}</span></p>{link('/goroda/','Открыть раздел городов','text-link')}</div></dialog>
 <dialog id="lead-dialog" aria-labelledby="lead-title"><div class="dialog-head"><h2 id="lead-title" tabindex="-1" data-dialog-initial-focus>Расскажите о задаче</h2><button type="button" class="icon-button" data-close-dialog aria-label="Закрыть расчёт">{icon('close')}</button></div><div class="dialog-content"><p class="lead">Выберите услугу, укажите город и телефон для связи.</p><p class="dialog-note">Демонстрационная форма. Данные не отправляются и не сохраняются.</p>{form}</div></dialog></body></html>'''
@@ -461,7 +450,7 @@ def build():
         elif route=='/instrukcii/': body=instructions()
         elif route=='/faq/': body=page_hero('Ответы на частые вопросы','О выборе услуги, подготовке и порядке работ.','Помощь')+'<section class="section section--white"><div class="container"><div class="prose">'+faq(FAQ)+'</div></div></section>'+cta()
         elif kind=='Руководство':
-            body=render_guide(data,data.get('heading',title),ctx) if data.get('sections') else generic_live_guide(route,data,title)
+            body=render_guide(data,data.get('heading',title),ctx)
         else: body=render_service(data,title,route,ctx)
         rendered[route]=(body,title,kind)
         PAGE_KINDS[route]={'title':title,'kind':kind,'source_template':'public/views/'+('page.php' if kind in ['Услуга','Направление услуг','Отрасль бизнеса','Доверие и методы'] else {'Главная':'home.php','Каталог услуг':'services.php','Цены':'prices.php','География':'cities.php','Бизнес':'business.php','О компании':'company.php','Контакты':'contacts.php','Типовые ситуации':'cases.php','Инструкции':'knowledge.php','Руководство':'guide.php','Вопросы и ответы':'faq.php'}[kind])}
