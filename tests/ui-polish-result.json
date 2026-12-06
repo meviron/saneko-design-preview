@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "base_commit": "c1e172ba4c70cbd56498b433259db13fec2143e3",
+  "browser": "Microsoft Edge via Playwright (Windows, headless)",
+  "tests": {
+    "total": 26,
+    "passed": 26,
+    "failed": 0,
+    "skipped": 0,
+    "faq_motion": 5,
+    "phone_form": 7,
+    "existing_interactions_and_reading": 14
+  },
+  "independent_review": "PASS",
+  "related_services_geometry": {
+    "passed": 8,
+    "pages": 2,
+    "viewports": [
+      "390",
+      "1440",
+      "320",
+      "320 with 200% text"
+    ],
+    "minimum_link_height_px": 48,
+    "single_card_height_before_px": 190.406,
+    "single_card_height_after_px": 142.719,
+    "unchanged_links": 6
+  },
+  "field_focus": {
+    "fields_checked": 4,
+    "border_width_px": 2,
+    "outline": "none",
+    "geometry_shift_px": 0
+  },
+  "faq_motion": {
+    "height_duration_ms": 280,
+    "opacity_duration_ms": 180,
+    "measured_following_content_shift_px": 0,
+    "rapid_reversals": "PASS",
+    "reduced_motion": "PASS"
+  },
+  "mobile_enlarged_text": {
+    "viewport_px": 320,
+    "scale_percent": 200,
+    "bottom_reserve_px": 125.536,
+    "navigation_occupation_px": 119.438,
+    "horizontal_overflow": false
+  },
+  "build": {
+    "pages": 113,
+    "reproducible": true,
+    "versioned_resources": {
+      "app.css": "57378d285817",
+      "app.js": "3b4b6876426f"
+    },
+    "all_comments_removed": true,
+    "all_phone_controls_marked": true
+  },
+  "source_sha256": {
+    "assets/app.js": "3b4b6876426ffefed556b1b586071ab2b4beed9596d8db0bf8ed8a98788e29ca",
+    "assets/app.css": "57378d285817547b305e5e7876d6f6e4c4c740d0b892c3542f11e58cd0b16452",
+    "tests/faq-motion.test.mjs": "a3d78aa5f779a0455a433d3f3e59e83008119ace05b182b999d83ee7a7577d6f",
+    "tests/phone-input.test.mjs": "17cf66c8c8f31f07c607bd707f2fa854752e860dd13fe08c2c6ea32ce4e00ba2"
+  },
+  "limitations": [
+    "Physical iOS/Android and Safari not tested",
+    "Browsers without required CSS support use instant native disclosure"
+  ]
+}

@@ -51,7 +51,7 @@ def _list(value: Any, ctx: dict, *, ordered: bool = False, level: int = 3) -> st
     return f'<{tag} class="{cls}">{rows}</{tag}>'
 
 
-def _links(value: Any, ctx: dict) -> str:
+def _links(value: Any, ctx: dict, *, cls: str = "related-links") -> str:
     links = []
     for item in _items(value):
         if isinstance(item, str):
@@ -64,7 +64,7 @@ def _links(value: Any, ctx: dict) -> str:
             route = item.get("url") or item.get("href")
             if route:
                 links.append(_link(route, item.get("label") or item.get("title") or _route_label(route, ctx), ctx))
-    return '<div class="related-links">' + "".join(links) + "</div>" if links else ""
+    return f'<div class="{_h(cls, ctx)}">' + "".join(links) + "</div>" if links else ""
 
 
 def _heading(text: str, level: int, ctx: dict) -> str:
@@ -324,7 +324,7 @@ def render_article(data: dict, ctx: dict) -> str:
         anchors.append(("voprosy", "Частые вопросы"))
         parts.append('<section class="section" id="voprosy"><h2>Частые вопросы</h2>' + faq_html + "</section>")
     if data.get("related_services"):
-        parts.append('<aside class="note"><span class="eyebrow">Когда нужна помощь</span><h2>Услуги по теме</h2>' + _links(data["related_services"], ctx) + "</aside>")
+        parts.append('<aside class="related-services" aria-labelledby="related-services-title"><span class="eyebrow">Когда нужна помощь</span><h2 id="related-services-title">Услуги по теме</h2>' + _links(data["related_services"], ctx, cls="related-services-list") + "</aside>")
     parts.append('<div class="related-links">' + _link("/blog/" + category_slug + "/" if category_slug else "/blog/", "Все статьи категории" if category_slug else "Все статьи", ctx, "button button--secondary") + "</div>")
     return header + cover_html + '<div class="container article-layout content-layout">' + _toc(anchors, ctx) + '<article class="article-body content-main prose">' + "".join(parts) + "</article></div>"
 

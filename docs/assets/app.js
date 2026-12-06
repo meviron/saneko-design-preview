@@ -371,6 +371,7 @@
         probe.removeAttribute("id");
         probe.removeAttribute("data-faq-group");
         probe.removeAttribute("data-faq-ready");
+        probe.dataset.faqMeasure = "";
         probe.querySelectorAll("[id], [name]").forEach((node) => {
           node.removeAttribute("id");
           node.removeAttribute("name");
@@ -385,10 +386,14 @@
         const samples = [...probe.children].filter((node) => node instanceof HTMLDetailsElement);
         samples.forEach((item) => { item.open = false; });
         group.after(probe);
-        let height = probe.getBoundingClientRect().height;
-        for (const item of samples) {
+        const collapsedHeight = probe.getBoundingClientRect().height;
+        let height = collapsedHeight;
+        for (const [index, item] of samples.entries()) {
           item.open = true;
-          height = Math.max(height, probe.getBoundingClientRect().height);
+          const expandedHeight = probe.getBoundingClientRect().height;
+          // Numeric endpoints also animate in engines without interpolate-size.
+          items[index].style.setProperty("--faq-answer-height", `${Math.max(0, expandedHeight - collapsedHeight)}px`);
+          height = Math.max(height, expandedHeight);
           item.open = false;
         }
         probe.remove();
@@ -433,6 +438,92 @@
       document.fonts?.addEventListener("loadingdone", scheduleMeasurement);
       measureAnswers();
     });
+
+    document.querySelectorAll("input[data-phone-input]").forEach((input) => {
+      const prefix = "+7 (";
+      const readNumber = (value) => {
+        const all = value.replace(/\D/g, "");
+        const country = /^\s*\+7/.test(value) || (all.length > 10 && /^[78]/.test(all)) ? 1 : 0;
+        return { digits: all.slice(country, country + 10), country };
+      };
+      const formatNumber = (digits) => prefix + digits.slice(0, 3)
+        + (digits.length >= 3 ? ") " + digits.slice(3, 6) : "")
+        + (digits.length >= 6 ? "-" + digits.slice(6, 8) : "")
+        + (digits.length >= 8 ? "-" + digits.slice(8, 10) : "");
+
+      function render(digits, position = digits.length) {
+        input.value = formatNumber(digits);
+        if (document.activeElement !== input) return;
+        let caret = prefix.length;
+        let count = 0;
+        while (caret < input.value.length && count < position) {
+          if (/\d/.test(input.value[caret])) count += 1;
+          caret += 1;
+        }
+        while (caret < input.value.length && /\D/.test(input.value[caret])) caret += 1;
+        input.setSelectionRange(caret, caret);
+      }
+
+      function selectedDigits() {
+        const countBefore = (position) => input.value.slice(prefix.length, Math.max(prefix.length, position)).replace(/\D/g, "").length;
+        return [countBefore(input.selectionStart ?? input.value.length), countBefore(input.selectionEnd ?? input.value.length)];
+      }
+
+      function replaceDigits(start, end, inserted) {
+        const current = readNumber(input.value).digits;
+        const next = (current.slice(0, start) + inserted + current.slice(end)).slice(0, 10);
+        render(next, Math.min(start + inserted.length, next.length));
+        // Keep ordinary input listeners informed when beforeinput/paste was handled here.
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+
+      input.addEventListener("focus", () => {
+        if (!readNumber(input.value).digits) render("");
+      });
+      input.addEventListener("blur", () => {
+        if (!readNumber(input.value).digits) input.value = "";
+      });
+      input.addEventListener("input", (event) => {
+        if (event.isComposing) return;
+        const { digits, country } = readNumber(input.value);
+        const before = input.value.slice(0, input.selectionStart ?? input.value.length).replace(/\D/g, "").length;
+        render(digits, Math.max(0, Math.min(before - country, digits.length)));
+        if (!digits && document.activeElement !== input) input.value = "";
+      });
+      input.addEventListener("beforeinput", (event) => {
+        if (!event.cancelable || event.isComposing) return;
+        let [start, end] = selectedDigits();
+        if (event.inputType === "deleteContentBackward" || event.inputType === "deleteContentForward"
+          || (event.inputType.startsWith("delete") && start !== end)) {
+          event.preventDefault();
+          if (start === end) {
+            if (event.inputType === "deleteContentBackward") start = Math.max(0, start - 1);
+            else end += 1;
+          }
+          replaceDigits(start, end, "");
+        } else if (event.inputType === "insertText" && event.data !== null) {
+          event.preventDefault();
+          const entered = event.data.replace(/\D/g, "");
+          if (!entered) return;
+          if (entered.length >= 10) replaceDigits(0, 10, readNumber(event.data).digits);
+          else replaceDigits(start, end, entered);
+        }
+      });
+      input.addEventListener("paste", (event) => {
+        if (!event.clipboardData) return;
+        event.preventDefault();
+        const text = event.clipboardData.getData("text");
+        const all = text.replace(/\D/g, "");
+        if (!all) return;
+        const [start, end] = selectedDigits();
+        // A complete pasted number replaces the field even when the caret is in the prefix.
+        if (all.length >= 10 || /^\s*\+7/.test(text)) replaceDigits(0, 10, readNumber(text).digits);
+        else replaceDigits(start, end, all);
+      });
+      // Browser-restored/autofilled values may exist before the first focus event.
+      if (input.value) render(readNumber(input.value).digits);
+    });
+
 
     document.querySelectorAll("[data-demo-submit]").forEach((button) => { button.disabled = false; });
     document.documentElement.dataset.interactionsReady = "true";
