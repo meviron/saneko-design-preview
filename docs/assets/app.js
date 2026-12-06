@@ -274,6 +274,166 @@
       update();
     });
 
+    document.querySelectorAll("details.toc").forEach((toc) => {
+      const summary = toc.querySelector(":scope > summary");
+      const entries = [...toc.querySelectorAll('a[href^="#"]')].map((link) => {
+        let target;
+        try { target = document.getElementById(decodeURIComponent(link.hash.slice(1))); }
+        catch { /* An invalid fragment must not break other page interactions. */ }
+        return { link, target };
+      }).filter(({ target }) => target);
+      if (!summary || !entries.length) return;
+      const desktop = window.matchMedia("(min-width: 1031px)");
+      let mobileOpen = false;
+      let activeLink = null;
+      let updatePending = false;
+
+      function updateReadingPosition() {
+        updatePending = false;
+        const headerBottom = document.querySelector(".site-header")?.getBoundingClientRect().bottom || 0;
+        const readingLine = Math.max(0, headerBottom) + 32;
+        let current = entries[0];
+        for (const entry of entries) {
+          if (entry.target.getBoundingClientRect().top <= readingLine) current = entry;
+          else break;
+        }
+        if (window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 2) current = entries.at(-1);
+        if (current.link === activeLink) return;
+        activeLink = current.link;
+        entries.forEach(({ link }) => {
+          const active = link === activeLink;
+          link.classList.toggle("is-active", active);
+          if (active) link.setAttribute("aria-current", "location");
+          else link.removeAttribute("aria-current");
+        });
+        if (!desktop.matches) return;
+        // Move only the contents' own scrollport; never pull the article away from the reader.
+        const box = activeLink.getBoundingClientRect();
+        const viewport = toc.getBoundingClientRect();
+        const top = summary.getBoundingClientRect().bottom + 6;
+        const bottom = viewport.bottom - 8;
+        if (box.top < top) toc.scrollTop -= top - box.top;
+        else if (box.bottom > bottom) toc.scrollTop += box.bottom - bottom;
+      }
+
+      function scheduleReadingUpdate() {
+        if (updatePending) return;
+        updatePending = true;
+        requestAnimationFrame(updateReadingPosition);
+      }
+
+      function setContentsMode() {
+        toc.open = desktop.matches || mobileOpen;
+        if (desktop.matches) {
+          summary.setAttribute("aria-disabled", "true");
+          summary.setAttribute("tabindex", "-1");
+        } else {
+          summary.removeAttribute("aria-disabled");
+          summary.removeAttribute("tabindex");
+        }
+        activeLink = null;
+        scheduleReadingUpdate();
+      }
+
+      summary.addEventListener("click", (event) => {
+        if (desktop.matches) event.preventDefault();
+      });
+      toc.addEventListener("toggle", () => {
+        if (desktop.matches) {
+          if (!toc.open) toc.open = true;
+        } else mobileOpen = toc.open;
+        scheduleReadingUpdate();
+      });
+      desktop.addEventListener("change", setContentsMode);
+      window.addEventListener("scroll", scheduleReadingUpdate, { passive: true });
+      window.addEventListener("resize", () => { activeLink = null; scheduleReadingUpdate(); }, { passive: true });
+      window.addEventListener("hashchange", scheduleReadingUpdate);
+      const content = toc.closest(".content-layout")?.querySelector(".content-main");
+      if (content) new ResizeObserver(scheduleReadingUpdate).observe(content);
+      document.fonts?.ready.then(scheduleReadingUpdate);
+      setContentsMode();
+    });
+
+    document.querySelectorAll(".faq-list[data-faq-group]").forEach((group) => {
+      const items = [...group.children].filter((node) => node instanceof HTMLDetailsElement);
+      if (!items.length) return;
+      let measurePending = false;
+      const firstOpen = items.find((item) => item.open);
+      items.forEach((item) => { item.open = item === firstOpen; });
+
+      function measureAnswers() {
+        measurePending = false;
+        const width = group.getBoundingClientRect().width;
+        if (!width) return;
+        // Measure the real styles at the current width without opening live answers,
+        // moving keyboard focus, or briefly exposing hidden content to assistive tools.
+        const probe = group.cloneNode(true);
+        probe.removeAttribute("id");
+        probe.removeAttribute("data-faq-group");
+        probe.removeAttribute("data-faq-ready");
+        probe.querySelectorAll("[id], [name]").forEach((node) => {
+          node.removeAttribute("id");
+          node.removeAttribute("name");
+        });
+        probe.inert = true;
+        probe.setAttribute("aria-hidden", "true");
+        Object.assign(probe.style, {
+          position: "absolute", top: "0", left: "0", width: `${width}px`,
+          maxWidth: "none", minBlockSize: "0", height: "auto", margin: "0",
+          visibility: "hidden", pointerEvents: "none",
+        });
+        const samples = [...probe.children].filter((node) => node instanceof HTMLDetailsElement);
+        samples.forEach((item) => { item.open = false; });
+        group.after(probe);
+        let height = probe.getBoundingClientRect().height;
+        for (const item of samples) {
+          item.open = true;
+          height = Math.max(height, probe.getBoundingClientRect().height);
+          item.open = false;
+        }
+        probe.remove();
+        group.style.setProperty("--faq-height", `${Math.ceil(height)}px`);
+        group.dataset.faqReady = "true";
+      }
+
+      function scheduleMeasurement() {
+        if (measurePending) return;
+        measurePending = true;
+        requestAnimationFrame(measureAnswers);
+      }
+
+      group.addEventListener("click", (event) => {
+        if (!(event.target instanceof Element)) return;
+        const summary = event.target.closest("summary");
+        const item = summary?.parentElement;
+        if (!items.includes(item) || event.target.closest("a, button, input, select, textarea")) return;
+        event.preventDefault();
+        const opening = !item.open;
+        // A single event updates every disclosure before the browser paints either state.
+        items.forEach((other) => { other.open = opening && other === item; });
+      });
+      items.forEach((item) => item.addEventListener("toggle", () => {
+        // Also handle disclosures opened by browser find-in-page or other native actions.
+        if (item.open) items.forEach((other) => { if (other !== item) other.open = false; });
+      }));
+      const observedSizes = new WeakMap();
+      const observer = new ResizeObserver((entries) => {
+        let changed = false;
+        for (const entry of entries) {
+          const size = `${entry.contentRect.width}:${entry.target === group ? "" : entry.contentRect.height}`;
+          if (observedSizes.get(entry.target) !== size) changed = true;
+          observedSizes.set(entry.target, size);
+        }
+        if (changed) scheduleMeasurement();
+      });
+      observer.observe(group);
+      items.forEach((item) => [...item.children].forEach((child) => observer.observe(child)));
+      window.addEventListener("resize", scheduleMeasurement, { passive: true });
+      document.fonts?.ready.then(scheduleMeasurement);
+      document.fonts?.addEventListener("loadingdone", scheduleMeasurement);
+      measureAnswers();
+    });
+
     document.querySelectorAll("[data-demo-submit]").forEach((button) => { button.disabled = false; });
     document.documentElement.dataset.interactionsReady = "true";
   }

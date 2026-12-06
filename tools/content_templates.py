@@ -146,7 +146,7 @@ def _toc(sections: list[tuple[str, str]], ctx: dict) -> str:
     if not sections:
         return ""
     links = "".join("<li>" + _link("#" + key, title, ctx) + "</li>" for key, title in sections)
-    return f'<aside class="content-aside"><details class="toc"><summary>На этой странице</summary><ol>{links}</ol></details></aside>'
+    return f'<aside class="content-aside"><details class="toc" open><summary>На этой странице</summary><ol>{links}</ol></details></aside>'
 
 
 def _faq(items: Any, ctx: dict) -> str:

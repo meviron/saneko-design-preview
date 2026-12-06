@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "date": "2026-12-06",
+  "base_commit": "bce0411a89e62dba3f981a3e451d92f4fefb74eb",
+  "browser": "Microsoft Edge (Playwright, headless)",
+  "new_reading_tests": 6,
+  "existing_interaction_tests": 8,
+  "total_passed": 14,
+  "total_failed": 0,
+  "red_baseline": {
+    "new_tests": 5,
+    "expected_failures": 5
+  },
+  "verified": [
+    "desktop TOC stays open and follows scroll in both directions",
+    "long TOC scrolls within its own viewport",
+    "mobile disclosure, breakpoint state and hash navigation",
+    "exclusive FAQ and stable group/next-content/document height at 390 and 1440px",
+    "FAQ keyboard use, resize and 200% text",
+    "actual long article TOC and rounded link button without underline",
+    "actual longest-answer FAQ on mobile",
+    "existing dialogs, demo form, search and no-JS regression"
+  ],
+  "source_sha256": {
+    "assets/app.js": "fa158d8ca57adebfc31d8f84bc13e3b22f850675bfbcdf6e9565895911bccea0",
+    "assets/app.css": "a4db7db7e4aab48dc864725f9e5af2abfbe17de2002216f03df1efd67bfdc997",
+    "tests/reading-interactions.test.mjs": "8b6664121598b96e984c207c48498e24dacda5569bbb87626f44c7975f277909"
+  },
+  "independent_review": "PASS after correcting native summary ARIA",
+  "limitations": [
+    "Physical iOS/Android and Safari not tested",
+    "Short FAQ answers intentionally leave reserved space below the group"
+  ]
+}

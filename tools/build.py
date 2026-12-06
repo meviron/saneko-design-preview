@@ -7,6 +7,7 @@ The build is standard-library-only; the deployed site is HTML + one CSS + one JS
 from __future__ import annotations
 
 import html
+import hashlib
 import json
 import os
 import re
@@ -18,6 +19,10 @@ from urllib.parse import urlsplit
 ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / 'source'
 OUT = ROOT / 'docs'
+ASSET_VERSIONS = {
+    name: hashlib.sha256((ROOT / 'assets' / name).read_bytes()).hexdigest()[:12]
+    for name in ('app.css', 'app.js')
+}
 
 def load(name, fallback=None):
     p = SRC / name
@@ -146,11 +151,11 @@ def breadcrumb(items):
 
 def faq(items):
     out = []
-    for item in items:
+    for index, item in enumerate(items):
         q = item.get('q') or item.get('question') or item.get('title', '')
         a = item.get('a') or item.get('answer') or item.get('text', '')
-        out.append(f'<details><summary>{h(q)}</summary><div>{h(a)}</div></details>')
-    return '<div class="faq-list">' + ''.join(out) + '</div>'
+        out.append(f'<details{" open" if index == 0 else ""}><summary>{h(q)}</summary><div>{h(a)}</div></details>')
+    return '<div class="faq-list" data-faq-group>' + ''.join(out) + '</div>'
 
 def cta(title='', text=''):
     title = title or 'Начнём с вашей задачи'
@@ -404,7 +409,7 @@ def layout(body,title,kind):
     form=f'''<form class="demo-form" data-demo-form method="dialog"><div class="field"><label for="lead-service">Что требуется</label><select id="lead-service" name="service">{options}</select></div><div class="field-row"><div class="field"><label for="lead-city">Город</label><input id="lead-city" type="text" autocomplete="address-level2" placeholder="Например, Казань" required></div><div class="field"><label for="lead-object">Тип объекта</label><select id="lead-object"><option>Квартира</option><option>Частный дом</option><option>Участок</option><option>Организация</option><option>Другое</option></select></div></div><div class="field"><label for="lead-phone">Телефон</label><input id="lead-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 ___ ___-__-__" required minlength="10"><small>В демонстрации можно использовать вымышленный номер.</small></div><div class="field"><label for="lead-comment">Комментарий <span class="muted">· необязательно</span></label><textarea id="lead-comment" rows="3" placeholder="Что заметили и где?"></textarea></div><button type="submit" class="button button--primary button--full" data-demo-submit disabled>Проверить форму</button><p class="form-status" role="status" aria-live="polite" data-form-status></p><noscript><p>Это предпросмотр. Отправка формы отключена.</p></noscript></form>'''
     footer_links = lambda paths: ''.join(link(r,h(n)) for r,n in paths)
     return f'''<!doctype html>
-<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{h(title)} — СанЭко · дизайн</title><meta name="description" content="Предпросмотр нового дизайна СанЭко. HTML, CSS и JavaScript. Демонстрационные формы без отправки."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#204d3d"><link rel="icon" type="image/svg+xml" href="{rel('/assets/favicon.svg')}"><link rel="stylesheet" href="{rel('/assets/app.css')}"><script src="{rel('/assets/app.js')}" defer></script></head>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>{h(title)} — СанЭко · дизайн</title><meta name="description" content="Предпросмотр нового дизайна СанЭко. HTML, CSS и JavaScript. Демонстрационные формы без отправки."><meta name="robots" content="noindex, nofollow"><meta name="theme-color" content="#204d3d"><link rel="icon" type="image/svg+xml" href="{rel('/assets/favicon.svg')}"><link rel="stylesheet" href="{rel('/assets/app.css')}?v={ASSET_VERSIONS['app.css']}"><script src="{rel('/assets/app.js')}?v={ASSET_VERSIONS['app.js']}" defer></script></head>
 <body data-page-type="{h(kind)}"><a class="skip-link" href="#main">Перейти к содержимому</a><div class="preview-strip">Предпросмотр нового СанЭко {link('/all-pages/','Все страницы')} {link('/preview/','Экраны')}</div>
 <header class="site-header"><div class="container header-inner">{link('/',f'<img src="{rel("/assets/logo.svg")}" width="164" height="48" alt="СанЭко — главная">','brand')}<nav class="desktop-nav" aria-label="Основная навигация"><details class="mega" data-mega><summary>Услуги {icon('down')}</summary><div class="mega-panel"><div class="container"><div class="mega-grid">{mega}</div><div class="mega-footer">{link('/uslugi/','Все услуги','text-link')}{link('/preparaty-i-oborudovanie/','Методы и оборудование','text-link')}</div></div></div></details>{link('/ceny/','Цены')}{link('/biznesu/','Для бизнеса')}{link('/blog/','Журнал')}{link('/o-kompanii/','О компании')}</nav><div class="header-right"><button type="button" class="city-trigger" data-open-dialog="city-dialog">{icon('pin')} <span class="city-label">{h(current_city)}</span></button><a href="tel:{h(SITE['phone_href'])}" class="icon-button header-call" aria-label="Позвонить в СанЭко">{icon('phone')}</a>{button('Рассчитать','','button button--primary button--small')}<button type="button" class="icon-button header-menu" data-open-dialog="nav-dialog" aria-label="Открыть меню">{icon('menu')}</button></div></div></header>
 <noscript><div class="no-js-note">Формы в этой версии демонстрационные.<nav class="noscript-links">{footer_links(nav_items[:5])}</nav></div></noscript>
