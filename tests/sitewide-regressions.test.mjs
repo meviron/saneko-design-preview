@@ -92,13 +92,16 @@ test("detail pages identify their parent navigation in desktop and mobile menus"
         assert.equal(await control.getAttribute("aria-current"), "true", `${route}: current parent section`);
       }
       await page.setViewportSize({ width: 390, height: 844 });
-      if (parent === "Услуги") assert.equal(await page.locator(".bottom-nav").getByRole("link", { name: parent, exact: true }).getAttribute("aria-current"), "true");
-      await page.locator('.bottom-nav [data-open-dialog="nav-dialog"]').click();
+      if (parent === "Услуги") assert.equal(await page.locator(".mobile-services").getAttribute("aria-current"), "true");
+      if (parent === "Журнал") assert.equal(await page.locator(".mobile-journal").getAttribute("aria-current"), "true");
+      await page.locator('.mobile-menu[data-open-dialog="nav-dialog"]').click();
       assert.equal(await page.locator("#nav-dialog .nav-links").getByRole("link", { name: parent, exact: true }).getAttribute("aria-current"), "true", `${route}: mobile parent section`);
       await page.keyboard.press("Escape");
     }
     await open("/uslugi/");
-    assert.equal(await page.locator(".bottom-nav").getByRole("link", { name: "Услуги", exact: true }).getAttribute("aria-current"), "page", "The exact current page retains page semantics");
+    assert.equal(await page.locator(".mobile-services").getAttribute("aria-current"), "page", "The exact current page retains page semantics");
+    await open("/blog/");
+    assert.equal(await page.locator(".mobile-journal").getAttribute("aria-current"), "page", "The journal tab identifies its index page");
   });
 });
 
@@ -107,16 +110,21 @@ test("city form defaults are editable and restored by the demo reset", async () 
     for (const [route, city] of [["/moskva/", "Москва"], ["/sankt-peterburg/", "Санкт-Петербург"]]) {
       await open(route);
       await page.locator(".bottom-primary").click();
+      assert.equal(await page.locator("#lead-title").textContent(), "Заказать звонок");
       assert.equal(await page.locator("#lead-city").inputValue(), city);
       await page.locator("#lead-city").fill("Тестовый город");
       await page.locator("#lead-phone").fill("+7 (900) 123-45-67");
+      await page.locator("#lead-description").fill("В квартире появились насекомые. Уже провели уборку.");
       await page.locator("[data-demo-submit]").click();
       assert.equal(await page.locator("[data-form-status]").innerText(), "Это демонстрация. Заявка не отправлена.");
       assert.equal(await page.locator("#lead-city").inputValue(), city);
       assert.equal(await page.locator("#lead-phone").inputValue(), "");
+      assert.equal(await page.locator("#lead-description").inputValue(), "");
       await page.keyboard.press("Escape");
-      await page.locator(".bottom-primary").click();
+      await page.locator(".mobile-calc").click();
+      assert.equal(await page.locator("#lead-title").textContent(), "Расчёт стоимости");
       assert.equal(await page.locator("#lead-city").inputValue(), city);
+      assert.equal(await page.locator("#lead-description").inputValue(), "");
       await page.keyboard.press("Escape");
     }
     await open("/");

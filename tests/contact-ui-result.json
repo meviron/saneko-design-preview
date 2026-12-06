@@ -1,0 +1,102 @@
+{
+  "status": "PASS",
+  "checked_at": "2026-12-06",
+  "base_commit": "2dcf425ab433249d9cb739133e2bf66b9ad80cdf",
+  "final_asset_sha256": {
+    "app.css": "a9b32a8f047dd2aec0b994e8a8cea540ad62f19fec9aa97c68067e8c6a2670b3",
+    "app.js": "25c80181fe35cf592ad32f44691654a0a4d7b59f2d696b9d18d21dad9d8fe0fd"
+  },
+  "static": {
+    "status": "PASS",
+    "html_files": 114,
+    "design_pages": 113,
+    "page_types": 22,
+    "checked_local_references": 10113,
+    "external_links": 3,
+    "errors": []
+  },
+  "reproducible_build_files": 194,
+  "behavior": {
+    "cases": 19,
+    "passed": 19,
+    "failed": 0,
+    "groups": {
+      "phone_form": 8,
+      "mobile_shell": 7,
+      "navigation_city_reset_skiplink": 4
+    },
+    "tdd_red_expected_failures": 1,
+    "rechecks": "18 passed initially; final menu case passed after exact accessible-name update and trusted-pointer harness correction.",
+    "reading_position_before_after": [
+      900,
+      900
+    ]
+  },
+  "visual": {
+    "shell_cases": 30,
+    "dialog_cases": 17,
+    "initial_assertions": 1398,
+    "failures": [],
+    "viewports": [
+      "320x740",
+      "390x844",
+      "430x932",
+      "320x740 with 200% root text",
+      "844x390",
+      "1440x900"
+    ],
+    "desktop_baseline": {
+      "identical": true,
+      "baselineBytes": 547220,
+      "currentBytes": 547220
+    },
+    "focused_checks_before_final_chevron": {
+      "passed": 180,
+      "remaining_city_case": 1
+    },
+    "final_city": {
+      "status": "PASS",
+      "checkedAt": "2026-12-06T20:49:49.468Z",
+      "route": "/sankt-peterburg/",
+      "viewport": {
+        "width": 320,
+        "height": 740
+      },
+      "cssSHA256": "a9b32a8f047dd2aec0b994e8a8cea540ad62f19fec9aa97c68067e8c6a2670b3",
+      "checks": {
+        "cityTwoCompleteLines": true,
+        "labelWidth70": true,
+        "chevron14": true,
+        "headerMeasured": true,
+        "pageWidth320": true
+      },
+      "data": {
+        "lines": [
+          "Санкт-",
+          "Петербург"
+        ],
+        "labelWidth": 70,
+        "iconWidth": 14,
+        "iconHeight": 14,
+        "cityPadding": "8px 4px",
+        "headerHeight": 66.78125,
+        "measuredHeader": "66.78125px",
+        "pageWidth": 320
+      }
+    }
+  },
+  "independent_review": {
+    "status": "PASS",
+    "checked_page_shells": 113,
+    "resolved": [
+      "Menu home navigation restored",
+      "City accessible name includes visible label"
+    ],
+    "test_harness_review": "PASS"
+  },
+  "limitations": [
+    "Edge desktop with responsive viewports; physical iOS/Android and Safari not tested.",
+    "Keyboard geometry uses the existing read-only VisualViewport fixture.",
+    "The final chevron specificity change received only its focused failed-case recheck; the complete 314-case prior matrix was not repeated."
+  ]
+}

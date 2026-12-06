@@ -14,8 +14,11 @@ after(async () => { await browser?.close(); });
 const pattern = String.raw`\+7 \([0-9]{3}\) [0-9]{3}-[0-9]{2}-[0-9]{2}`;
 const fixture = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Телефон</title><link rel="stylesheet" href="${baseURL}/assets/app.css"></head><body>
 <button id="open-lead" data-open-dialog="lead-dialog">Рассчитать</button><input id="ordinary-tel" type="tel">
-<dialog id="lead-dialog" aria-labelledby="lead-title"><div class="dialog-head"><h2 id="lead-title" tabindex="-1" data-dialog-initial-focus>Расчёт</h2><button data-close-dialog>Закрыть</button></div><div class="dialog-content">
+<button id="open-callback" data-open-dialog="lead-dialog" data-lead-intent="callback">Заказать звонок</button><button id="open-menu" data-open-dialog="nav-dialog">Меню</button>
+<dialog id="nav-dialog"><h2 tabindex="-1" data-dialog-initial-focus>Меню</h2><button id="menu-lead" data-open-dialog="lead-dialog">Расчёт</button></dialog>
+<dialog id="lead-dialog" aria-labelledby="lead-title"><div class="dialog-head"><h2 id="lead-title" tabindex="-1" data-lead-title data-dialog-initial-focus>Расчёт стоимости</h2><button data-close-dialog>Закрыть</button></div><div class="dialog-content">
 <form data-demo-form method="dialog"><div class="field"><label for="lead-phone">Телефон</label><input id="lead-phone" data-phone-input type="tel" inputmode="tel" autocomplete="tel" required pattern="${pattern}" placeholder="+7 (___) ___-__-__"></div>
+<div class="field"><label for="lead-description">Опишите ситуацию (необязательно)</label><textarea id="lead-description" rows="4"></textarea></div>
 <button data-demo-submit disabled type="submit">Проверить форму</button><p data-form-status hidden></p></form></div></dialog>
 <script src="${baseURL}/assets/app.js" defer></script></body></html>`;
 
@@ -156,7 +159,57 @@ test("phone mask is scoped to marked controls and exposes normal input events", 
   } finally { await context.close(); }
 });
 
-test("generated estimate form has no comment and uses a steady border focus at 390 and 1440px", async () => {
+test("shared lead dialog resets callback intent and optional description without requests or persistence", async () => {
+  const { context, page, phone, url } = await setup();
+  try {
+    const title = page.locator("#lead-title");
+    const description = page.locator("#lead-description");
+    const historyBefore = await page.evaluate(() => history.length);
+    const requests = [];
+    page.on("request", request => requests.push(request.url()));
+    assert.equal(await title.textContent(), "Расчёт стоимости");
+    await page.locator("[data-close-dialog]").click();
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && document.body.style.position !== "fixed");
+    await page.locator("#open-callback").click();
+    assert.equal(await title.textContent(), "Заказать звонок");
+    assert.equal(await title.evaluate(node => node === document.activeElement), true, "Opening a callback must focus its heading without summoning the keyboard");
+    await description.fill("На кухне заметили насекомых.\nУже убрали продукты.");
+    await phone.fill("89123456789");
+    await page.locator("[data-demo-submit]").click();
+    assert.match(await page.locator("[data-form-status]").textContent(), /Заявка не отправлена/);
+    assert.equal(await description.inputValue(), "", "The demo reset must clear the optional description");
+    assert.equal(await phone.inputValue(), "");
+    await description.fill("Описание перед закрытием");
+    await page.locator("[data-close-dialog]").click();
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && document.body.style.position !== "fixed");
+    assert.equal(await description.inputValue(), "", "Closing the form must also clear the description");
+    await page.locator("#open-lead").click();
+    assert.equal(await title.textContent(), "Расчёт стоимости", "A calculation must not inherit the previous callback title");
+    assert.equal(await description.inputValue(), "");
+    await phone.fill("89123456789");
+    assert.equal(await page.locator("#lead-dialog form").evaluate(form => form.checkValidity()), true, "The description must remain optional");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && document.body.style.position !== "fixed");
+    await page.locator("#open-callback").click();
+    assert.equal(await title.textContent(), "Заказать звонок");
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && document.body.style.position !== "fixed");
+    await page.locator("#open-menu").click();
+    await page.locator("#menu-lead").click();
+    assert.equal(await page.locator("dialog[open]").count(), 1);
+    assert.equal(await title.textContent(), "Расчёт стоимости", "Menu-to-form replacement must reset callback intent too");
+    assert.equal(await title.evaluate(node => node === document.activeElement), true);
+    await page.keyboard.press("Escape");
+    await page.waitForFunction(() => !document.querySelector("dialog[open]") && document.body.style.position !== "fixed");
+    assert.equal(await page.locator("#open-menu").evaluate(node => node === document.activeElement), true);
+    assert.equal(page.url(), url);
+    assert.equal(await page.evaluate(() => history.length), historyBefore);
+    assert.deepEqual(requests, []);
+    assert.deepEqual(await page.evaluate(() => ({ local: Object.keys(localStorage), session: Object.keys(sessionStorage) })), { local: [], session: [] });
+  } finally { await context.close(); }
+});
+
+test("generated shared form has an optional description and steady border focus at 390 and 1440px", async () => {
   for (const width of [390, 1440]) {
     const context = await browser.newContext({ viewport: { width, height: 844 }, locale: "ru-RU" });
     const page = await context.newPage();
@@ -167,9 +220,15 @@ test("generated estimate form has no comment and uses a steady border focus at 3
       await page.goto(`${baseURL}/faq/`);
       await page.waitForFunction(() => document.documentElement.dataset.interactionsReady === "true");
       await page.evaluate(() => document.fonts.ready);
-      await page.locator(width < 1031 ? '.bottom-nav [data-open-dialog="lead-dialog"]' : '.site-header [data-open-dialog="lead-dialog"]').click();
+      await page.locator(width < 1031 ? '.mobile-calc[data-open-dialog="lead-dialog"]' : '.site-header [data-open-dialog="lead-dialog"]:visible').click();
       const dialog = page.locator("#lead-dialog");
-      assert.equal(await dialog.locator("textarea, #lead-comment").count(), 0);
+      const description = dialog.locator("#lead-description");
+      assert.equal(await dialog.locator("textarea").count(), 1);
+      assert.equal(await description.evaluate(node => node.required), false);
+      assert.equal(await description.getAttribute("name"), null, "The preview must not serialize the description");
+      assert.equal(await description.getAttribute("rows"), "4");
+      assert.match(await description.getAttribute("placeholder"), /что|Что/);
+      assert.equal(await dialog.locator("#lead-title[data-lead-title]").textContent(), "Расчёт стоимости");
       const phone = dialog.locator("#lead-phone");
       assert.equal(await phone.getAttribute("placeholder"), "+7 (___) ___-__-__");
       const before = await phone.evaluate(input => {

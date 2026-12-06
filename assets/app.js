@@ -212,6 +212,8 @@
         if (other !== dialog && other.open) other.close();
       }
       lockScroll();
+      const leadTitle = dialog.querySelector("[data-lead-title]");
+      if (leadTitle) leadTitle.textContent = opener?.dataset.leadIntent === "callback" ? "Заказать звонок" : "Расчёт стоимости";
       if (!dialog.open) dialog.showModal();
       const content = dialog.querySelector(".dialog-content");
       if (content) content.scrollTop = 0;

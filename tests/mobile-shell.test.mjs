@@ -46,12 +46,12 @@ async function installViewportFixture(context) {
 const fixture = `<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>СанЭко: mobile viewport contract</title><link rel="stylesheet" href="${baseURL}/assets/app.css">
 <style>html{scroll-behavior:auto}.fixture-main{min-height:1800px}.fixture-gap{height:240px}</style></head><body>
-<header class="site-header"><div class="container header-inner"><a href="/" class="brand">СанЭко</a><div class="header-right"><button class="city-trigger" data-open-dialog="city-dialog">Ваш город</button></div></div></header>
+<header class="site-header"><div class="container header-inner"><a href="/" class="brand">СанЭко</a><div class="header-right"><button id="fixture-menu" class="icon-button mobile-control mobile-menu" data-open-dialog="nav-dialog" aria-label="Открыть меню">Меню</button><a class="icon-button mobile-control mobile-services" href="/uslugi/" aria-label="Услуги">Услуги</a><button class="city-trigger" data-open-dialog="city-dialog"><span class="city-label">Ваш город</span></button><a class="icon-button mobile-control mobile-journal" href="/blog/" aria-label="Журнал">Журнал</a><button class="icon-button mobile-control mobile-calc" data-open-dialog="lead-dialog" aria-label="Рассчитать стоимость">Расчёт</button></div></div></header>
 <main class="container fixture-main"><h1>Проверка мобильного экрана</h1><p>Страница остаётся на месте при работе с формой.</p></main>
-<div class="bottom-nav" role="group" aria-label="Быстрые действия"><a href="/uslugi/">Услуги</a><button id="fixture-menu" data-open-dialog="nav-dialog">Меню</button><a href="tel:+79319542689">Позвонить</a><button class="bottom-primary" data-open-dialog="lead-dialog">Расчёт</button></div>
+<div class="bottom-nav" role="group" aria-label="Быстрые действия"><a href="tel:+79319542689">Позвонить</a><button class="bottom-primary" data-open-dialog="lead-dialog" data-lead-intent="callback">Заказать звонок</button></div>
 <dialog id="nav-dialog" class="nav-dialog"><div class="dialog-head"><h2 tabindex="-1" data-dialog-initial-focus>Меню</h2><button class="icon-button" data-close-dialog aria-label="Закрыть меню">×</button></div><div class="dialog-content"><p>Разделы сайта</p><button class="button" data-open-dialog="lead-dialog">Рассчитать стоимость</button></div></dialog>
 <dialog id="city-dialog"><div class="dialog-head"><h2 tabindex="-1" data-dialog-initial-focus>Город</h2><button class="icon-button" data-close-dialog aria-label="Закрыть города">×</button></div><div class="dialog-content"><label class="search-field"><span>Город</span><input data-city-search type="search"></label><a href="/moskva/" data-city-name="Москва">Москва</a><button class="button" data-open-dialog="lead-dialog">Другой город</button></div></dialog>
-<dialog id="lead-dialog"><div class="dialog-head"><h2 tabindex="-1" data-dialog-initial-focus>Расчёт</h2><button class="icon-button" data-close-dialog aria-label="Закрыть расчёт">×</button></div><div class="dialog-content"><form id="fixture-lead" class="demo-form" data-demo-form method="dialog"><div class="field"><label for="fixture-city">Город</label><input id="fixture-city" required></div><div class="fixture-gap" aria-hidden="true"></div><div class="field"><label for="fixture-phone">Телефон</label><input id="fixture-phone" type="tel" required></div><p>Можно прокрутить форму до конца.</p><button type="submit" class="button button--primary" data-demo-submit disabled>Проверить форму</button><p data-form-status hidden></p></form></div></dialog>
+<dialog id="lead-dialog"><div class="dialog-head"><h2 tabindex="-1" data-lead-title data-dialog-initial-focus>Расчёт стоимости</h2><button class="icon-button" data-close-dialog aria-label="Закрыть форму">×</button></div><div class="dialog-content"><form id="fixture-lead" class="demo-form" data-demo-form method="dialog"><div class="field"><label for="fixture-city">Город</label><input id="fixture-city" required></div><div class="fixture-gap" aria-hidden="true"></div><div class="field"><label for="fixture-phone">Телефон</label><input id="fixture-phone" type="tel" required></div><div class="field"><label for="fixture-description">Опишите ситуацию (необязательно)</label><textarea id="fixture-description" rows="4"></textarea></div><p>Можно прокрутить форму до конца.</p><button type="submit" class="button button--primary" data-demo-submit disabled>Проверить форму</button><p data-form-status hidden></p></form></div></dialog>
 <script src="${baseURL}/assets/app.js" defer></script></body></html>`;
 
 async function setup({ viewport = { width: 390, height: 844 }, mockViewport = false, useFixture = false, route = "/" } = {}) {
@@ -111,29 +111,50 @@ function accurateMeasurements(values) {
   assert.ok(Math.abs(values.dockVariable - values.dockSpace) <= 1, "Page spacing must include the rendered dock, its bottom offset, and the 12px gap");
 }
 
-test("mobile dock menu → calculation → close restores the dock opener and the reading position", async () => {
+test("mobile header menu → calculation → close restores the header opener and the reading position", async () => {
   const { context, page, errors } = await setup();
   try {
     const dock = page.locator(".bottom-nav");
     assert.equal(await dock.getAttribute("role"), "group");
-    assert.deepEqual(await dock.locator(":scope > a, :scope > button").allTextContents().then(labels => labels.map(label => label.trim())), ["Услуги", "Меню", "Позвонить", "Расчёт"]);
+    assert.deepEqual(await dock.locator(":scope > a, :scope > button").allTextContents().then(labels => labels.map(label => label.trim())), ["Позвонить", "Заказать звонок"]);
+    assert.equal(await dock.locator("a").getAttribute("href"), "tel:+79319542689");
+    assert.equal(await dock.locator(".bottom-primary").getAttribute("data-lead-intent"), "callback");
+    const headerControls = page.locator(".site-header .mobile-menu, .site-header .mobile-services, .site-header .city-trigger, .site-header .mobile-journal, .site-header .mobile-calc");
+    assert.deepEqual(await headerControls.evaluateAll(nodes => nodes.map(node => node.getAttribute("aria-label") || node.textContent.trim())), ["Открыть меню", "Услуги", "Ваш город. Выбрать город", "Журнал", "Рассчитать стоимость"]);
+    assert.equal(await page.locator(".site-header .city-label").textContent(), "Ваш город");
+    assert.equal(await page.locator(".mobile-services").evaluate(node => new URL(node.href).pathname), "/uslugi/");
+    assert.equal(await page.locator(".mobile-journal").evaluate(node => new URL(node.href).pathname), "/blog/");
+    assert.equal(await page.locator(".mobile-back, .mobile-price").count(), 0);
     assert.equal(await page.locator(".header-menu").isVisible(), false);
     await page.evaluate(() => scrollTo({ top: 900, behavior: "instant" }));
     const before = await page.evaluate(() => ({ y: scrollY, history: history.length }));
-    const opener = dock.locator('[data-open-dialog="nav-dialog"]');
-    await opener.click();
+    const opener = page.locator('.mobile-menu[data-open-dialog="nav-dialog"]');
+    const menuBounds = await opener.boundingBox();
+    const viewport = page.viewportSize();
+    assert.ok(menuBounds && menuBounds.x >= 0 && menuBounds.y >= 0
+      && menuBounds.x + menuBounds.width <= viewport.width && menuBounds.y + menuBounds.height <= viewport.height,
+    "The sticky menu opener must remain fully visible while reading");
+    // Click the visible control without locator.click() scrolling the sticky header first.
+    await page.mouse.click(menuBounds.x + menuBounds.width / 2, menuBounds.y + menuBounds.height / 2);
     assert.equal(await page.locator("dialog[open]").count(), 1);
+    const home = page.locator("#nav-dialog .nav-home");
+    assert.equal(await home.isVisible(), true);
+    assert.equal(await home.evaluate(node => new URL(node.href).pathname), "/");
     assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-dialog-initial-focus")), true, "Opening the menu must not focus a text field");
     await page.locator('#nav-dialog [data-open-dialog="lead-dialog"]').click();
     assert.equal(await page.locator("dialog[open]").count(), 1);
+    assert.equal(await page.locator("#lead-title").textContent(), "Расчёт стоимости");
     await page.locator("#lead-city").fill("Тестовый город");
     await page.locator("#lead-phone").fill("+7 (900) 123-45-67");
+    await page.locator("#lead-description").fill("Нужна обработка кухни, продукты уже убрали.");
     await page.locator("#lead-dialog [data-close-dialog]").click();
     await waitClosed(page);
     assert.equal(await opener.evaluate(node => node === document.activeElement), true);
     assert.equal(await page.locator("#lead-phone").inputValue(), "");
     assert.equal(await page.locator("#lead-city").inputValue(), "");
-    assert.ok(Math.abs((await page.evaluate(() => scrollY)) - before.y) <= 1);
+    assert.equal(await page.locator("#lead-description").inputValue(), "");
+    const restoredY = await page.evaluate(() => scrollY);
+    assert.ok(Math.abs(restoredY - before.y) <= 1, `Closing the form must preserve the reading position: before=${before.y}, after=${restoredY}`);
     assert.equal(await page.evaluate(() => history.length), before.history, "Dialog navigation must not add history entries");
     assert.deepEqual(errors, []);
   } finally { await context.close(); }
@@ -186,6 +207,13 @@ test("keyboard viewport keeps the focused field and close control visible using 
     assert.ok(geometry.contentScrollable && geometry.contentScroll > 0);
     assert.equal(geometry.dialogScroll, 0, "The dialog itself must not become a second scrollport");
     assert.equal(geometry.lockedTop, lockedTop, "Adapting the keyboard must not move the locked document");
+    await page.locator("#fixture-description").evaluate(node => node.focus({ preventScroll: true }));
+    await settle(page);
+    const descriptionBounds = await page.locator("#fixture-description").evaluate(node => {
+      const field = node.getBoundingClientRect(), content = node.closest(".dialog-content").getBoundingClientRect();
+      return { top: field.top, bottom: field.bottom, contentTop: content.top, contentBottom: content.bottom };
+    });
+    assert.ok(descriptionBounds.top >= descriptionBounds.contentTop - 1 && descriptionBounds.bottom <= descriptionBounds.contentBottom + 1, "The optional description must remain usable above the keyboard");
     await page.locator("#lead-dialog .dialog-content").evaluate(node => { node.scrollTop = node.scrollHeight; });
     const finalControl = await page.locator("#lead-dialog [data-demo-submit]").evaluate(node => {
       const r = node.getBoundingClientRect(), c = node.closest(".dialog-content").getBoundingClientRect();
@@ -279,7 +307,7 @@ test("ResizeObserver updates header and dock spacing after their content changes
   } finally { await context.close(); }
 });
 
-test("320px and 200% text keep the measured shell, four touch actions, and the final page content reachable", async () => {
+test("320px and 200% text keep five header actions, two contact actions, and the final page content reachable", async () => {
   const { context, page, errors } = await setup({ viewport: { width: 320, height: 844 } });
   try {
     for (const route of ["/", "/sankt-peterburg/"]) {
@@ -294,24 +322,26 @@ test("320px and 200% text keep the measured shell, four touch actions, and the f
       const header = await page.locator(".site-header").evaluate(node => {
         const r = node.getBoundingClientRect();
         return { top: r.top, bottom: r.bottom, height: r.height, viewportHeight: innerHeight,
-          controls: [...node.querySelectorAll(".city-trigger, .mobile-price")].map(control => {
+          controls: [...node.querySelectorAll(".mobile-menu, .mobile-services, .city-trigger, .mobile-journal, .mobile-calc")].map(control => {
             const c = control.getBoundingClientRect();
             return { width: c.width, height: c.height, top: c.top, bottom: c.bottom, left: c.left, right: c.right };
           }) };
       });
-      assert.equal(header.controls.length, 2);
+      assert.equal(header.controls.length, 5);
       assert.ok(header.controls.every(r => r.width >= 48 && r.height >= 48 && r.left >= 0 && r.right <= 320
-        && r.top >= header.top && r.bottom <= header.bottom), `${route}: city and price controls must remain complete 48px touch targets inside the header`);
+        && r.top >= header.top && r.bottom <= header.bottom), `${route}: all five header actions must remain complete 48px touch targets`);
       assert.ok(header.height < header.viewportHeight / 3, `${route}: the header must reflow without taking most of the reading area`);
       const dockControls = await page.locator(".bottom-nav > a, .bottom-nav > button").evaluateAll(nodes => nodes.map(node => {
         const r = node.getBoundingClientRect();
         const label = node.querySelector("span");
+        const labelRect = label.getBoundingClientRect();
         return { width: r.width, height: r.height, left: r.left, right: r.right,
-          labelHeight: label.getBoundingClientRect().height, labelLineHeight: parseFloat(getComputedStyle(label).lineHeight) };
+          labelFits: labelRect.left >= r.left && labelRect.right <= r.right && labelRect.top >= r.top && labelRect.bottom <= r.bottom
+            && label.scrollWidth <= label.clientWidth + 1 };
       }));
-      assert.equal(dockControls.length, 4);
+      assert.equal(dockControls.length, 2);
       assert.ok(dockControls.every(r => r.width >= 48 && r.height >= 48 && r.left >= 0 && r.right <= 320), "Every dock action must retain a visible 48px touch target");
-      assert.ok(dockControls.every(r => r.labelHeight <= r.labelLineHeight + 1), "Short dock labels must remain on one line at 200% text");
+      assert.ok(dockControls.every(r => r.labelFits), "Contact labels must remain fully readable inside their actions at 200% text");
       assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth + 1), true);
       await page.evaluate(() => scrollTo({ top: document.documentElement.scrollHeight, behavior: "instant" }));
       await settle(page);

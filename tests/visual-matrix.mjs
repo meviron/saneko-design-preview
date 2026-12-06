@@ -118,7 +118,7 @@ try {
           }
           if (!localScroll && (rect.left < -1 || rect.right > viewport + 1)) offenders.push({ tag: node.tagName, class: node.className, text: node.textContent.trim().slice(0, 90), left: Math.round(rect.left), right: Math.round(rect.right) });
         });
-        const menu = document.querySelector('.bottom-nav [data-open-dialog="nav-dialog"]').getBoundingClientRect();
+        const menu = document.querySelector('.mobile-menu[data-open-dialog="nav-dialog"]').getBoundingClientRect();
         return { viewport, scrollWidth: document.documentElement.scrollWidth, bodyFont: parseFloat(getComputedStyle(document.body).fontSize), offenders: offenders.slice(0, 16), menu: { left: menu.left, right: menu.right, top: menu.top, bottom: menu.bottom } };
       });
       report.textScale.push({ route, baseFont, ...result });
@@ -126,7 +126,7 @@ try {
       assert.ok(result.bodyFont >= baseFont * 1.99, "body text must actually double");
       assert.ok(result.scrollWidth <= result.viewport + 1 && !result.offenders.length, `overflow at 200%: ${JSON.stringify(result.offenders.slice(0, 5))}; scrollWidth=${result.scrollWidth}`);
       assert.ok(result.menu.left >= 0 && result.menu.right <= result.viewport + 1, "menu must remain inside viewport");
-      await page.locator('.bottom-nav [data-open-dialog="nav-dialog"]').click();
+      await page.locator('.mobile-menu[data-open-dialog="nav-dialog"]').click();
       assert.equal(await page.locator("#nav-dialog").evaluate((dialog) => dialog.open), true);
       const modal = await page.locator("#nav-dialog").evaluate((dialog) => ({ width: dialog.clientWidth, scroll: dialog.scrollWidth }));
       assert.ok(modal.scroll <= modal.width + 1, "modal must not overflow horizontally at 200% text scale");
@@ -137,7 +137,7 @@ try {
   if (!textScaleOnly) {
   await check("mobile menu keyboard, dialog replacement and demo form", async () => {
     await open("/", 390);
-    const opener = page.locator('.bottom-nav [data-open-dialog="nav-dialog"]');
+    const opener = page.locator('.mobile-menu[data-open-dialog="nav-dialog"]');
     await opener.click();
     assert.equal(await page.locator("#nav-dialog").evaluate((dialog) => dialog.open), true);
     for (let index = 0; index < 12; index += 1) {
